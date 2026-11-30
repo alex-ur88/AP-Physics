@@ -1,0 +1,1965 @@
+{
+  "number": 2,
+  "title": "Force and Translational Dynamics",
+  "weight": "18–23%",
+  "bridge": "Kinematics tells you how position and velocity change. Dynamics explains those changes by identifying interactions. Keep the motion graphs from Unit 1 close: the slope of velocity tells you acceleration, and acceleration tells you the direction and relative magnitude of the net external force.",
+  "overview": "Learn to choose a system, draw the forces actually exerted on it, and turn those diagrams into predictions. The central question is whether the vector sum of external forces is zero. You will apply that question to linked objects, supports, friction, springs, gravity, and curved paths. Unless a problem supplies a different value, numerical examples use g≈10 m/s² and treat the laboratory as an inertial frame. Strings and pulleys are ideal only when explicitly stated.",
+  "prerequisites": [
+    "Resolve vectors into perpendicular components using sine and cosine.",
+    "Distinguish velocity from acceleration, including opposite directions.",
+    "Read slope on position–time and velocity–time graphs.",
+    "Solve a linear equation and compare proportional relationships.",
+    "Use SI units: mass in kg, distance in m, time in s, force in N."
+  ],
+  "goals": [
+    "Choose a useful system and locate its center of mass.",
+    "Create and interpret a labeled free-body diagram.",
+    "Connect Newton’s three laws without confusing force pairs and balanced forces.",
+    "Select an appropriate model for weight, friction, tension, and spring force.",
+    "Use radial and tangential components to explain circular motion and circular orbits.",
+    "Design force–acceleration measurements and infer a model from a graph."
+  ],
+  "topics": [
+    {
+      "id": "2.1",
+      "title": "Systems and Center of Mass",
+      "minutes": 35,
+      "objectives": [
+        "Decide which objects belong inside a chosen system.",
+        "Calculate and interpret the center of mass of a small particle system."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the physical model",
+          "paragraphs": [
+            "A system is the collection you decide to analyze. A cart alone and a cart plus its hanging load are both legitimate systems, but the list of external interactions changes. A force between two members is internal; a force from something outside the boundary is external. Make this choice before drawing a diagram. The same physical event can have a simple description for one system and a complicated description for another.",
+            "The center of mass is a position weighted by mass, not a position weighted by how many objects you count. A large mass pulls the average position closer to itself. Calculate each coordinate separately, using signed coordinates measured from the same origin. For a uniform symmetric object, symmetry often identifies the center without arithmetic; a ring’s center of mass can lie in empty space.",
+            "Treating a system as a single point at its center of mass captures its overall translation. It does not say every part follows the same path: two skaters can move apart while their common center remains at rest. Conversely, when shape, rotation, or internal energy matters, a point model loses essential information. AP Physics 1 center-of-mass calculations use at most five particles in two dimensions or highly symmetric distributions.",
+            "A chosen boundary can allow energy or matter to pass through it. External interactions can change the system’s overall motion or its internal arrangement; for example, compressing a spring changes its internal configuration. For the fixed-mass calculations in this course, explicitly state when no matter crosses the boundary."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Mass-weighted position",
+          "expression": "xcm = Σ(mᵢxᵢ)/Σmᵢ; ycm = Σ(mᵢyᵢ)/Σmᵢ",
+          "conditions": "Use one coordinate system; the masses are the parts of the chosen system."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Systems and Center of Mass",
+        "headers": [
+          "Object",
+          "Mass",
+          "Position (x, y)",
+          "m x; m y"
+        ],
+        "rows": [
+          [
+            "A",
+            "1 kg",
+            "(0, 0) m",
+            "0; 0 kg·m"
+          ],
+          [
+            "B",
+            "3 kg",
+            "(4, 0) m",
+            "12; 0 kg·m"
+          ],
+          [
+            "C",
+            "2 kg",
+            "(0, 3) m",
+            "0; 6 kg·m"
+          ]
+        ],
+        "interpretation": "The column sums are 6 kg, 12 kg·m, and 6 kg·m, placing the center at (2,1) m. This is not the unweighted average of the positions."
+      },
+      "worked": {
+        "title": "Model → calculate → check",
+        "prompt": "Three small masses are arranged as in the table. Find their center of mass. Then identify whether the force from A on B is internal for the three-mass system.",
+        "steps": [
+          {
+            "label": "Choose the system",
+            "text": "Include all three masses; choose the table’s origin and x–y axes."
+          },
+          {
+            "label": "Translate the model",
+            "text": "The total mass is 1+3+2=6 kg. The weighted coordinate sums are 12 kg·m and 6 kg·m."
+          },
+          {
+            "label": "Calculate",
+            "text": "Divide each weighted sum by 6 kg: xcm=2 m, ycm=1 m. A and B are both inside the chosen system, so their mutual force is internal."
+          }
+        ],
+        "answer": "(xcm, ycm)=(2 m,1 m); A-on-B is internal.",
+        "check": "The answer lies within the triangle joining the masses. The 3 kg mass shifts xcm to the right."
+      },
+      "misconception": {
+        "claim": "The center of mass must coincide with a piece of matter.",
+        "correction": "It is a weighted position and can lie in empty space, as at the center of a ring."
+      },
+      "checkpoint": {
+        "prompt": "Predict: add a fourth mass exactly at the existing center of mass. Does the center move?",
+        "answer": "No.",
+        "reasoning": "Adding m at xcm adds m xcm to the numerator and m to the denominator, preserving their ratio."
+      },
+      "takeaways": [
+        "A system boundary determines internal versus external interactions.",
+        "Center of mass is weighted by mass.",
+        "A point model describes translation but may hide internal changes."
+      ],
+      "ced": [
+        "2.1.A",
+        "2.1.B"
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "Forces and Free-Body Diagrams",
+      "minutes": 35,
+      "objectives": [
+        "Identify the source and direction of each force on a selected object.",
+        "Translate a free-body diagram into signed component sums."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the physical model",
+          "paragraphs": [
+            "Every force names an interaction: Earth pulls a crate, a floor pushes it, or a rope pulls it. A force diagram should let another reader identify both the object receiving each force and the object exerting it. Contact forces include normal force, friction, tension, and elastic forces. Weight acts without contact. An object’s motion is not itself an interaction, so velocity and acceleration arrows do not belong among the force arrows.",
+            "Isolate the selected object as a dot. Draw all forces on that object from the dot, with relative lengths that communicate known magnitudes. The normal force points perpendicular to a surface and away from it; tension points along a taut rope away from the object. Do not automatically set normal force equal to weight. An upward pull, an incline, or vertical acceleration changes the relevant component equation.",
+            "Choose axes to make the equations simple. Axes parallel and perpendicular to an incline often eliminate components of the normal force. Resolving a force does not create new physical forces: show either the original force or its components in a sum, never both. Do not add a separate net-force arrow to the list and then count it again. The net force is the result of adding the interaction arrows.",
+            "On a free-body diagram, draw actual forces as arrows originating at the represented object. Draw forces in the same direction side by side so both remain visible. Resolve their components in a separate mathematical step; do not draw both a force and its components as additional forces."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Component sums",
+          "expression": "ΣFx = F1x + F2x + …; ΣFy = F1y + F2y + …",
+          "conditions": "Signed components must refer to the same axes."
+        },
+        {
+          "label": "Resolve a force",
+          "expression": "Fx = F cosθ; Fy = F sinθ",
+          "conditions": "θ is measured from the positive x axis; the signs follow the actual direction."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Forces and Free-Body Diagrams",
+        "headers": [
+          "Force on a 5 kg crate",
+          "Horizontal component",
+          "Vertical component"
+        ],
+        "rows": [
+          [
+            "Earth on crate",
+            "0",
+            "−50 N"
+          ],
+          [
+            "Floor on crate",
+            "0",
+            "+40 N"
+          ],
+          [
+            "Rope on crate (horizontal 24 N, upward 10 N)",
+            "+24 N",
+            "+10 N"
+          ]
+        ],
+        "interpretation": "Vertical forces sum to zero while the horizontal force does not. Vertical balance is compatible with horizontal acceleration."
+      },
+      "worked": {
+        "title": "Model → calculate → check",
+        "prompt": "A 5 kg crate rests on a horizontal frictionless floor. A rope pulls with horizontal component 24 N and upward component 10 N. The crate remains on the floor. Use g≈10 m/s² to find the normal force and net force.",
+        "steps": [
+          {
+            "label": "Choose the system",
+            "text": "Select the crate. Its interactions are Earth, floor, and rope; choose right and up positive."
+          },
+          {
+            "label": "Translate the model",
+            "text": "No vertical acceleration implies N+10−(5)(10)=0."
+          },
+          {
+            "label": "Calculate",
+            "text": "N=40 N. Horizontally, ΣFx=24 N, so the net force is 24 N right."
+          }
+        ],
+        "answer": "Normal force 40 N; net force 24 N right.",
+        "check": "The floor supports less than the full 50 N weight because the rope supports the remaining 10 N."
+      },
+      "misconception": {
+        "claim": "An object moving right must have a rightward force.",
+        "correction": "A rightward velocity can persist with zero net force. Force determines changes in velocity."
+      },
+      "checkpoint": {
+        "prompt": "Predict: if the rope’s upward component increases but the crate remains on the floor, what happens to N?",
+        "answer": "N decreases.",
+        "reasoning": "Vertical balance requires N=mg−Fy,rope."
+      },
+      "takeaways": [
+        "Name the source of every force.",
+        "Components replace a force in an equation; they are not extra forces.",
+        "Normal force comes from the perpendicular equation."
+      ],
+      "ced": [
+        "2.2.A",
+        "2.2.B"
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "Newton’s Third Law",
+      "minutes": 35,
+      "objectives": [
+        "Match equal-and-opposite forces to their receiving objects.",
+        "Use system choice and ideal-string assumptions for connected objects."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the physical model",
+          "paragraphs": [
+            "When A pushes B, B simultaneously pushes A with equal magnitude in the opposite direction. This relationship concerns one interaction and two receiving objects. It holds whether the objects are still, accelerating, very unequal in mass, or deforming. A heavier object does not win by exerting the larger interaction force; different accelerations arise because the same force acts on different masses, or because other forces also act.",
+            "Third-law pairs do not cancel on a diagram of a single object, because only one member acts on that object. They do cancel in the vector sum of internal forces for the combined system. This is why a subsystem may accelerate from an internal push while the combined center of mass cannot be accelerated by that push alone. Weight and normal force on a resting box are balanced forces on the same box, not a third-law pair.",
+            "An ideal string has negligible mass and does not stretch. Its tension is uniform along a continuous ideal string passing over an ideal pulley; the pulley changes the direction. A massive rope can have different tensions at different points because a rope segment requires a net force to accelerate. For connected objects, analyze the whole collection to find acceleration, then isolate one member to find an internal tension or contact force."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Interaction pair",
+          "expression": "F⃗A on B = −F⃗B on A",
+          "conditions": "The two forces act on different objects and arise from the same interaction."
+        },
+        {
+          "label": "Common acceleration",
+          "expression": "aA = aB in magnitude",
+          "conditions": "Applies to a taut, inextensible string with fixed pulley geometry; directions depend on the geometry."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Newton’s Third Law",
+        "headers": [
+          "Diagram",
+          "Force due to the shared rope",
+          "Other horizontal force"
+        ],
+        "rows": [
+          [
+            "2 kg cart A",
+            "+T",
+            "0"
+          ],
+          [
+            "3 kg cart B",
+            "−T",
+            "+20 N"
+          ],
+          [
+            "Carts plus massless string (5 kg)",
+            "All cart–string interaction pairs cancel",
+            "+20 N"
+          ]
+        ],
+        "interpretation": "The combined equation removes the unknown tension. The equation for A then recovers the tension needed to accelerate A. The two rope-on-cart tensions are not themselves a third-law pair: each is paired with a cart-on-rope force. Their equal magnitudes follow from the massless-string model."
+      },
+      "worked": {
+        "title": "Model → calculate → check",
+        "prompt": "Two carts A (2 kg) and B (3 kg) are connected by an ideal string on a frictionless horizontal track. A 20 N force pulls B to the right. Find acceleration and tension.",
+        "steps": [
+          {
+            "label": "Choose the system",
+            "text": "Choose both carts first. Their total mass is 5 kg; the only external horizontal force is 20 N."
+          },
+          {
+            "label": "Translate the model",
+            "text": "Use ΣFx=Ma: a=20/5=4 m/s² right."
+          },
+          {
+            "label": "Calculate",
+            "text": "Now select A. The string is its only horizontal force, so T=mAa=(2)(4)=8 N. The string pulls B 8 N left."
+          }
+        ],
+        "answer": "Both accelerate at 4 m/s²; tension is 8 N.",
+        "check": "For B, 20−8=12 N=(3 kg)(4 m/s²)."
+      },
+      "misconception": {
+        "claim": "The third-law pair of a box’s weight is the table’s normal force.",
+        "correction": "The pair is the gravitational force the box exerts on Earth. The normal force pairs with the box’s contact force on the table."
+      },
+      "checkpoint": {
+        "prompt": "Predict: if A’s mass doubles while B and the pull remain unchanged, does the tension remain 8 N?",
+        "answer": "No; it increases to 80/7 N≈11.4 N.",
+        "reasoning": "a=20/7 m/s² and T=4a. More of the external pull is needed to accelerate A."
+      },
+      "takeaways": [
+        "Pair forces by exchanging source and receiver.",
+        "Internal force pairs cancel for a combined system.",
+        "Use the full system for acceleration and a subsystem for tension."
+      ],
+      "ced": [
+        "2.3.A"
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "Newton’s First Law",
+      "minutes": 35,
+      "objectives": [
+        "Relate balanced forces to constant velocity.",
+        "Recognize the role of an inertial reference frame."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the physical model",
+          "paragraphs": [
+            "An object with zero net force has constant velocity. Constant includes zero, but it also includes motion at any unchanged speed and direction. Forces need not be absent: a book at rest can have a downward gravitational force and an upward support force. The defining fact is that their vector sum vanishes. A smooth glide and rest therefore belong to the same dynamical category.",
+            "Balance can hold separately along each axis. A projectile has no horizontal force in the ideal air-free model, so horizontal velocity is constant even while gravity changes vertical velocity. Likewise, a block pulled across a floor at constant velocity must have zero net horizontal force, meaning its applied horizontal force balances friction. You infer a balance from acceleration, not from the sign or size of velocity.",
+            "Newton’s laws in their usual form use an inertial frame: a frame in which a force-free object moves uniformly in a straight line. A train moving steadily can provide such a frame to a good approximation. A braking train cannot: a loose object appears to accelerate relative to the train even without a new horizontal interaction. When solving ordinary laboratory problems, explicitly use the approximately inertial ground frame."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Translational equilibrium",
+          "expression": "ΣF⃗external = 0 ⇒ a⃗cm = 0 ⇒ v⃗cm constant",
+          "conditions": "The reference frame is inertial and system mass is constant."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Newton’s First Law",
+        "headers": [
+          "Time",
+          "Velocity",
+          "Acceleration",
+          "Net horizontal force for 2 kg"
+        ],
+        "rows": [
+          [
+            "0 s",
+            "+3 m/s",
+            "0",
+            "0 N"
+          ],
+          [
+            "1 s",
+            "+3 m/s",
+            "0",
+            "0 N"
+          ],
+          [
+            "2 s",
+            "+3 m/s",
+            "0",
+            "0 N"
+          ]
+        ],
+        "interpretation": "A flat velocity–time graph indicates zero acceleration, even if its height is not zero. Its nonzero height says the object moves."
+      },
+      "worked": {
+        "title": "Model → calculate → check",
+        "prompt": "A 2 kg block slides right at a constant 3 m/s while a horizontal 6 N pull acts right. Find the friction force and the block’s displacement in 4 s.",
+        "steps": [
+          {
+            "label": "Choose the system",
+            "text": "Select the block and choose right positive in the ground frame."
+          },
+          {
+            "label": "Translate the model",
+            "text": "Constant velocity gives a=0 and ΣFx=6−f=0, so f=6 N left."
+          },
+          {
+            "label": "Calculate",
+            "text": "For constant velocity, Δx=vΔt=(3)(4)=12 m right."
+          }
+        ],
+        "answer": "Friction is 6 N left; displacement is 12 m right.",
+        "check": "A nonzero displacement does not require a nonzero net force."
+      },
+      "misconception": {
+        "claim": "Zero net force means an object must stop.",
+        "correction": "It means velocity will not change. Stopping would require an acceleration opposite the initial velocity."
+      },
+      "checkpoint": {
+        "prompt": "Predict: the pull is suddenly removed while the block is still sliding. Is the old constant-velocity model still valid?",
+        "answer": "No.",
+        "reasoning": "The unbalanced friction force now accelerates the block left, reducing its rightward velocity."
+      },
+      "takeaways": [
+        "Rest is one example of constant velocity.",
+        "Balanced forces can coexist with motion.",
+        "Identify an inertial frame before applying the ordinary laws."
+      ],
+      "ced": [
+        "2.4.A"
+      ]
+    },
+    {
+      "id": "2.5",
+      "title": "Newton’s Second Law",
+      "minutes": 35,
+      "objectives": [
+        "Use net external force to predict center-of-mass acceleration.",
+        "Derive equations for inclined and connected systems."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the physical model",
+          "paragraphs": [
+            "The second law links a vector sum of interactions to a vector change in motion: ΣF⃗external=Ma⃗cm. In one dimension, write a signed equation rather than inserting magnitudes and deciding direction afterward. A negative answer tells you the actual acceleration opposes your chosen positive axis. Acceleration points with net force, but velocity may point either with or against it.",
+            "For fixed mass, doubling net force doubles acceleration. For fixed net force, doubling mass halves acceleration. These are controlled comparisons: doubling one applied force does not necessarily double the net force if friction or another force remains unchanged. A graph of net force versus acceleration has slope mass; reversing the axes gives slope 1/mass. Read the axis labels before interpreting a slope.",
+            "For an incline, resolve weight into mg sinθ parallel to the slope and mg cosθ perpendicular to it, with θ measured from horizontal. For two linked objects, write one equation for each using compatible positive directions, or choose a combined system when that removes internal forces. The resulting acceleration can be put into Unit 1 equations only while the force model gives constant acceleration."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Second law",
+          "expression": "ΣF⃗external = M a⃗cm",
+          "conditions": "Constant-mass system in an inertial frame."
+        },
+        {
+          "label": "Incline components",
+          "expression": "Wparallel = mg sinθ; Wperpendicular = mg cosθ",
+          "conditions": "θ is the incline angle above horizontal; the components point downhill and into the surface."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Newton’s Second Law",
+        "headers": [
+          "Trial",
+          "Net force",
+          "Mass",
+          "Acceleration"
+        ],
+        "rows": [
+          [
+            "1",
+            "6 N",
+            "2 kg",
+            "3 m/s²"
+          ],
+          [
+            "2",
+            "12 N",
+            "2 kg",
+            "6 m/s²"
+          ],
+          [
+            "3",
+            "12 N",
+            "4 kg",
+            "3 m/s²"
+          ]
+        ],
+        "interpretation": "Trials 1–2 isolate force dependence; trials 2–3 isolate mass dependence. Changing both without a plan can hide either relationship."
+      },
+      "worked": {
+        "title": "Model → calculate → check",
+        "prompt": "A 4 kg box slides down a 30° incline. A constant 4 N friction force points uphill. Use g≈10 m/s². Find the acceleration and speed 2 s after release from rest.",
+        "steps": [
+          {
+            "label": "Choose the system",
+            "text": "Choose downhill positive. Weight contributes mg sin30°=(4)(10)(0.5)=20 N downhill."
+          },
+          {
+            "label": "Translate the model",
+            "text": "The net parallel force is 20−4=16 N, so a=16/4=4 m/s² downhill."
+          },
+          {
+            "label": "Calculate",
+            "text": "For the stated constant forces, v=v0+at=0+(4)(2)=8 m/s downhill."
+          }
+        ],
+        "answer": "a=4 m/s² downhill; v=8 m/s after 2 s.",
+        "check": "Without friction the acceleration would be 5 m/s². The smaller result is consistent with uphill friction."
+      },
+      "misconception": {
+        "claim": "A negative acceleration means an object moves backward.",
+        "correction": "Negative acceleration means velocity changes toward the negative direction; an initially positive velocity may simply decrease."
+      },
+      "checkpoint": {
+        "prompt": "Predict: double the box mass but keep the friction force explicitly fixed at 4 N. Does acceleration stay 4 m/s²?",
+        "answer": "No; it becomes 4.5 m/s².",
+        "reasoning": "The downhill weight doubles to 40 N; a=(40−4)/8=4.5 m/s²."
+      },
+      "takeaways": [
+        "Sum all external forces before dividing by mass.",
+        "Acceleration follows net force, not necessarily velocity.",
+        "A slope’s physical meaning depends on which variable is on each axis."
+      ],
+      "ced": [
+        "2.5.A"
+      ]
+    },
+    {
+      "id": "2.6",
+      "title": "Gravitational Force",
+      "minutes": 35,
+      "objectives": [
+        "Relate gravitational force, gravitational field, and distance.",
+        "Distinguish true weight, apparent weight, and the two operational meanings of mass."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the physical model",
+          "paragraphs": [
+            "Gravity acts attractively along the line joining two masses. For small particles or outside spherical mass distributions, its magnitude is GmM/r², where r is center-to-center distance. Altitude above a planet’s surface is not r: use r=R+h. The gravitational field g=GM/r² describes the force per kilogram that a source mass would exert at a location. Increasing the test mass increases force by the same factor and leaves field strength unchanged.",
+            "Near Earth’s surface, a laboratory height change is tiny compared with Earth’s radius, so g can be approximated as constant. We use g≈10 N/kg, numerically equivalent to 10 m/s² for free fall. At substantial altitude, retain the inverse-square form. Inertial mass quantifies how strongly an object resists acceleration under a net force; gravitational mass quantifies its gravitational interaction. Their measured equivalence explains why freely falling objects share the same acceleration in a given field.",
+            "A scale measures the contact force supporting you, called apparent weight, while gravitational weight is mg. With up positive, N−mg=ma. An elevator accelerating upward increases the scale reading; upward motion at constant speed does not. In free fall N=0 even though gravity still acts. Locally, a uniformly accelerating enclosure can mimic effects of a gravitational field; this equivalence concerns local observations, not a claim that all gravitational fields are globally uniform."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Universal gravitation",
+          "expression": "Fg = GmM/r²",
+          "conditions": "Point masses or exterior points of spherical mass distributions; r is center-to-center distance."
+        },
+        {
+          "label": "Gravitational field",
+          "expression": "g = Fg/m = GM/r²",
+          "conditions": "The test object’s mass does not determine g."
+        },
+        {
+          "label": "Supported vertical motion",
+          "expression": "N = m(g+aᵧ)",
+          "conditions": "Up positive; only support N upward and gravity downward; contact maintained."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Gravitational Force",
+        "headers": [
+          "Motion of a 60 kg rider",
+          "Vertical acceleration",
+          "Scale reading, g≈10 m/s²"
+        ],
+        "rows": [
+          [
+            "Upward at steady speed",
+            "0",
+            "600 N"
+          ],
+          [
+            "Upward and speeding up",
+            "+2 m/s²",
+            "720 N"
+          ],
+          [
+            "Upward and slowing down",
+            "−2 m/s²",
+            "480 N"
+          ],
+          [
+            "Free fall",
+            "−10 m/s²",
+            "0 N"
+          ]
+        ],
+        "interpretation": "The scale reading tracks acceleration, not velocity. The rider’s true gravitational weight remains approximately 600 N in these near-surface cases."
+      },
+      "worked": {
+        "title": "Model → calculate → check",
+        "prompt": "A 60 kg rider moves upward in an elevator but slows at 2 m/s². Use g≈10 m/s². Determine true weight and scale reading.",
+        "steps": [
+          {
+            "label": "Choose the system",
+            "text": "Choose rider as system and up positive. Because upward speed decreases, aᵧ=−2 m/s²."
+          },
+          {
+            "label": "Translate the model",
+            "text": "Weight is mg=(60)(10)=600 N downward. The vertical equation is N−600=60(−2)."
+          },
+          {
+            "label": "Calculate",
+            "text": "Solve N=480 N. This is the scale reading, below 600 N."
+          }
+        ],
+        "answer": "True weight 600 N; apparent weight 480 N.",
+        "check": "480−600=−120 N, which produces 2 m/s² downward for 60 kg."
+      },
+      "misconception": {
+        "claim": "Astronauts orbit because there is no gravity.",
+        "correction": "Gravity supplies their orbital acceleration. They and their spacecraft fall together, so support forces can be nearly zero."
+      },
+      "checkpoint": {
+        "prompt": "Predict: at altitude h=R above a spherical planet of radius R, what fraction of surface g remains?",
+        "answer": "One quarter.",
+        "reasoning": "The center distance becomes 2R, so gnew/gold=R²/(2R)²=1/4."
+      },
+      "takeaways": [
+        "Use center-to-center distance in inverse-square gravity.",
+        "Mass stays the same when local g changes.",
+        "Apparent weight is a support force and can vanish during free fall."
+      ],
+      "ced": [
+        "2.6.A",
+        "2.6.B",
+        "2.6.C",
+        "2.6.D"
+      ]
+    },
+    {
+      "id": "2.7",
+      "title": "Kinetic and Static Friction",
+      "minutes": 35,
+      "objectives": [
+        "Choose static or kinetic friction from relative surface motion.",
+        "Check a required static force against its maximum and solve sliding cases."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the physical model",
+          "paragraphs": [
+            "Friction acts along the contact surface. Kinetic friction opposes relative sliding of the two surfaces, which is more precise than saying it always opposes an object’s motion. A moving belt can exert forward kinetic friction on a slower block and speed it up. In the standard dry-friction model, fk=μkN; the coefficient depends on the surfaces, while the force also depends on how strongly they are pressed together.",
+            "Static friction prevents relative slipping and adjusts to the demand. The inequality 0≤fs≤μsN is essential: μsN is the maximum available magnitude, not the automatic force. To decide whether an object slips, first calculate the friction needed for the proposed nonslipping motion. Then compare that requirement with μsN. If the requirement is too large, switch to the sliding model and use μk.",
+            "Find normal force from the perpendicular equation before calculating friction. On a simple incline N=mg cosθ; on a horizontal surface with an angled pull N can be smaller than mg. Ideal dry friction is approximately independent of apparent contact area and, in the usual model, speed. Real surfaces may depart from this model, so experimental data should establish the range over which a constant coefficient is useful."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Static friction range",
+          "expression": "0 ≤ fs ≤ μsN",
+          "conditions": "No relative sliding; determine the needed fs from Newton’s laws."
+        },
+        {
+          "label": "Kinetic friction",
+          "expression": "fk = μkN",
+          "conditions": "Surfaces slide; force opposes their relative sliding."
+        },
+        {
+          "label": "Slip threshold on an incline",
+          "expression": "tanθthreshold = μs",
+          "conditions": "Only gravity, normal force, and static friction act on a stationary object on an incline."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Kinetic and Static Friction",
+        "headers": [
+          "Applied horizontal force on 5 kg block",
+          "State",
+          "Friction for μs=0.40, μk=0.30"
+        ],
+        "rows": [
+          [
+            "10 N",
+            "At rest",
+            "10 N opposite push"
+          ],
+          [
+            "20 N",
+            "At threshold of slip",
+            "20 N opposite push"
+          ],
+          [
+            "25 N",
+            "Sliding in push direction",
+            "15 N opposite sliding"
+          ]
+        ],
+        "interpretation": "The static branch matches the applied force until its 20 N limit; after sliding begins, the kinetic model gives 15 N."
+      },
+      "worked": {
+        "title": "Model → calculate → check",
+        "prompt": "A 5 kg block on a level surface has μs=0.40 and μk=0.30. It starts at rest. A 25 N horizontal push is applied. Use g≈10 m/s². Determine whether it slips and its acceleration once sliding.",
+        "steps": [
+          {
+            "label": "Choose the system",
+            "text": "Vertical balance gives N=mg=50 N. Static friction could provide at most μsN=20 N."
+          },
+          {
+            "label": "Translate the model",
+            "text": "Rest would require 25 N friction, exceeding 20 N, so the block begins to slip."
+          },
+          {
+            "label": "Calculate",
+            "text": "Sliding friction is μkN=15 N. The net force is 25−15=10 N, so a=10/5=2 m/s² along the push."
+          }
+        ],
+        "answer": "The block slips and accelerates at 2 m/s².",
+        "check": "The answer uses μk only after showing that the static condition fails."
+      },
+      "misconception": {
+        "claim": "Static friction always equals μsN.",
+        "correction": "It reaches that value only at the limit of slipping; otherwise it matches the smaller required force."
+      },
+      "checkpoint": {
+        "prompt": "Predict: apply only 12 N to the same initially resting block. What is friction?",
+        "answer": "12 N opposite the push.",
+        "reasoning": "The required 12 N is below the 20 N static maximum, so the block remains at rest."
+      },
+      "takeaways": [
+        "Classify friction using relative motion at the contact.",
+        "Static friction is a range, not a fixed value.",
+        "Calculate normal force before using a friction coefficient."
+      ],
+      "ced": [
+        "2.7.A",
+        "2.7.B"
+      ]
+    },
+    {
+      "id": "2.8",
+      "title": "Spring Forces",
+      "minutes": 35,
+      "objectives": [
+        "Use signed displacement to determine an ideal spring’s force.",
+        "Infer spring stiffness from force–extension measurements."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the physical model",
+          "paragraphs": [
+            "An ideal spring exerts a force proportional to how far its length differs from its relaxed length. The constant k, measured in N/m, describes stiffness: a larger k means a larger force for the same deformation. Measure extension or compression from the spring’s natural length, not from an arbitrary ruler origin. The ideal model assumes negligible spring mass and operation within the linear elastic range.",
+            "For a horizontal spring attached to an object, choose signed displacement x from the relaxed position. Hooke’s law is Fx=−kx: stretch to the right and the force points left; compress to the left and it points right. The minus sign encodes restoration toward the relaxed configuration. It does not imply spring force is always negative or always opposite velocity. A block moving toward equilibrium has spring force in the same direction as its velocity.",
+            "A vertical spring at rest is stretched by an attached mass until its upward force balances gravity. The extension then satisfies kΔL=mg. The spring force alone restores the spring’s relaxed length; the net force from spring plus gravity restores the mass toward its shifted vertical equilibrium. Plot applied force magnitude against extension in a slow stretching experiment: the linear slope is k. A nonzero extension intercept may reveal an incorrect relaxed-length reference."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Signed spring force",
+          "expression": "Fx = −kx",
+          "conditions": "x is signed deformation from relaxed length along the spring; ideal linear response."
+        },
+        {
+          "label": "Vertical static extension",
+          "expression": "ΔL = mg/k",
+          "conditions": "One hanging mass at rest; spring vertical; no other vertical force."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Spring Forces",
+        "headers": [
+          "Signed deformation x",
+          "Force for k=200 N/m",
+          "Direction"
+        ],
+        "rows": [
+          [
+            "−0.03 m",
+            "+6 N",
+            "Positive x"
+          ],
+          [
+            "0 m",
+            "0 N",
+            "None"
+          ],
+          [
+            "+0.03 m",
+            "−6 N",
+            "Negative x"
+          ]
+        ],
+        "interpretation": "The force–deformation graph is a straight line with slope −k and passes through zero at the relaxed configuration."
+      },
+      "worked": {
+        "title": "Model → calculate → check",
+        "prompt": "A spring with k=200 N/m is attached to a 0.50 kg block on a frictionless horizontal track. The block is held 0.030 m left of the relaxed position and released. Find its initial spring force and acceleration.",
+        "steps": [
+          {
+            "label": "Choose the system",
+            "text": "Take right positive, so the initial deformation is x=−0.030 m."
+          },
+          {
+            "label": "Translate the model",
+            "text": "Hooke’s law gives Fx=−(200)(−0.030)=+6.0 N."
+          },
+          {
+            "label": "Calculate",
+            "text": "The spring is the only horizontal force, so ax=Fx/m=6.0/0.50=+12 m/s²."
+          }
+        ],
+        "answer": "Initial force 6.0 N right; acceleration 12 m/s² right.",
+        "check": "Compression must push the block back toward the relaxed position, which is to its right."
+      },
+      "misconception": {
+        "claim": "A spring force always opposes the object’s velocity.",
+        "correction": "It opposes displacement from relaxed length; when the object moves toward that position, force and velocity can align."
+      },
+      "checkpoint": {
+        "prompt": "Predict: a second identical spring is attached beside the first so both have the same deformation. What happens to the total restoring force?",
+        "answer": "It doubles.",
+        "reasoning": "Each exerts −kx, so their sum is −2kx at the same deformation."
+      },
+      "takeaways": [
+        "Measure deformation from relaxed length.",
+        "The sign of Hooke’s law encodes direction.",
+        "Slope of applied force magnitude versus deformation magnitude gives stiffness."
+      ],
+      "ced": [
+        "2.8.A"
+      ]
+    },
+    {
+      "id": "2.9",
+      "title": "Circular Motion",
+      "minutes": 35,
+      "objectives": [
+        "Resolve circular acceleration into radial and tangential components.",
+        "Identify real forces supplying radial acceleration and derive circular-orbit scaling."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the physical model",
+          "paragraphs": [
+            "A changing velocity direction is acceleration, even at constant speed. For a circular path of radius r, the radial acceleration is v²/r toward the center. If speed also changes, a tangential component accompanies the radial one. The full acceleration is their vector sum. Velocity is tangent to the circle; it is not directed toward the center. If the constraint disappears, instantaneous motion continues along that tangent.",
+            "Centripetal names a required net radial effect, not a new interaction. Draw gravity, tension, normal force, or friction, then add their inward components and set the sum equal to mv²/r. At the top of a vertical inside loop, gravity and contact can both point inward; at the bottom, gravity opposes the inward direction. For a frictionless bank, resolve normal force: N cosθ=mg and N sinθ=mv²/r. For a conical pendulum, replace N by tension with the angle measured from vertical, obtaining the same tangent relation.",
+            "For a circular satellite orbit, gravity provides the radial force: GMm/r²=mv²/r. Combining this with v=2πr/T yields T²=4π²r³/(GM). The satellite mass cancels, but the central mass does not. The course treats friction on banked curves qualitatively and reserves quantitative banked-curve work for cases requiring no friction; Kepler’s first and second laws are not required here. For an object held to an inside loop by a pushing contact or taut string, the limiting top speed is √(gr) when that contact or tension reaches zero.",
+            "On a banked curve, first compare the speed with the no-friction design speed √(rg tanθ). Above that speed, the vehicle tends to slip up the bank and static friction acts down the slope, helping supply more inward force. Below the design speed, the tendency is down the bank and friction acts up the slope. At the design speed no friction is required. These directions refer to impending motion relative to the road, not automatically opposite the vehicle’s forward velocity."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Radial dynamics",
+          "expression": "ΣFr,inward = mv²/r",
+          "conditions": "Use the net inward components of actual forces; r is the path radius."
+        },
+        {
+          "label": "Uniform circular motion",
+          "expression": "v = 2πr/T; f = 1/T",
+          "conditions": "Constant speed and radius; T is period, f is frequency."
+        },
+        {
+          "label": "Circular orbit",
+          "expression": "T² = 4π²r³/(GM)",
+          "conditions": "Gravity is the only radial force; satellite mass is negligible compared with spherical central mass M."
+        },
+        {
+          "label": "Frictionless bank",
+          "expression": "tanθ = v²/(rg)",
+          "conditions": "θ is bank angle above horizontal; no friction required; no vertical acceleration."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Circular Motion",
+        "headers": [
+          "Location in a vertical inside loop",
+          "Inward direction",
+          "Radial equation"
+        ],
+        "rows": [
+          [
+            "Top",
+            "Down",
+            "mg+N=mv²/r"
+          ],
+          [
+            "Bottom",
+            "Up",
+            "N−mg=mv²/r"
+          ],
+          [
+            "Side",
+            "Horizontal toward center",
+            "N=mv²/r if gravity is purely tangential"
+          ]
+        ],
+        "interpretation": "Identical force names can have different radial signs at different locations. Radial acceleration is toward the center everywhere."
+      },
+      "worked": {
+        "title": "Model → calculate → check",
+        "prompt": "A 0.50 kg bead moves inside a smooth vertical circular track of radius 2.0 m. Its speed at the top is 6.0 m/s. Use g≈10 m/s². Find the normal force there and the minimum top speed for contact.",
+        "steps": [
+          {
+            "label": "Choose the system",
+            "text": "At the top, inward is downward. The bead has mg and N downward, so mg+N=mv²/r."
+          },
+          {
+            "label": "Translate the model",
+            "text": "The required inward force is (0.50)(36)/2=9 N. Subtract mg=5 N to obtain N=4 N downward."
+          },
+          {
+            "label": "Calculate",
+            "text": "At the limiting speed the pushing contact is zero: mg=mvmin²/r, so vmin=√(gr)=√20≈4.47 m/s."
+          }
+        ],
+        "answer": "Normal force 4 N downward; minimum top speed about 4.47 m/s.",
+        "check": "6.0 m/s exceeds the minimum, so a positive inward normal force is physically possible."
+      },
+      "misconception": {
+        "claim": "A centripetal force must be added beside gravity and tension.",
+        "correction": "The inward sum of gravity, tension, and other actual interactions is the centripetal force requirement."
+      },
+      "checkpoint": {
+        "prompt": "Predict: for circular orbits around the same central mass, increase radius by a factor of 4. How does period change?",
+        "answer": "The period increases by a factor of 8.",
+        "reasoning": "T² is proportional to r³, so Tnew/Told=4^(3/2)=8."
+      },
+      "takeaways": [
+        "Uniform speed does not imply zero acceleration.",
+        "Sum real force components along the radial direction.",
+        "Circular-orbit period obeys T² proportional to r³ for fixed central mass."
+      ],
+      "ced": [
+        "2.9.A",
+        "2.9.B"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "u2q1",
+      "topic": "2.1",
+      "prompt": "A 1 kg mass is at x=0 and a 3 kg mass at x=4 m. Where is their center of mass?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 m",
+          "feedback": "This places the center closer to the smaller mass."
+        },
+        {
+          "id": "b",
+          "text": "3 m",
+          "feedback": "Correct: the larger mass weights the average toward x=4 m."
+        },
+        {
+          "id": "c",
+          "text": "4 m",
+          "feedback": "The smaller mass still contributes and prevents the center from being at the larger mass."
+        },
+        {
+          "id": "d",
+          "text": "2 m",
+          "feedback": "That is the unweighted midpoint; the masses are unequal."
+        }
+      ],
+      "correct": "b",
+      "explanation": "xcm=(1×0+3×4)/(1+3)=3 m."
+    },
+    {
+      "id": "u2q2",
+      "topic": "2.1",
+      "prompt": "Two carts push apart using a compressed spring between them on a frictionless horizontal track. For the carts-plus-spring system, the push forces are:",
+      "options": [
+        {
+          "id": "a",
+          "text": "internal, and must accelerate the system’s center of mass",
+          "feedback": "Internal paired forces sum to zero."
+        },
+        {
+          "id": "b",
+          "text": "absent, because the net force is zero",
+          "feedback": "Zero net force does not mean no interactions exist."
+        },
+        {
+          "id": "c",
+          "text": "internal, and cannot change the system’s horizontal center-of-mass velocity",
+          "feedback": "Correct: both sides of each interaction are inside the boundary."
+        },
+        {
+          "id": "d",
+          "text": "external, because each cart changes velocity",
+          "feedback": "A part may change velocity because of an internal interaction."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Each cart changes motion, but internal forces cancel in the system sum. With zero external horizontal force, the center-of-mass velocity is constant."
+    },
+    {
+      "id": "u2q3",
+      "topic": "2.2",
+      "prompt": "A ball is moving upward after leaving a hand. Air resistance is negligible. Which force diagram is appropriate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gravity down and a velocity force up",
+          "feedback": "Velocity is not an interaction."
+        },
+        {
+          "id": "b",
+          "text": "One downward gravitational force",
+          "feedback": "Correct: hand contact ended at release."
+        },
+        {
+          "id": "c",
+          "text": "Gravity down and a hand force up",
+          "feedback": "The hand is no longer touching the ball."
+        },
+        {
+          "id": "d",
+          "text": "No forces until the ball reaches its peak",
+          "feedback": "Gravity acts throughout the flight."
+        }
+      ],
+      "correct": "b",
+      "explanation": "After release the only modeled interaction is Earth’s gravitational pull, so acceleration is downward even while velocity is upward."
+    },
+    {
+      "id": "u2q4",
+      "topic": "2.2",
+      "prompt": "A box on a horizontal floor is pulled upward and right by a rope. It has no vertical acceleration. If the upward rope component is 8 N and the weight is 30 N, the normal force is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 N",
+          "feedback": "This is only the rope’s upward component."
+        },
+        {
+          "id": "b",
+          "text": "38 N",
+          "feedback": "An upward rope force reduces, rather than increases, the required support."
+        },
+        {
+          "id": "c",
+          "text": "30 N",
+          "feedback": "The floor does not support the part already supported by the rope."
+        },
+        {
+          "id": "d",
+          "text": "22 N",
+          "feedback": "Correct: floor plus rope together balance weight."
+        }
+      ],
+      "correct": "d",
+      "explanation": "N+8−30=0 gives N=22 N."
+    },
+    {
+      "id": "u2q5",
+      "topic": "2.3",
+      "prompt": "During contact, a 1000 kg vehicle exerts a 2000 N force on a 500 kg cart. What is the cart’s force on the vehicle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2000 N in the opposite direction",
+          "feedback": "Correct: the same interaction has equal and opposite forces."
+        },
+        {
+          "id": "b",
+          "text": "1000 N in the opposite direction",
+          "feedback": "Mass ratio changes acceleration, not paired force magnitude."
+        },
+        {
+          "id": "c",
+          "text": "4000 N in the opposite direction",
+          "feedback": "The lighter cart does not exert a larger paired force."
+        },
+        {
+          "id": "d",
+          "text": "2000 N in the same direction",
+          "feedback": "The forces have opposite directions."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Newton’s third law fixes the paired force at 2000 N opposite the force on the cart, independently of their masses."
+    },
+    {
+      "id": "u2q6",
+      "topic": "2.3",
+      "prompt": "Two carts, 2 kg and 4 kg, are linked by an ideal string on a frictionless track. A 12 N pull acts on the 4 kg cart. What is the tension?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 N",
+          "feedback": "Correct: tension accelerates the 2 kg cart at 2 m/s²."
+        },
+        {
+          "id": "b",
+          "text": "6 N",
+          "feedback": "The masses do not receive equal shares of the external force."
+        },
+        {
+          "id": "c",
+          "text": "8 N",
+          "feedback": "That equals the net force on the 4 kg cart, not the tension on the 2 kg cart."
+        },
+        {
+          "id": "d",
+          "text": "12 N",
+          "feedback": "The external pull accelerates both carts; not all of it is transmitted as tension."
+        }
+      ],
+      "correct": "a",
+      "explanation": "The combined acceleration is 12/(2+4)=2 m/s². The 2 kg cart has T=ma=4 N."
+    },
+    {
+      "id": "u2q7",
+      "topic": "2.4",
+      "prompt": "A velocity–time graph is horizontal at −4 m/s. For a constant-mass object, the net force is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "positive because the object moves toward the origin",
+          "feedback": "The origin’s location does not determine net force."
+        },
+        {
+          "id": "b",
+          "text": "unknown because mass is unspecified",
+          "feedback": "Zero acceleration implies zero net force for any finite mass."
+        },
+        {
+          "id": "c",
+          "text": "zero",
+          "feedback": "Correct: the graph’s slope, hence acceleration, is zero."
+        },
+        {
+          "id": "d",
+          "text": "negative because velocity is negative",
+          "feedback": "Force follows acceleration, not velocity."
+        }
+      ],
+      "correct": "c",
+      "explanation": "The velocity is constant, so a=0. Newton’s second law gives ΣF=ma=0."
+    },
+    {
+      "id": "u2q8",
+      "topic": "2.4",
+      "prompt": "A train brakes while a loose puck slides on a nearly frictionless floor. Which frame is approximately inertial during the braking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The braking train frame",
+          "feedback": "A force-free puck appears to accelerate in this frame."
+        },
+        {
+          "id": "b",
+          "text": "Both frames because both observers see the puck",
+          "feedback": "The ability to observe does not make a frame inertial."
+        },
+        {
+          "id": "c",
+          "text": "Neither, because the puck moves",
+          "feedback": "Motion of an observed object does not disqualify a frame."
+        },
+        {
+          "id": "d",
+          "text": "The ground frame",
+          "feedback": "Correct: the train accelerates relative to the ground."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Relative to the ground, the puck’s horizontal velocity is nearly constant. Relative to the braking train it changes without a new horizontal interaction."
+    },
+    {
+      "id": "u2q9",
+      "topic": "2.5",
+      "prompt": "A 3 kg object experiences 14 N right and 5 N left. Its acceleration is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 m/s² left",
+          "feedback": "The larger force points right."
+        },
+        {
+          "id": "b",
+          "text": "14/3 m/s² right",
+          "feedback": "This ignores the leftward force."
+        },
+        {
+          "id": "c",
+          "text": "19/3 m/s² right",
+          "feedback": "The opposing forces must be subtracted."
+        },
+        {
+          "id": "d",
+          "text": "3 m/s² right",
+          "feedback": "Correct: use the 9 N vector sum."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Take right positive: ΣFx=14−5=9 N and ax=9/3=3 m/s²."
+    },
+    {
+      "id": "u2q10",
+      "topic": "2.5",
+      "prompt": "A 2 kg cart initially moves right at 6 m/s. A constant 4 N net force acts left for 2 s. Its final velocity is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 m/s right",
+          "feedback": "The acceleration opposes the initial motion."
+        },
+        {
+          "id": "b",
+          "text": "2 m/s right",
+          "feedback": "Correct: leftward acceleration reduces the initial rightward speed."
+        },
+        {
+          "id": "c",
+          "text": "2 m/s left",
+          "feedback": "The velocity has not yet crossed zero."
+        },
+        {
+          "id": "d",
+          "text": "4 m/s left",
+          "feedback": "This treats the change in velocity as the final velocity."
+        }
+      ],
+      "correct": "b",
+      "explanation": "With right positive, a=−4/2=−2 m/s² and v=6+(−2)(2)=+2 m/s."
+    },
+    {
+      "id": "u2q11",
+      "topic": "2.5",
+      "prompt": "A graph of net force on the vertical axis versus acceleration on the horizontal axis is a straight line through the origin with slope 1.5 N/(m/s²). What does its slope represent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A velocity of 1.5 m/s",
+          "feedback": "The slope units simplify to kg, not m/s."
+        },
+        {
+          "id": "b",
+          "text": "A mass of 1.5 kg",
+          "feedback": "Correct: F=ma, so this slope is m."
+        },
+        {
+          "id": "c",
+          "text": "A force of 1.5 N",
+          "feedback": "The slope is a ratio, not the force-axis intercept."
+        },
+        {
+          "id": "d",
+          "text": "An inverse mass of 1.5 kg⁻¹",
+          "feedback": "That interpretation would apply to acceleration versus force."
+        }
+      ],
+      "correct": "b",
+      "explanation": "N/(m/s²)=(kg·m/s²)/(m/s²)=kg, and the proportionality constant in F=ma is mass."
+    },
+    {
+      "id": "u2q12",
+      "topic": "2.5",
+      "prompt": "A block slides down a frictionless 30° incline near Earth. Use g≈10 m/s². What is its acceleration down the incline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 m/s²",
+          "feedback": "Correct: only the downhill component of gravity accelerates it."
+        },
+        {
+          "id": "b",
+          "text": "8.66 m/s²",
+          "feedback": "This uses the perpendicular cosine component."
+        },
+        {
+          "id": "c",
+          "text": "10 m/s²",
+          "feedback": "The normal force cancels the perpendicular part of gravity."
+        },
+        {
+          "id": "d",
+          "text": "0 m/s²",
+          "feedback": "Normal force does not cancel the downhill component."
+        }
+      ],
+      "correct": "a",
+      "explanation": "a=mg sin30°/m=g sin30°=5 m/s²."
+    },
+    {
+      "id": "u2q13",
+      "topic": "2.6",
+      "prompt": "At distance 3R from a spherical planet’s center, compared with at its surface of radius R, gravitational field strength is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/9 as large",
+          "feedback": "Correct: field follows inverse distance squared."
+        },
+        {
+          "id": "b",
+          "text": "1/3 as large",
+          "feedback": "Gravity has an inverse-square, not inverse-linear, dependence."
+        },
+        {
+          "id": "c",
+          "text": "9 times as large",
+          "feedback": "Increasing distance weakens the field."
+        },
+        {
+          "id": "d",
+          "text": "1/4 as large",
+          "feedback": "3R is the stated center distance; do not reinterpret it as altitude 2R in the formula incorrectly."
+        }
+      ],
+      "correct": "a",
+      "explanation": "g(3R)/g(R)=R²/(3R)²=1/9."
+    },
+    {
+      "id": "u2q14",
+      "topic": "2.6",
+      "prompt": "A 50 kg person accelerates upward at 2 m/s² in an elevator. With g≈10 m/s², the scale reads:",
+      "options": [
+        {
+          "id": "a",
+          "text": "500 N",
+          "feedback": "This would give zero vertical acceleration."
+        },
+        {
+          "id": "b",
+          "text": "400 N",
+          "feedback": "This would produce downward acceleration."
+        },
+        {
+          "id": "c",
+          "text": "600 N",
+          "feedback": "Correct: support must exceed gravity to accelerate upward."
+        },
+        {
+          "id": "d",
+          "text": "100 N",
+          "feedback": "That is net force, not the support force."
+        }
+      ],
+      "correct": "c",
+      "explanation": "N−mg=ma gives N=50(10+2)=600 N."
+    },
+    {
+      "id": "u2q15",
+      "topic": "2.6",
+      "prompt": "A satellite occupant is apparently weightless in circular orbit. Which statement explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A real outward force cancels gravity in an inertial frame",
+          "feedback": "There is a nonzero inward net force in the inertial frame."
+        },
+        {
+          "id": "b",
+          "text": "The occupant’s mass vanishes",
+          "feedback": "Mass remains and gravity still acts."
+        },
+        {
+          "id": "c",
+          "text": "The gravitational field is exactly zero",
+          "feedback": "Gravity supplies orbital acceleration."
+        },
+        {
+          "id": "d",
+          "text": "The occupant and spacecraft are both freely falling with negligible support force",
+          "feedback": "Correct: apparent weight is associated with support."
+        }
+      ],
+      "correct": "d",
+      "explanation": "The occupant and craft share gravitational acceleration. With little contact support, a scale reads nearly zero although gravitational force is not zero."
+    },
+    {
+      "id": "u2q16",
+      "topic": "2.7",
+      "prompt": "A 4 kg block remains at rest under an 8 N horizontal push. If μs=0.50 and g≈10 m/s², static friction is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 N",
+          "feedback": "Correct: this is the force required for balance, below the 20 N maximum."
+        },
+        {
+          "id": "b",
+          "text": "20 N",
+          "feedback": "μsN is the maximum, not the actual value in every case."
+        },
+        {
+          "id": "c",
+          "text": "0 N",
+          "feedback": "A nonzero push requires a balancing force for rest."
+        },
+        {
+          "id": "d",
+          "text": "12 N",
+          "feedback": "Subtracting the push from the maximum does not give friction."
+        }
+      ],
+      "correct": "a",
+      "explanation": "N=40 N and fs,max=20 N. Since 8 N is sufficient to balance the push, actual static friction is 8 N opposite it."
+    },
+    {
+      "id": "u2q17",
+      "topic": "2.7",
+      "prompt": "A 2 kg block slides right on a level surface with μk=0.20 and no other horizontal force. Use g≈10 m/s². Its acceleration is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 m/s² right",
+          "feedback": "Friction opposes relative sliding."
+        },
+        {
+          "id": "b",
+          "text": "2 m/s² left",
+          "feedback": "Correct: fk=4 N and a=fk/m=2 m/s² opposite sliding."
+        },
+        {
+          "id": "c",
+          "text": "0.2 m/s² left",
+          "feedback": "The coefficient is dimensionless and must multiply g here."
+        },
+        {
+          "id": "d",
+          "text": "4 m/s² left",
+          "feedback": "4 N is friction force; divide by mass to get acceleration."
+        }
+      ],
+      "correct": "b",
+      "explanation": "N=mg=20 N; fk=0.20×20=4 N left; a=4/2=2 m/s² left."
+    },
+    {
+      "id": "u2q18",
+      "topic": "2.7",
+      "prompt": "A block initially at rest on the ground is placed on a belt moving right. While the block slips on the belt, friction on the block points:",
+      "options": [
+        {
+          "id": "a",
+          "text": "nowhere, because the block was initially at rest",
+          "feedback": "The surfaces have relative motion as soon as they touch."
+        },
+        {
+          "id": "b",
+          "text": "left, because friction always opposes motion relative to Earth",
+          "feedback": "Relative motion at the contact is what matters."
+        },
+        {
+          "id": "c",
+          "text": "right, and the block speeds up",
+          "feedback": "Correct: friction opposes the block’s leftward slipping relative to the belt."
+        },
+        {
+          "id": "d",
+          "text": "up, because the belt supports the block",
+          "feedback": "The normal force supports the block; friction is tangential."
+        }
+      ],
+      "correct": "c",
+      "explanation": "The block is slower than the belt, so relative to the belt it slides left. Kinetic friction therefore points right on the block."
+    },
+    {
+      "id": "u2q19",
+      "topic": "2.8",
+      "prompt": "An ideal spring has k=80 N/m. Its attached block is displaced x=−0.05 m from the relaxed position. The spring force is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "+4 N",
+          "feedback": "Correct: −kx is positive for negative x."
+        },
+        {
+          "id": "b",
+          "text": "−0.000625 N",
+          "feedback": "Hooke’s law multiplies k and x, not x/k."
+        },
+        {
+          "id": "c",
+          "text": "+16 N",
+          "feedback": "Multiply k by deformation; do not divide k by an unrelated factor."
+        },
+        {
+          "id": "d",
+          "text": "−4 N",
+          "feedback": "Compression to the negative side gives a positive restoring force."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Fx=−(80)(−0.05)=+4 N."
+    },
+    {
+      "id": "u2q20",
+      "topic": "2.8",
+      "prompt": "In a slow stretching experiment, the applied force increases from 2 N at 0.01 m extension to 6 N at 0.03 m extension. The spring constant is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "300 N/m",
+          "feedback": "Use corresponding changes or a consistent force-to-extension ratio."
+        },
+        {
+          "id": "b",
+          "text": "0.005 N/m",
+          "feedback": "This is the numerical inverse slope and has the wrong interpretation."
+        },
+        {
+          "id": "c",
+          "text": "200 N/m",
+          "feedback": "Correct: ΔF/Δx=4/0.02."
+        },
+        {
+          "id": "d",
+          "text": "4 N/m",
+          "feedback": "The force difference must be divided by the extension difference."
+        }
+      ],
+      "correct": "c",
+      "explanation": "For a linear ideal spring, k=(6−2)/(0.03−0.01)=200 N/m."
+    },
+    {
+      "id": "u2q21",
+      "topic": "2.9",
+      "prompt": "A car rounds a level curve at constant speed. Which statement is correct in the ground frame?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An outward force must exceed the inward force",
+          "feedback": "The net force is inward for circular motion."
+        },
+        {
+          "id": "b",
+          "text": "Its acceleration points toward the center",
+          "feedback": "Correct: velocity direction changes continuously."
+        },
+        {
+          "id": "c",
+          "text": "Its net force points along its velocity",
+          "feedback": "That would change speed rather than produce a purely radial acceleration."
+        },
+        {
+          "id": "d",
+          "text": "Its acceleration is zero because speed is constant",
+          "feedback": "Acceleration responds to direction as well as speed."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Uniform circular motion has a=v²/r inward. On a level road, static friction can provide this inward force."
+    },
+    {
+      "id": "u2q22",
+      "topic": "2.9",
+      "prompt": "For a 0.4 kg object moving at 5 m/s in a circle of radius 2 m, the required net inward force is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "12.5 N",
+          "feedback": "That is the numerical acceleration in m/s², before multiplying by mass."
+        },
+        {
+          "id": "b",
+          "text": "1 N",
+          "feedback": "The speed must be squared."
+        },
+        {
+          "id": "c",
+          "text": "5 N",
+          "feedback": "Correct: mv²/r=(0.4)(25)/2."
+        },
+        {
+          "id": "d",
+          "text": "10 N",
+          "feedback": "The radius divides the numerator."
+        }
+      ],
+      "correct": "c",
+      "explanation": "ΣFr=mv²/r=(0.4)(5²)/2=5 N."
+    },
+    {
+      "id": "u2q23",
+      "topic": "2.9",
+      "prompt": "A frictionless banked curve has radius 40 m and bank angle θ with tanθ=0.25. With g≈10 m/s², the speed requiring no friction is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 m/s",
+          "feedback": "This omits the factor tanθ."
+        },
+        {
+          "id": "b",
+          "text": "100 m/s",
+          "feedback": "100 is v², not v."
+        },
+        {
+          "id": "c",
+          "text": "5 m/s",
+          "feedback": "Take the square root of the full product 40×10×0.25."
+        },
+        {
+          "id": "d",
+          "text": "10 m/s",
+          "feedback": "Correct: v=√(rg tanθ)=√100."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Divide N sinθ=mv²/r by N cosθ=mg to obtain v²=rg tanθ=100 m²/s²."
+    },
+    {
+      "id": "u2q24",
+      "topic": "2.9",
+      "prompt": "Two low-mass satellites orbit the same spherical planet in circles. Satellite B has twice A’s orbital radius. TB/TA equals:",
+      "options": [
+        {
+          "id": "a",
+          "text": "2√2",
+          "feedback": "Correct: period scales as r^(3/2)."
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "feedback": "That is the inverse-square force scaling denominator, not period scaling."
+        },
+        {
+          "id": "c",
+          "text": "2",
+          "feedback": "Period is not proportional simply to radius."
+        },
+        {
+          "id": "d",
+          "text": "√2",
+          "feedback": "This omits one power of radius in the period relation."
+        }
+      ],
+      "correct": "a",
+      "explanation": "T²∝r³ implies TB/TA=√(2³)=2√2."
+    },
+    {
+      "id": "u2q25",
+      "topic": "2.7",
+      "prompt": "Students pull blocks horizontally across a level surface at constant speed; friction is the only other horizontal force. Plotting pulling force vertically against measured normal force horizontally gives a line through the origin. What is the slope?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The coefficient of static friction",
+          "feedback": "The blocks are already sliding, so this is not the slip threshold."
+        },
+        {
+          "id": "b",
+          "text": "The acceleration",
+          "feedback": "The acceleration is zero, but the graph can have nonzero slope."
+        },
+        {
+          "id": "c",
+          "text": "The block mass",
+          "feedback": "The graph is force versus force, so its slope is dimensionless."
+        },
+        {
+          "id": "d",
+          "text": "The coefficient of kinetic friction",
+          "feedback": "Correct: constant speed gives Fpull=fk=μkN."
+        }
+      ],
+      "correct": "d",
+      "explanation": "At constant velocity the horizontal forces balance. The equation of the graph is Fpull=μkN, making μk the dimensionless slope."
+    }
+  ],
+  "diagnosticIds": [
+    "u2q1",
+    "u2q3",
+    "u2q5",
+    "u2q7",
+    "u2q10",
+    "u2q11",
+    "u2q14",
+    "u2q16",
+    "u2q20",
+    "u2q24"
+  ],
+  "investigation": {
+    "title": "Measure mass dynamically and expose a hidden friction force",
+    "question": "Does acceleration depend linearly on applied horizontal force, and can the same graph reveal both inertial mass and nearly constant friction?",
+    "equipment": [
+      "Low-friction cart and level track",
+      "Force sensor pulling horizontally",
+      "Motion sensor or video with a distance scale",
+      "Balance and added masses",
+      "Computer or graph paper"
+    ],
+    "procedure": [
+      "Measure the cart’s total mass, including attached sensors and added masses; record the balance resolution.",
+      "Level the track by checking that an unforced cart has nearly constant velocity in both directions.",
+      "Choose right positive. Pull the cart right with the force sensor while recording force and velocity on a shared clock. Use only intervals in which it is already moving right and the force is approximately steady.",
+      "For each of at least six different pulling forces, calculate acceleration from a best-fit slope of velocity versus time and average force over exactly that interval. Repeat each force condition three times.",
+      "Keep mass, track, pull angle, and direction fixed. Reject runs in which the pull is appreciably vertical or the cart reaches an end stop.",
+      "Plot applied force vertically against acceleration horizontally. Add uncertainty ranges from repeated trials and sensor resolution."
+    ],
+    "analysis": [
+      "For rightward sliding with an approximately constant resistance f, write Fpull−f=ma, then rearrange Fpull=ma+f.",
+      "Fit a line across the full range rather than computing one pairwise ratio. Its slope estimates inertial mass; its force-axis intercept estimates resistance.",
+      "For example, fitted values Fpull=(0.80 kg)a+0.12 N imply mass 0.80 kg and resistance 0.12 N. At a=1.5 m/s² the predicted pull is 1.32 N.",
+      "Compare fitted mass with the independently measured mass using uncertainties. Repeat with a known added mass and predict the slope increase before taking data.",
+      "Inspect residuals. Curvature could indicate a speed-dependent resistance or changes in pull angle; a consistent offset could come from sensor zero error."
+    ],
+    "uncertainty": "Use several velocity samples in a linear fit to reduce the effect of position noise; avoid differentiating two adjacent noisy points. Force zero bias changes the intercept and may imitate friction. A tilt can also produce a nearly constant force offset, so reverse-direction trials help separate tilt from resistance. State whether observed discrepancies exceed repeat-to-repeat spread.",
+    "safety": "Keep the track below shoulder height and use a catcher before either end; keep added masses secured."
+  },
+  "frqs": [
+    {
+      "type": "Mathematical routines",
+      "title": "A cart, a hanging load, and a friction threshold",
+      "prompt": "A cart of mass M rests on a horizontal track and is connected by an ideal string over an ideal pulley to a hanging mass m. The cart has coefficients μs and μk with the track. The hanging mass is released from rest. Use g≈10 m/s² for numerical work. Let positive be toward the pulley for the cart and downward for the hanging mass.",
+      "parts": [
+        "(a) Describe a separate free-body diagram for each mass.",
+        "(b) Derive the condition on m for the system to begin moving with the hanging mass downward.",
+        "(c) If it does move that way, derive acceleration a and tension T.",
+        "(d) Evaluate a and T for M=3.0 kg, m=1.0 kg, μs=0.25, μk=0.20. Find the speed after the hanging mass descends 0.40 m."
+      ],
+      "solution": [
+        "(a) Cart: weight Mg down, normal force N up, tension T toward the pulley, and friction opposite the impending or actual motion. Hanging mass: mg down and T up. The cart’s vertical equation gives N=Mg.",
+        "(b) At rest the hanging mass requires T=mg. The cart then requires fs=T=mg. Rest is possible only if mg≤μsMg; motion starts downward when m>μsM. Equality is the limiting threshold.",
+        "(c) During downward motion, T−μkMg=Ma and mg−T=ma. Adding cancels the internal tension: a=g(m−μkM)/(M+m). Substituting into the hanging equation gives T=m(g−a)=mMg(1+μk)/(M+m).",
+        "(d) Threshold: 1.0 kg>0.25(3.0 kg)=0.75 kg, so motion starts. a=10(1−0.20×3)/(3+1)=1.0 m/s². T=1(10−1)=9.0 N. With constant acceleration and release from rest, v²=2aΔy=0.80 m²/s², so v≈0.894 m/s. Check: cart net force 9−6=3 N equals Ma; load net force 10−9=1 N equals ma."
+      ],
+      "rubric": [
+        {
+          "criterion": "Draw or describe all four forces on the cart with correct directions.",
+          "points": 1
+        },
+        {
+          "criterion": "Draw mg downward and T upward on the hanging mass.",
+          "points": 1
+        },
+        {
+          "criterion": "Use N=Mg and the maximum static force μsMg.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive the threshold m>μsM with an appropriate inequality.",
+          "points": 1
+        },
+        {
+          "criterion": "Write T−μkMg=Ma for sliding.",
+          "points": 1
+        },
+        {
+          "criterion": "Write mg−T=ma using a compatible sign convention.",
+          "points": 1
+        },
+        {
+          "criterion": "Obtain a=g(m−μkM)/(M+m).",
+          "points": 1
+        },
+        {
+          "criterion": "Derive T=m(g−a) or its equivalent symbolic form.",
+          "points": 1
+        },
+        {
+          "criterion": "Evaluate a=1.0 m/s² and T=9.0 N after checking the threshold.",
+          "points": 1
+        },
+        {
+          "criterion": "Use v²=2aΔy to obtain 0.894 m/s with units.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Translation between representations",
+      "title": "From an elevator’s velocity graph to the scale",
+      "prompt": "A 60 kg rider stands on a scale in an elevator. Up is positive and g≈10 m/s². The elevator velocity changes linearly from 0 to +4 m/s during 0–2 s, stays at +4 m/s during 2–5 s, then changes linearly to 0 during 5–9 s. Ignore brief transitions at the corners.",
+      "parts": [
+        "(a) Sketch velocity versus time with labeled values and units, then construct the corresponding acceleration graph.",
+        "(b) Describe and compare the rider’s free-body diagrams in the three intervals.",
+        "(c) Construct a quantitative normal-force-versus-time graph.",
+        "(d) Use the velocity graph to find total vertical displacement. Explain how the rider can move upward while the scale reads below mg."
+      ],
+      "solution": [
+        "(a) The velocity graph connects (0,0), (2,4), (5,4), and (9,0), with time in s and velocity in m/s. Its slopes give +2 m/s² for 0–2 s, 0 for 2–5 s, and −1 m/s² for 5–9 s; acceleration is horizontal at these values on each open interval.",
+        "(b) Every free-body diagram contains only N upward and 600 N gravity downward. In the first interval N is longer than weight; in the middle they are equal; in the final interval N is shorter. Do not include a velocity or net-force arrow as an additional interaction.",
+        "(c) From N−mg=ma, N=60(10+a). Therefore the scale graph has plateaus at 720 N, 600 N, and 540 N over the respective intervals. The idealized jumps mark changes in acceleration.",
+        "(d) Displacement is the signed area under the velocity graph: (1/2)(2)(4)+(3)(4)+(1/2)(4)(4)=4+12+8=24 m upward. During the last interval velocity remains positive but decreases. Acceleration and net force are downward, so N<mg even though the rider still moves upward."
+      ],
+      "rubric": [
+        {
+          "criterion": "Place all four stated velocity graph points correctly with axes and units.",
+          "points": 2
+        },
+        {
+          "criterion": "Calculate and graph +2, 0, and −1 m/s² on the correct intervals.",
+          "points": 2
+        },
+        {
+          "criterion": "Show only upward normal force and downward gravity for the rider.",
+          "points": 1
+        },
+        {
+          "criterion": "Represent N>mg, N=mg, and N<mg in the respective diagrams.",
+          "points": 1
+        },
+        {
+          "criterion": "Write N−mg=ma with up positive.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate the three support forces 720, 600, and 540 N.",
+          "points": 2
+        },
+        {
+          "criterion": "Graph the support forces on the correct time intervals.",
+          "points": 1
+        },
+        {
+          "criterion": "Compute displacement as graph area and obtain 24 m upward.",
+          "points": 1
+        },
+        {
+          "criterion": "Explain that positive velocity and negative acceleration coexist during slowing.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Experimental design and analysis",
+      "title": "Extract a friction coefficient from several loads",
+      "prompt": "You have a wooden block, removable masses, a balance, a force sensor, and a level tabletop. Design an experiment to measure μk for the block–table contact. A sample run with several loads yields (normal force N, steady pulling force F): (10 N,2.1 N), (15 N,3.0 N), (20 N,4.1 N), (25 N,5.0 N), (30 N,6.1 N).",
+      "parts": [
+        "(a) Give a repeatable procedure and identify quantities to hold fixed.",
+        "(b) Specify graph axes and derive how its slope measures μk.",
+        "(c) Estimate μk from a line through the data and interpret a small nonzero intercept.",
+        "(d) Explain a likely bias if the force sensor is pulled upward at an unnoticed angle; propose a practical correction."
+      ],
+      "solution": [
+        "(a) Measure total block-plus-load mass for each trial and calculate N=mg for horizontal pulling with no vertical acceleration. Pull the block horizontally while it slides at steady speed. Record the mean sensor force during that steady interval, excluding the start-up peak. Use at least five loads and three repeats per load. Keep contact face, surface region, pull angle, and approximate speed fixed.",
+        "(b) Plot mean pulling force on the vertical axis versus calculated normal force on the horizontal axis. Horizontal force balance at constant speed gives Fpull=fk=μkN, so the best-fit slope is μk and is dimensionless.",
+        "(c) An endpoint estimate is (6.1−2.1)/(30−10)=0.20. A line using all points gives approximately the same slope and an intercept near +0.06 N. A small intercept could be sensor zero bias or a roughly load-independent resistance; it should not automatically be declared physical friction without checking uncertainty and zeroing.",
+        "(d) An upward pull reduces actual N below mg, and only the horizontal component of sensor force balances friction. Thus plotting the full sensor force against mg violates both assumptions; the net slope bias cannot be inferred from normal-force reduction alone without considering the angle and coefficient. Keep the string horizontal with a fixed-height guide, or measure angle α and use N=mg−F sinα and Fhorizontal=F cosα. Then replot horizontal force versus corrected N."
+      ],
+      "rubric": [
+        {
+          "criterion": "Measure total mass for each of at least five distinct normal forces.",
+          "points": 1
+        },
+        {
+          "criterion": "Measure force only while sliding at approximately constant speed.",
+          "points": 1
+        },
+        {
+          "criterion": "Repeat trials and control contact surface and pulling geometry.",
+          "points": 1
+        },
+        {
+          "criterion": "Choose Fpull vertically and N horizontally with units.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive Fpull=μkN from horizontal balance.",
+          "points": 1
+        },
+        {
+          "criterion": "Identify the slope as dimensionless μk.",
+          "points": 1
+        },
+        {
+          "criterion": "Estimate μk≈0.20 using changes across a substantial data range.",
+          "points": 1
+        },
+        {
+          "criterion": "Interpret a nonzero intercept as a possible bias and compare with uncertainty.",
+          "points": 1
+        },
+        {
+          "criterion": "Recognize that an angled pull changes both normal force and the horizontal force component.",
+          "points": 1
+        },
+        {
+          "criterion": "Give a valid correction using horizontal pulling or measured component equations.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Qualitative/quantitative translation",
+      "title": "A larger circular orbit",
+      "prompt": "Two small satellites A and B of equal mass follow circular orbits around the same spherical planet of mass M. A has orbital radius r; B has orbital radius 4r. Neglect other bodies and satellite masses compared with M.",
+      "parts": [
+        "(a) Without calculation, predict which satellite has greater speed and which has greater period; explain.",
+        "(b) Starting with a force equation, derive orbital speed in terms of G, M, and radius.",
+        "(c) Find vB/vA, aB/aA, and TB/TA.",
+        "(d) A student says the larger orbit requires a greater gravitational force because its circumference is greater. Evaluate the claim."
+      ],
+      "solution": [
+        "(a) B moves more slowly and takes longer to orbit. Gravity is weaker farther away, and the force condition for a circular orbit gives a lower orbital speed. Its path is also longer, so these effects both increase period.",
+        "(b) Gravity is the only force on a satellite: GMm/r²=mv²/r. Cancel m and multiply by r to obtain v²=GM/r, so v=√(GM/r). This is a derived consequence of the force model, not a rule about circumference alone.",
+        "(c) vB/vA=√(r/4r)=1/2. The acceleration ratio follows g∝1/r²: aB/aA=1/16. Since T=2πr/v, TB/TA=4/(1/2)=8.",
+        "(d) The claim is incorrect. Force depends on mass and center-to-center distance; for equal satellite masses, B’s gravitational force is 1/16 A’s. A longer path does not require a larger force. Force governs the rate of velocity change, while the orbit’s lower speed and larger radius require a smaller radial acceleration."
+      ],
+      "rubric": [
+        {
+          "criterion": "Predict lower speed for B with a force-based explanation.",
+          "points": 1
+        },
+        {
+          "criterion": "Predict a longer period for B and connect distance and speed.",
+          "points": 1
+        },
+        {
+          "criterion": "Write GMm/r²=mv²/r.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive v=√(GM/r) with cancellation of satellite mass.",
+          "points": 1
+        },
+        {
+          "criterion": "Obtain vB/vA=1/2.",
+          "points": 1
+        },
+        {
+          "criterion": "Obtain aB/aA=1/16.",
+          "points": 1
+        },
+        {
+          "criterion": "Obtain TB/TA=8 from distance divided by speed or Kepler scaling.",
+          "points": 1
+        },
+        {
+          "criterion": "Reject the circumference argument and state the equal-mass force ratio 1/16.",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "label": "System translation",
+      "expression": "ΣF⃗external=M a⃗cm; xcm=Σmᵢxᵢ/M",
+      "conditions": "Constant system mass; use an inertial frame and signed coordinates."
+    },
+    {
+      "label": "Interaction pairs",
+      "expression": "F⃗A on B=−F⃗B on A",
+      "conditions": "Same interaction, different receiving objects."
+    },
+    {
+      "label": "Gravity",
+      "expression": "Fg=GmM/r²; g=GM/r²; W=mg",
+      "conditions": "r is center distance; use g≈10 m/s² near Earth only when stated or appropriate."
+    },
+    {
+      "label": "Friction",
+      "expression": "fs≤μsN; fk=μkN",
+      "conditions": "Static force adjusts up to its maximum; kinetic model applies during relative sliding."
+    },
+    {
+      "label": "Spring",
+      "expression": "Fx=−kx",
+      "conditions": "x is signed deformation from relaxed length; ideal spring."
+    },
+    {
+      "label": "Circular motion",
+      "expression": "ac=v²/r; ΣFr=mv²/r; v=2πr/T; f=1/T",
+      "conditions": "Take inward positive for the radial sum; uniform motion for the period-speed relation."
+    },
+    {
+      "label": "Circular orbit",
+      "expression": "v=√(GM/r); T²=4π²r³/(GM)",
+      "conditions": "Gravity-only circular orbit around a much more massive spherical central body."
+    }
+  ],
+  "sourceNotes": [
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf",
+      "note": "Verified official Unit 2 title, 18–23% weighting, topic sequence 2.1–2.9, and learning-objective identifiers. Center-of-mass calculation scope: at most five particles in 2D or highly symmetric systems. Quantitative banked curves require no friction; frictional banked curves are qualitative. Kepler’s first and second laws are outside the required scope. All instruction, examples, questions, and rubrics here are original practice."
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description-clarifications-effective-fall-2026.pdf",
+      "note": "Checked Fall 2026 corrections for 2026–27 alignment: 2027 exam has 42 multiple-choice questions in 85 minutes and four free-response questions in 95 minutes. The four original FRQs here practice the official question categories; they are not College Board questions."
+    }
+  ]
+}

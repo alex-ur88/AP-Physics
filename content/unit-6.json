@@ -1,0 +1,1781 @@
+{
+  "number": 6,
+  "title": "Energy and Momentum of Rotating Systems",
+  "weight": "5–8%",
+  "bridge": "Unit 5 explained changes in rotation using torque and inertia. Now extend the energy and momentum tools from Units 3 and 4 to rotation. A torque acting through an angle transfers energy, while a torque acting for a time transfers angular momentum. Choosing the system and reference axis carefully lets you solve rolling motion, rotational collisions, changing body shapes, and satellite orbits.",
+  "overview": "A spinning wheel can store energy even when its center stays in place. A particle traveling in a straight line can carry angular momentum about a point it never touches. A satellite can speed up while its angular momentum remains constant. This chapter connects these ideas by separating energy accounting from angular-momentum accounting and by stating the conditions under which each conservation law applies. Use g = 10 m/s² for near-surface numerical examples; use the stated GM for orbital examples.",
+  "prerequisites": [
+    "Calculate torque and rotational inertia about a specified axis.",
+    "Apply linear kinetic energy, work, gravitational potential energy, and conservation of energy with a stated system boundary.",
+    "Interpret impulse as a signed force–time area and distinguish momentum conservation from kinetic-energy conservation.",
+    "Use a = Rα and v = Rω only when a justified no-slip constraint applies.",
+    "Apply gravitational force GMm/r² and inward acceleration v²/r for circular motion."
+  ],
+  "goals": [
+    "Calculate rotational and translational kinetic energy without double counting motion.",
+    "Connect torque–angle area to work and torque–time area to angular impulse.",
+    "Distinguish spin angular momentum from a particle’s angular momentum about a reference point.",
+    "Apply angular-momentum conservation to selected systems, including inelastic interactions and changing inertia.",
+    "Model rolling without slipping quantitatively and slipping qualitatively.",
+    "Use energy and angular momentum to explain circular and elliptical satellite motion and derive escape speed."
+  ],
+  "topics": [
+    {
+      "id": "6.1",
+      "title": "Rotational Kinetic Energy",
+      "minutes": 35,
+      "objectives": [
+        "Express rotational kinetic energy in terms of angular speed and inertia.",
+        "Connect the kinetic energies of individual masses to a rigid system’s rotational kinetic energy and distinguish CM translation from rotation."
+      ],
+      "explanations": [
+        {
+          "heading": "Add the energy of the moving mass",
+          "paragraphs": [
+            "A wheel rotating about a fixed axle has kinetic energy because its material points move, even if its center remains at rest. For a collection of small masses sharing angular speed ω, each contributes ½m(rω)². Adding these terms gives ½(Σmr²)ω² = ½Iω². Rotational kinetic energy is therefore ordinary kinetic energy organized around a useful common angular variable. A point mass moving on a circle has ½Iω² = ½mv²; those are two ways of describing the same energy, so adding both would count that motion twice.",
+            "Inertia and angular speed determine rotational energy about the specified axis. At fixed angular speed, doubling I doubles Krot; at fixed inertia, doubling the angular speed quadruples it. Clockwise and counterclockwise rotation with equal speed have equal kinetic energy because energy is a scalar and ω is squared. Greater energy does not by itself establish greater angular momentum: the two quantities depend differently on inertia and angular speed, so identify what is being held constant before comparing systems.",
+            "When a body’s center of mass moves while the body spins, a particularly useful decomposition is Ktotal = ½Mvcm² + ½Icmω². The second term must use the inertia about the center-of-mass axis parallel to the rotation axis. A rolling cylinder is a standard example, but the decomposition also describes a freely moving spinning disk. If instead you model rotation about a fixed axle using that axle’s inertia, ½Iaxleω² already accounts for every part of the object’s motion; do not add a separate CM kinetic-energy term to it."
+          ],
+          "bullets": [
+            "Name the axis attached to the inertia value.",
+            "Use the CM decomposition for combined translation and rotation.",
+            "Check whether two proposed terms describe independent motion or the same motion twice."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Rotation about a fixed axis",
+          "expression": "Krot = ½Iω²",
+          "conditions": "Rigid body sharing angular speed ω; I is about the stated axis."
+        },
+        {
+          "label": "Combined motion",
+          "expression": "Ktotal = ½Mvcm² + ½Icmω²",
+          "conditions": "Rigid body in planar motion; rotational term is about the center-of-mass axis."
+        },
+        {
+          "label": "Point mass consistency",
+          "expression": "½(mr²)ω² = ½m(rω)² = ½mv²",
+          "conditions": "Point mass at fixed radius; these equal expressions are not separate energies to be added."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "A fixed-axis rotor with I = 0.40 kg·m²",
+        "headers": [
+          "ω (rad/s)",
+          "ω² (rad²/s²)",
+          "Krot (J)"
+        ],
+        "rows": [
+          [
+            "−4",
+            "16",
+            "3.2"
+          ],
+          [
+            "−2",
+            "4",
+            "0.8"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "+2",
+            "4",
+            "0.8"
+          ],
+          [
+            "+4",
+            "16",
+            "3.2"
+          ]
+        ],
+        "interpretation": "K versus ω is a parabola symmetric about zero. K versus ω² is a straight line through the origin with slope I/2 = 0.20 kg·m². Energy cannot identify the rotational sense."
+      },
+      "worked": {
+        "title": "A moving, spinning disk",
+        "prompt": "A uniform solid disk of mass 2.0 kg and radius 0.30 m moves across a frictionless horizontal surface with center-of-mass speed 4.0 m/s while spinning at 10 rad/s. Its supplied central inertia is Icm = ½MR². Find translational, rotational, and total kinetic energy. No rolling constraint is assumed.",
+        "steps": [
+          {
+            "label": "Use the central inertia",
+            "text": "Icm = ½(2.0)(0.30²) = 0.090 kg·m². The axis is through the center and perpendicular to the disk’s face."
+          },
+          {
+            "label": "Compute separate contributions",
+            "text": "Ktrans = ½(2.0)(4.0²) = 16 J. Krot = ½(0.090)(10²) = 4.5 J."
+          },
+          {
+            "label": "Add without imposing a constraint",
+            "text": "Ktotal = 16 + 4.5 = 20.5 J. Here Rω = 3.0 m/s differs from vcm = 4.0 m/s; a no-slip rolling equation was not given and is unnecessary."
+          }
+        ],
+        "answer": "Ktrans = 16 J, Krot = 4.5 J, Ktotal = 20.5 J.",
+        "check": "Both terms have units kg·m²/s². Reversing the spin alone leaves the total energy unchanged."
+      },
+      "misconception": {
+        "claim": "A rotating object has no kinetic energy if its center of mass is stationary.",
+        "correction": "Its constituent masses can still move. Rotation about a stationary center contributes ½Icmω²."
+      },
+      "checkpoint": {
+        "prompt": "Predict: two fixed-axis rotors have equal rotational kinetic energy, but rotor B has four times rotor A’s inertia. Compare their angular speeds.",
+        "answer": "Rotor B’s angular speed is half rotor A’s.",
+        "reasoning": "Equal ½Iω² requires ω to vary as 1/√I, so multiplying I by four divides angular speed by two."
+      },
+      "takeaways": [
+        "Rotational energy sums the kinetic energy of moving mass.",
+        "At fixed I, energy depends on angular speed squared and not rotational sense.",
+        "Combine CM translation with rotation about CM to avoid double counting."
+      ],
+      "ced": [
+        "6.1.A"
+      ]
+    },
+    {
+      "id": "6.2",
+      "title": "Torque and Work",
+      "minutes": 35,
+      "objectives": [
+        "Calculate work transferred by a torque through an angular displacement.",
+        "Use the rotational work–energy theorem and distinguish net work from work by an individual torque."
+      ],
+      "explanations": [
+        {
+          "heading": "A turning force can transfer energy",
+          "paragraphs": [
+            "A tangential force applied at a rotating rim moves through arc length s = rΔθ. Its work is Fs = FrΔθ = τΔθ, which connects translational work to a torque description. The angle must be in radians. Torque alone does not guarantee energy transfer: a held wrench can exert torque without rotating. Work depends on both the turning effect and angular displacement. For an object rotating about a fixed axle, the net work of the external torques equals its change in rotational kinetic energy.",
+            "Assign torque and angular displacement consistent signs. A torque assisting the rotation does positive work, while an opposing torque does negative work. If a motor supplies +12 J and a brake removes 5 J, the rotational kinetic energy increases by 7 J. Work by one torque equals the total energy change only when all the other work terms are zero. A frictionless fixed axle may exert a substantial support force but does no work because its application point does not move.",
+            "For a torque that varies with angle, the signed area under the τ–θ graph gives work. Rectangles, triangles, and trapezoids allow algebraic calculation without calculus. Do not substitute the area under a torque–time graph: that area represents angular impulse and has different units. The transfer rate also has a rotational form, P = τω, so a constant torque transfers energy faster when the rotor turns faster. When several energy stores change, include gravitational, elastic, or thermal energy consistently instead of treating every decrease in mechanical energy as unexplained loss."
+          ],
+          "bullets": [
+            "Identify which torque’s work you are calculating.",
+            "Read the horizontal graph axis before interpreting its area.",
+            "A fixed-axis work calculation can avoid finding the elapsed time."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Constant torque work",
+          "expression": "W = τΔθ",
+          "conditions": "Torque constant over the angular interval; signs compatible; Δθ in radians."
+        },
+        {
+          "label": "Work–energy theorem",
+          "expression": "Wnet = ΔKrot = ½Iωf² − ½Iωi²",
+          "conditions": "Rigid body about a fixed axis; include work by every external torque."
+        },
+        {
+          "label": "Graph area and power",
+          "expression": "Area under τ–θ = W; P = τω",
+          "conditions": "Area signed; instantaneous power or constant quantities over an averaging interval; same rotational convention."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Torque versus angular position for a motor; the rotor moves through increasing θ",
+        "headers": [
+          "Angular interval",
+          "Motor torque",
+          "Work in interval"
+        ],
+        "rows": [
+          [
+            "0 to 2 rad",
+            "Constant +3 N·m",
+            "+6 J"
+          ],
+          [
+            "2 to 4 rad",
+            "Linearly falls from +3 to 0 N·m",
+            "+3 J"
+          ],
+          [
+            "4 to 5 rad",
+            "Constant −2 N·m",
+            "−2 J"
+          ]
+        ],
+        "interpretation": "The signed areas sum to +7 J. The first interval is a rectangle, the second a triangle, and the third a negative rectangle. These entries would represent angular impulse only if the horizontal axis were time instead of angle."
+      },
+      "worked": {
+        "title": "A motor works against a brake",
+        "prompt": "A rotor with fixed-axis inertia 0.50 kg·m² initially rotates positively at 2.0 rad/s. It turns through +3.0 rad while a motor exerts constant +2.0 N·m torque and a brake exerts constant −0.50 N·m torque. Find the work by each torque and the final angular speed.",
+        "steps": [
+          {
+            "label": "Calculate each energy transfer",
+            "text": "Wmotor = (+2.0)(+3.0) = +6.0 J. Wbrake = (−0.50)(+3.0) = −1.5 J. Net work is +4.5 J."
+          },
+          {
+            "label": "Set the energy balance",
+            "text": "Ki = ½(0.50)(2.0²) = 1.0 J. Thus Kf = Ki + Wnet = 1.0 + 4.5 = 5.5 J."
+          },
+          {
+            "label": "Recover angular speed",
+            "text": "5.5 = ½(0.50)ωf² gives ωf² = 22 rad²/s² and ωf = √22 = 4.69 rad/s. Rotation remains positive because net torque accelerates it in its initial sense."
+          }
+        ],
+        "answer": "Motor work +6.0 J; brake work −1.5 J; final angular speed 4.69 rad/s.",
+        "check": "τnet/I = 1.5/0.50 = 3.0 rad/s². Kinematics gives ωf² = 2.0² + 2(3.0)(3.0) = 22, matching the energy calculation."
+      },
+      "misconception": {
+        "claim": "The area under any torque graph is work.",
+        "correction": "Torque–angle area is work. Torque–time area is angular impulse. Always inspect the horizontal quantity and units."
+      },
+      "checkpoint": {
+        "prompt": "Predict: a motor exerts the same torque for one full turn in two trials. The second turn takes half as long. Compare motor work and average motor power.",
+        "answer": "Work is equal; average power is twice as large in the second trial.",
+        "reasoning": "Both have W = τ(2π), but Pavg = W/Δt increases when the same work is delivered in less time."
+      },
+      "takeaways": [
+        "Torque transfers energy through angular displacement.",
+        "Net torque work, including opposing contributions, determines ΔKrot.",
+        "Torque–angle area measures work; torque–time area measures a different transfer."
+      ],
+      "ced": [
+        "6.2.A"
+      ]
+    },
+    {
+      "id": "6.3",
+      "title": "Angular Momentum and Angular Impulse",
+      "minutes": 45,
+      "objectives": [
+        "Calculate angular momentum for a rotating rigid body and a point particle about a named reference.",
+        "Use torque–time area and angular-momentum–time slope to relate angular impulse to angular momentum change."
+      ],
+      "explanations": [
+        {
+          "heading": "Momentum about a reference axis",
+          "paragraphs": [
+            "A rigid body rotating about a fixed axis has angular momentum L = Iω in a one-dimensional signed convention. A larger inertia or angular velocity produces a larger angular-momentum magnitude if the other quantity is fixed. Angular momentum depends on the chosen reference axis, unlike the mass of the object. For a body rotating about its center of mass this is often called spin angular momentum; for the motion of a particle or the center of mass around a separate reference point it is often called orbital angular momentum.",
+            "A point particle has angular-momentum magnitude L = mvr sin φ about a reference point, where r runs from that point to the particle and φ is the angle between r and velocity. Equivalently, L = mvb, where b is the perpendicular distance from the reference point to the line of motion. A particle moving in a straight line can therefore have nonzero angular momentum. If its path passes directly through the reference point, b = 0 and its angular momentum about that point is zero. Using mvr without checking perpendicularity is a common error.",
+            "Net external torque changes angular momentum. A constant torque acting for time Δt delivers angular impulse τΔt, and a varying torque delivers the signed area under its torque–time curve. The net angular impulse equals ΔL. Conversely, the slope of an L–t graph is net torque. With fixed inertia this agrees with Στ = Iα, but the angular-momentum statement remains useful when inertia changes. We use scalar signs for opposite rotational senses in one plane; a three-dimensional vector-direction construction is outside this course’s treatment."
+          ],
+          "bullets": [
+            "State the point or axis about which angular momentum is measured.",
+            "Use perpendicular impact parameter b for a straight-moving particle.",
+            "Include external torques over the whole interval when finding net angular impulse."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Rigid rotation",
+          "expression": "L = Iω",
+          "conditions": "About the stated axis in the planar fixed-axis model; signed convention for opposite senses."
+        },
+        {
+          "label": "Particle angular momentum",
+          "expression": "|L| = mvr sin φ = mvb",
+          "conditions": "Particle about the stated reference point; b is perpendicular distance to its velocity line; mvr alone requires perpendicular r and v."
+        },
+        {
+          "label": "Angular impulse",
+          "expression": "ΔL = Lf − Li = τnet,avgΔt; area under τnet–t = ΔL",
+          "conditions": "Net external torque about the same reference axis throughout; use signed values."
+        },
+        {
+          "label": "Angular-momentum graph",
+          "expression": "Slope of L–t = τnet",
+          "conditions": "Local slope for instantaneous torque; secant slope for average torque over an interval."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Angular momentum of a rotor under piecewise constant net torque",
+        "headers": [
+          "Interval",
+          "τnet (N·m)",
+          "ΔL (kg·m²/s)",
+          "L at interval end if L0 = 1"
+        ],
+        "rows": [
+          [
+            "0–2 s",
+            "+2",
+            "+4",
+            "5"
+          ],
+          [
+            "2–3 s",
+            "0",
+            "0",
+            "5"
+          ],
+          [
+            "3–5 s",
+            "−1",
+            "−2",
+            "3"
+          ]
+        ],
+        "interpretation": "Each rectangular torque–time area changes L. The L–t graph rises with slope +2, levels off, then falls with slope −1. A declining L remains positive in the last interval, so decreasing angular momentum need not mean reversed rotation."
+      },
+      "worked": {
+        "title": "A particle and a torque pulse",
+        "prompt": "A 0.40 kg puck moves rightward at 5.0 m/s along a straight line 0.30 m below a reference point O. Separately, a rotor about O has inertia 0.20 kg·m² and initial positive angular velocity 1.0 rad/s. A positive torque pulse rises linearly from zero to 0.60 N·m during 0–2 s and returns linearly to zero during 2–4 s. Find the puck’s angular-momentum magnitude about O and the rotor’s final angular velocity.",
+        "steps": [
+          {
+            "label": "Use the puck’s impact parameter",
+            "text": "The perpendicular separation between O and the puck’s line of motion is b = 0.30 m. Thus |Lpuck| = mvb = 0.40(5.0)(0.30) = 0.60 kg·m²/s. No circular orbit is required."
+          },
+          {
+            "label": "Find the rotor’s initial momentum and impulse",
+            "text": "Li = Iωi = 0.20(1.0) = 0.20 kg·m²/s. The triangular torque–time area is ½(4.0 s)(0.60 N·m) = 1.20 kg·m²/s."
+          },
+          {
+            "label": "Apply angular impulse–momentum",
+            "text": "Lf = 0.20 + 1.20 = 1.40 kg·m²/s. Because I stays fixed, ωf = Lf/I = 1.40/0.20 = 7.0 rad/s."
+          }
+        ],
+        "answer": "Puck: |L| = 0.60 kg·m²/s about O; rotor: ωf = +7.0 rad/s.",
+        "check": "The pulse’s average torque is 0.30 N·m, so average α = 1.5 rad/s² and Δω = 1.5(4.0) = 6.0 rad/s, matching the result."
+      },
+      "misconception": {
+        "claim": "An object moving along a straight line has zero angular momentum.",
+        "correction": "It can have nonzero angular momentum about a point off that line. Angular momentum depends on the perpendicular offset from the chosen reference."
+      },
+      "checkpoint": {
+        "prompt": "Predict: a puck moves at constant velocity along a straight line past a reference point that lies off its path. Does its angular-momentum magnitude change as its distance from the point changes?",
+        "answer": "No.",
+        "reasoning": "The distance r and angle φ change, but r sin φ equals the fixed perpendicular path offset b. Therefore mvb remains constant."
+      },
+      "takeaways": [
+        "Angular momentum requires a reference axis or point.",
+        "Straight motion can carry orbital angular momentum.",
+        "Torque–time area gives ΔL, and L–time slope gives net torque."
+      ],
+      "ced": [
+        "6.3.A",
+        "6.3.B",
+        "6.3.C"
+      ]
+    },
+    {
+      "id": "6.4",
+      "title": "Conservation of Angular Momentum",
+      "minutes": 45,
+      "objectives": [
+        "Determine whether a selected system’s angular momentum remains constant by examining external torque.",
+        "Analyze changes in inertia and rotational interactions without assuming kinetic energy is conserved."
+      ],
+      "explanations": [
+        {
+          "heading": "Select the system before conserving anything",
+          "paragraphs": [
+            "A system’s total angular momentum remains constant when the net external torque about the chosen reference is zero. More generally, negligible external angular impulse makes angular momentum approximately constant over a short interaction. This does not require every external force to be zero: a support force applied at the selected axle can give the system linear impulse while providing no torque about that axle. Naming the system, axis, and interval is the physical justification for a conservation equation.",
+            "Internal torques transfer angular momentum between parts without changing their sum. When two coaxial disks rub against one another, each disk’s angular momentum changes because the friction torque from the other disk is external to that individual disk. For the combined two-disk system, those torques are internal and their effects cancel in the total. If axle torque is negligible, the sum of the initial angular momenta equals the sum at the end, even when the disks stick or reach a shared angular velocity. Opposite initial rotational senses must be represented with opposite signs.",
+            "A person on a rotating platform can pull masses inward and decrease I while maintaining the same total L. The angular speed then increases because Iω stays constant. Rotational kinetic energy can increase as well: at fixed L, K = L²/(2I), so reducing I raises K. The person’s muscles supply the added mechanical energy from internal chemical energy. In a sticking collision, by contrast, rotational kinetic energy usually decreases as energy becomes thermal or deformation energy. Angular-momentum conservation alone says nothing about conservation of kinetic energy."
+          ],
+          "bullets": [
+            "Account for angular momentum of incoming particles as well as an already spinning target.",
+            "Use the same reference axis before and after an interaction.",
+            "Check energy separately after solving the angular-momentum equation."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Conservation condition",
+          "expression": "τexternal,net = 0 → Ltotal,i = Ltotal,f",
+          "conditions": "Same system and reference axis; negligible net external angular impulse also gives an approximate equality over a short interval."
+        },
+        {
+          "label": "Changing inertia",
+          "expression": "Iiωi = Ifωf",
+          "conditions": "System has one common angular velocity at each endpoint; total external angular impulse is zero."
+        },
+        {
+          "label": "Coaxial rotational interaction",
+          "expression": "I1ω1,i + I2ω2,i = (I1 + I2)ωf",
+          "conditions": "Both components finish with common angular velocity; inertias about the same axle; negligible external torque."
+        },
+        {
+          "label": "Energy at fixed angular momentum",
+          "expression": "Krot = L²/(2I)",
+          "conditions": "One rigid rotational state; compares endpoints even if I changes between them; energy need not be conserved."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "A system keeps L = 12 kg·m²/s while its inertia changes",
+        "headers": [
+          "I (kg·m²)",
+          "ω = L/I (rad/s)",
+          "K = L²/(2I) (J)"
+        ],
+        "rows": [
+          [
+            "6",
+            "2",
+            "12"
+          ],
+          [
+            "4",
+            "3",
+            "18"
+          ],
+          [
+            "3",
+            "4",
+            "24"
+          ]
+        ],
+        "interpretation": "Halving I doubles ω and doubles K when L stays fixed. The energy increase requires an energy source inside or outside the chosen system; it is not evidence that angular momentum was added."
+      },
+      "worked": {
+        "title": "Two coaxial disks reach a common speed",
+        "prompt": "Disk A has inertia 0.30 kg·m² and turns counterclockwise at 8.0 rad/s. Disk B has inertia 0.10 kg·m² and turns clockwise at 4.0 rad/s about the same axle. They are brought into contact and eventually turn together. External torque about the axle is negligible. Find the shared angular velocity and the change in rotational kinetic energy.",
+        "steps": [
+          {
+            "label": "Choose system and signs",
+            "text": "Use both disks as the system, the common axle as reference, and counterclockwise positive. Contact friction is internal. Li = 0.30(8.0) + 0.10(−4.0) = 2.0 kg·m²/s."
+          },
+          {
+            "label": "Conserve total angular momentum",
+            "text": "If = 0.30 + 0.10 = 0.40 kg·m². Thus 2.0 = 0.40ωf and ωf = +5.0 rad/s."
+          },
+          {
+            "label": "Evaluate energy independently",
+            "text": "Ki = ½(0.30)(8.0²) + ½(0.10)(4.0²) = 9.6 + 0.8 = 10.4 J. Kf = ½(0.40)(5.0²) = 5.0 J. ΔK = −5.4 J."
+          },
+          {
+            "label": "Interpret the difference",
+            "text": "The 5.4 J decrease becomes internal energy through friction. Angular momentum remains 2.0 kg·m²/s because the internal torque pair exchanges it between disks without changing their sum."
+          }
+        ],
+        "answer": "ωf = 5.0 rad/s counterclockwise; rotational kinetic energy decreases by 5.4 J.",
+        "check": "Final component momenta are 1.5 and 0.5 kg·m²/s. Their changes, −0.9 and +0.9, cancel."
+      },
+      "misconception": {
+        "claim": "If angular momentum is conserved, rotational kinetic energy must also be conserved.",
+        "correction": "Angular momentum responds to external torque; kinetic energy can change through internal work or dissipation. They require separate physical tests."
+      },
+      "checkpoint": {
+        "prompt": "Predict: a rotating student pulls masses inward so the total inertia becomes one-third its initial value, with negligible external torque. How do ω and Krot change?",
+        "answer": "Both become three times their initial values.",
+        "reasoning": "Fixed L gives ω = L/I and K = L²/(2I). The extra kinetic energy comes from the student’s internal energy."
+      },
+      "takeaways": [
+        "Conservation requires a justified system, axis, and negligible external angular impulse.",
+        "Internal torques exchange angular momentum without changing the system total.",
+        "Changing inertia or an inelastic interaction can change kinetic energy while preserving angular momentum."
+      ],
+      "ced": [
+        "6.4.A",
+        "6.4.B"
+      ]
+    },
+    {
+      "id": "6.5",
+      "title": "Rolling",
+      "minutes": 50,
+      "objectives": [
+        "Calculate energy and acceleration of a body rolling without slipping.",
+        "Explain the role of static friction and qualitatively analyze a body that rolls while slipping."
+      ],
+      "explanations": [
+        {
+          "heading": "Translation and spin work together",
+          "paragraphs": [
+            "Rolling without slipping means the contact point has zero velocity relative to the surface at that instant. On a stationary surface, the body advances one circumference during one complete turn, so vcm = Rω in magnitude and acm = Rα for the corresponding tangential changes. The body’s kinetic energy still has two contributions, ½Mvcm² and ½Icmω². The no-slip relation lets you express both in terms of one speed; it does not eliminate either contribution. For Icm = kMR², Ktotal = ½M(1 + k)vcm².",
+            "A passive rigid cylinder rolling down a stationary incline from rest needs a torque about its center to build its spin. Gravity acts through the center and the normal force has no torque about the center for the ideal geometry, so uphill static friction supplies that torque. Along the incline, Mg sin β − fs = Ma, while fsR = Icmα. Combining these with a = Rα gives a = g sin β/(1 + k). Static friction adjusts to the needed value and must satisfy fs ≤ μsN; it is not automatically μsN. The same acceleration follows from energy conservation when no energy is dissipated.",
+            "In ideal rolling on a fixed, rigid surface, the material point receiving static friction is instantaneously stationary, so static friction does no net work on the body even though it changes how energy is shared between translation and rotation. Gravity supplies the kinetic-energy increase on the incline. This statement depends on the stationary ideal contact; static friction can transfer energy in other settings, such as a moving belt. Rolling resistance associated with deformation is outside this course model, and should not be confused with the static friction needed to prevent slipping.",
+            "During slipping, the contact point moves relative to the surface and vcm = Rω cannot be imposed. Kinetic friction opposes that relative sliding and converts mechanical energy to internal energy. A nonspinning cylinder sliding right initially experiences friction leftward, which slows its CM and starts clockwise spin; the mismatch between translation and rim motion shrinks. A cylinder initially spinning too fast for its rightward CM motion can instead experience forward friction. Explain these trends qualitatively. Detailed formulas for the slipping transient and rolling resistance are outside the AP Physics 1 scope."
+          ],
+          "bullets": [
+            "Check no slip before substituting vcm = Rω.",
+            "Use the inertia about the CM in the two-term kinetic energy.",
+            "Infer friction direction from the tendency of the contact surfaces to slide relative to one another."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "No-slip rolling on a stationary surface",
+          "expression": "vcm = R|ω|; |acm| = R|α|",
+          "conditions": "Rigid circular body, fixed radius, rolling without slipping along a straight stationary surface; compatible signs must be assigned. On a curved path, acm in this relation must be the tangential component, not the total center-of-mass acceleration."
+        },
+        {
+          "label": "Rolling energy",
+          "expression": "Ktotal = ½Mvcm² + ½Icmω² = ½M(1 + k)vcm²",
+          "conditions": "Icm = kMR²; final equality additionally requires no slip."
+        },
+        {
+          "label": "Down an incline from rest",
+          "expression": "a = g sin β/(1 + k); v² = 2gh/(1 + k); fs = kMg sin β/(1 + k)",
+          "conditions": "Passive body, Icm = kMR², stationary rigid incline, no slip, no dissipative losses; fs points uphill in this setup."
+        },
+        {
+          "label": "Static friction sufficiency",
+          "expression": "fs ≤ μsN; μs ≥ [k/(1 + k)]tan β",
+          "conditions": "The second expression is the minimum condition for the passive incline model, with N = Mg cos β."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Bodies released from rest through the same vertical drop h, rolling without slipping; central inertias supplied",
+        "headers": [
+          "Body and Icm",
+          "k",
+          "v² at bottom",
+          "Fraction of K that is rotational"
+        ],
+        "rows": [
+          [
+            "Thin hoop, MR²",
+            "1",
+            "gh",
+            "1/2"
+          ],
+          [
+            "Uniform solid disk, ½MR²",
+            "1/2",
+            "4gh/3",
+            "1/3"
+          ],
+          [
+            "Uniform solid sphere, 2MR²/5",
+            "2/5",
+            "10gh/7",
+            "2/7"
+          ]
+        ],
+        "interpretation": "Smaller k means less energy goes into rotation at a given CM speed, so the same gravitational-energy drop produces a larger CM speed. For these same-shape families, mass and radius cancel; the mass distribution parameter k determines the result."
+      },
+      "worked": {
+        "title": "A disk rolls down a ramp",
+        "prompt": "A uniform solid disk with mass 3.0 kg and radius 0.20 m is released from rest on a stationary 30° incline. It rolls without slipping through a vertical drop of 0.60 m. The supplied central inertia is ½MR². Use g = 10 m/s² and neglect all dissipative losses. Find its bottom speed, angular speed, acceleration, and static-friction magnitude.",
+        "steps": [
+          {
+            "label": "Write the energy model",
+            "text": "The disk–Earth system loses Mgh = 3.0(10)(0.60) = 18 J of gravitational potential energy. Icm = ½(3.0)(0.20²) = 0.060 kg·m². No slip gives ω = v/0.20."
+          },
+          {
+            "label": "Solve for the speeds",
+            "text": "18 = ½(3.0)v² + ½(0.060)(v/0.20)² = 1.5v² + 0.75v² = 2.25v². Thus v² = 8.0, v = 2.83 m/s, and ω = 14.1 rad/s."
+          },
+          {
+            "label": "Apply force and torque equations",
+            "text": "Downhill positive: 3.0(10)sin 30° − fs = 3.0a. Torque about CM and no slip give fsR = Icm(a/R), hence fs = Icm a/R² = 1.5a."
+          },
+          {
+            "label": "Solve and check friction",
+            "text": "15 − 1.5a = 3.0a gives a = 10/3 = 3.33 m/s² and fs = 5.0 N uphill. N = 30 cos 30° = 26.0 N, so the assumed no-slip motion requires μs ≥ 5.0/26.0 ≈ 0.192."
+          }
+        ],
+        "answer": "v = 2.83 m/s, |ω| = 14.1 rad/s, a = 3.33 m/s² downhill, fs = 5.0 N uphill.",
+        "check": "The ramp distance is h/sin 30° = 1.20 m. Kinematics gives v² = 2a(1.20) = 8.0 m²/s². Static friction supplies torque but dissipates no energy under the stated ideal conditions."
+      },
+      "misconception": {
+        "claim": "Because static friction acts uphill, it must remove mechanical energy from the rolling disk.",
+        "correction": "On the stationary ideal surface the contact point is instantaneously at rest, so static friction does no net work on the rigid body. It helps redistribute the gravity-supplied energy between translation and rotation."
+      },
+      "checkpoint": {
+        "prompt": "Predict: a nonspinning cylinder is set sliding right on a rough horizontal floor. Before pure rolling begins, how do its CM speed and clockwise angular speed change?",
+        "answer": "CM speed decreases and clockwise angular speed increases.",
+        "reasoning": "The contact point initially slides right, so kinetic friction acts left. Its force slows translation and its torque about the CM starts clockwise spin; mechanical energy decreases during slipping."
+      },
+      "takeaways": [
+        "No-slip rolling links CM motion and spin while retaining both energy terms.",
+        "Ideal static friction on a stationary rigid surface can supply torque without dissipating energy.",
+        "During slipping, infer trends from contact sliding and do not impose the no-slip speed relation."
+      ],
+      "ced": [
+        "6.5.A",
+        "6.5.B",
+        "6.5.C"
+      ]
+    },
+    {
+      "id": "6.6",
+      "title": "Motion of Orbiting Satellites",
+      "minutes": 45,
+      "objectives": [
+        "Use energy and angular momentum to explain circular and elliptical orbits.",
+        "Derive escape speed from the zero-energy threshold using gravitational potential energy defined as zero at infinity."
+      ],
+      "explanations": [
+        {
+          "heading": "Gravity changes motion within conservation constraints",
+          "paragraphs": [
+            "Model a satellite of mass m orbiting a much more massive central body M, so the central body’s motion is negligible. The separation r is measured from the central body’s center, not from its surface. Gravity is radial, so its torque about that center is zero. With no thrust or drag, the satellite’s angular momentum about that point stays constant, and the satellite–central-body system’s mechanical energy stays constant. When m is not negligible compared with M, both bodies move; treating the central body as stationary would no longer be justified.",
+            "Choose gravitational potential energy Ug = 0 at infinite separation. Then Ug = −GMm/r, which is negative at any finite r and increases toward zero as r increases. In a circular orbit, gravity supplies inward force: GMm/r² = mv²/r, giving v = √(GM/r). This makes K = GMm/(2r), Ug = −GMm/r, and E = −GMm/(2r). Radius, speed, kinetic energy, potential energy, and angular-momentum magnitude are all constant throughout one circular orbit. Comparing different circular orbits, a higher orbit has smaller speed and less negative total energy.",
+            "In an elliptical orbit, r and speed change while total mechanical energy and angular momentum remain constant. As the satellite moves toward the central body, Ug decreases and K increases. At the closest and farthest points, velocity is perpendicular to the radius, so angular momentum conservation becomes mrnearvnear = mrfarvfar. Elsewhere use mvr sin φ, because the radial and velocity directions are not generally perpendicular. The satellite moves faster when nearer the central body, and its motion sweeps equal areas in equal times as a consequence of the conserved perpendicular component of momentum.",
+            "Escape speed is a threshold energy result, not the speed for maintaining a circular orbit. For an unpowered satellite just able to reach arbitrarily large distance with speed tending to zero, the final mechanical energy is zero. Set ½mvesc² − GMm/r = 0 to obtain vesc = √(2GM/r). This is √2 times the circular-orbit speed at the same radius. The result assumes gravity from one isolated spherical central body, no atmospheric drag, and no later propulsion; it is not a fuel budget or a launch-trajectory calculation."
+          ],
+          "bullets": [
+            "Use center-to-center radius and the stated gravitational-potential reference.",
+            "Distinguish motion along one orbit from comparisons between different orbits.",
+            "Use constant near-surface g only over small height changes; orbital energy uses −GMm/r."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Gravitational potential energy",
+          "expression": "Ug = −GMm/r; E = ½mv² − GMm/r",
+          "conditions": "Two-body gravitational model; r is center-to-center separation; potential energy zero at infinity; central motion neglected when M ≫ m."
+        },
+        {
+          "label": "Circular orbit",
+          "expression": "vcirc = √(GM/r); K = GMm/(2r); E = −GMm/(2r)",
+          "conditions": "Circular orbit with only central gravity; not general elliptical-orbit speed or energy formulas at arbitrary r."
+        },
+        {
+          "label": "Conserved angular momentum",
+          "expression": "|L| = mvr sin φ; rnearvnear = rfarvfar",
+          "conditions": "Zero torque about the central body; the endpoint relation uses perpendicular velocity at the nearest and farthest points."
+        },
+        {
+          "label": "Escape threshold",
+          "expression": "vesc = √(2GM/r) = √2 vcirc",
+          "conditions": "Unpowered escape from radius r under isolated central gravity; limiting speed at infinity is zero; neglect drag."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Equal-mass satellites in separate circular orbits; normalize to the orbit at radius r0",
+        "headers": [
+          "Radius",
+          "Speed / v0",
+          "K / K0",
+          "E / |E0|",
+          "L / L0"
+        ],
+        "rows": [
+          [
+            "r0",
+            "1",
+            "1",
+            "−1",
+            "1"
+          ],
+          [
+            "2r0",
+            "1/√2",
+            "1/2",
+            "−1/2",
+            "√2"
+          ],
+          [
+            "4r0",
+            "1/2",
+            "1/4",
+            "−1/4",
+            "2"
+          ]
+        ],
+        "interpretation": "A higher circular orbit has lower speed but larger angular momentum because L = mrv = m√(GMr). Its energy is greater because it is less negative. These comparisons do not mean a coasting satellite can spontaneously move between circular orbits while keeping its original L and E."
+      },
+      "worked": {
+        "title": "Circular orbit and escape from the same radius",
+        "prompt": "A planet has GM = 4.0 × 10¹⁴ m³/s². A satellite of mass 100 kg moves in a circular orbit of radius 1.0 × 10⁷ m, measured from the planet’s center. Ignore atmosphere and all other bodies. Find circular speed, total orbital energy, angular-momentum magnitude, and escape speed at that radius.",
+        "steps": [
+          {
+            "label": "Use radial dynamics for circular speed",
+            "text": "GMm/r² = mv²/r gives v² = GM/r = 4.0 × 10⁷ m²/s². Thus vcirc = 6.32 × 10³ m/s."
+          },
+          {
+            "label": "Account for both energy terms",
+            "text": "K = ½(100)(4.0 × 10⁷) = 2.0 × 10⁹ J. Ug = −(4.0 × 10¹⁴)(100)/(1.0 × 10⁷) = −4.0 × 10⁹ J. E = −2.0 × 10⁹ J."
+          },
+          {
+            "label": "Calculate angular momentum",
+            "text": "Circular velocity is perpendicular to radius, so L = mrv = (100)(1.0 × 10⁷)(6.32 × 10³) = 6.32 × 10¹² kg·m²/s."
+          },
+          {
+            "label": "Derive the escape value",
+            "text": "At the threshold, ½mvesc² − GMm/r = 0. Hence vesc = √(2GM/r) = √(8.0 × 10⁷) = 8.94 × 10³ m/s."
+          }
+        ],
+        "answer": "vcirc = 6.32 km/s; E = −2.0 × 10⁹ J; L = 6.32 × 10¹² kg·m²/s; vesc = 8.94 km/s.",
+        "check": "Escape speed is √2 times circular speed. The initial bound orbit has negative total energy; adding 2.0 × 10⁹ J would bring the idealized satellite–planet system to the zero-energy threshold."
+      },
+      "misconception": {
+        "claim": "A satellite moving farther from its planet must have lower total mechanical energy because its speed is lower.",
+        "correction": "Potential energy must also be counted. Separate higher circular orbits have greater, less negative total energy even though their kinetic energy is smaller; along one unpowered ellipse, total energy stays constant."
+      },
+      "checkpoint": {
+        "prompt": "Predict: at the farthest point of one elliptical orbit, the radius is three times the closest-point radius. How does the farthest-point speed compare with the closest-point speed?",
+        "answer": "It is one-third as large.",
+        "reasoning": "Velocity is perpendicular to radius at both endpoints, so rnearvnear = rfarvfar. The circular-orbit square-root rule cannot be applied to two points on this ellipse."
+      },
+      "takeaways": [
+        "Central gravity conserves angular momentum, and the isolated two-body model conserves total mechanical energy.",
+        "Circular-orbit formulas must not be substituted blindly into elliptical motion.",
+        "Escape speed follows from zero total energy with gravitational potential zero at infinity."
+      ],
+      "ced": [
+        "6.6.A"
+      ]
+    }
+  ],
+  "investigation": {
+    "title": "Infer mass distribution from rolling energy",
+    "question": "Can measurements of speed after different vertical drops determine the dimensionless inertia factor k = Icm/(MR²) of a rolling body?",
+    "equipment": [
+      "Rigid circular body with known mass and radius",
+      "Adjustable ramp with stationary rough surface",
+      "Photogates and a narrow flag or calibrated video tracking",
+      "Meterstick and vertical reference scale",
+      "Catch tray",
+      "Visible rim marker to check no slip"
+    ],
+    "procedure": [
+      "Measure the body’s mass and radius and inspect that it is symmetric about its rolling axle. Mark a starting point and a measurement region on the ramp.",
+      "Choose a gentle ramp angle and release the body from rest without pushing. Track both center translation and a rim mark to check that one turn corresponds to a CM travel distance of 2πR.",
+      "Measure the vertical drop of the center of mass from release to the speed-measurement location; do not use the distance along the ramp as h.",
+      "Measure the speed near the same final location with calibrated video or a photogate flag whose length is known. Avoid averaging over so long an interval that speed changes appreciably within it.",
+      "Repeat at five or more vertical drops while keeping the same body, surface, measurement method, and no-slip condition. Perform at least three releases per height and record the spread.",
+      "Repeat selected heights after changing the ramp angle but preserving each vertical drop. This tests whether the observed bottom speed depends only on h within the ideal model.",
+      "If visible slipping occurs, reduce the angle or change the surface and repeat; do not fit no-slip equations to slipping trials."
+    ],
+    "analysis": [
+      "From Mgh = ½Mv² + ½Icm(v/R)² and Icm = kMR², derive v² = [2g/(1 + k)]h.",
+      "Plot v² vertically against h horizontally. A slope S predicts k = 2g/S − 1. The units of S are m/s², and a zero intercept is expected for release from rest with correctly measured h.",
+      "For illustrative data h = 0.10, 0.20, 0.30, 0.40 m and v² = 1.33, 2.67, 4.00, 5.33 m²/s², an endpoint slope is (5.33 − 1.33)/(0.40 − 0.10) = 13.3 m/s². With g = 10, k ≈ 20/13.3 − 1 ≈ 0.50.",
+      "The inferred value near 0.50 is consistent with the supplied model for a uniform solid disk or cylinder about its symmetry axis, but mass-distribution inference is conditional on negligible energy loss and no slip.",
+      "Compare trial speeds at equal h but different ramp angles. A reproducible angle dependence suggests a failed assumption, such as slipping or non-negligible losses; use observation to diagnose before interpreting k."
+    ],
+    "uncertainty": "A small timing error can produce appreciable uncertainty in v² because speed is squared. Propagate or estimate that spread from repeated trials. A consistent error in release height shifts or rescales the fitted relation. Unmodeled energy loss lowers v² and therefore the slope, making k inferred from the lossless model too large. Release pushes can produce a positive intercept. Fit an intercept initially and examine residuals before forcing a line through zero.",
+    "safety": "Keep the ramp stable and low, use a catch tray, and keep feet and fragile equipment out of the body’s path."
+  },
+  "frqs": [
+    {
+      "type": "Mathematical routines",
+      "title": "A sticking collision and a controlled stop",
+      "prompt": "A stationary disk rotates freely about a fixed vertical axle through its center. Its rotational inertia is I0 and its radius is R. A pointlike clay pellet of mass m approaches tangentially in the disk’s horizontal plane with speed u and sticks to the rim. During the brief collision, external angular impulse about the axle is negligible. Afterward a brake exerts a constant opposing torque of magnitude τb until the disk stops. This original problem uses a supplied disk inertia; no shape formula is needed.",
+      "parts": [
+        "(a) Identify the system and reference axis that allow angular-momentum conservation during the collision. Explain why linear momentum of that same system need not be conserved.",
+        "(b) Derive the angular speed immediately after the collision in terms of m, u, R, and I0.",
+        "(c) Derive the ratio of kinetic energy immediately after to kinetic energy immediately before the collision. Identify where the difference goes.",
+        "(d) Derive the stopping angle and stopping time after braking begins. Evaluate all requested speeds, energies, stopping angle, and stopping time for m = 0.50 kg, u = 2.0 m/s, R = 0.40 m, I0 = 0.080 kg·m², and τb = 0.10 N·m."
+      ],
+      "solution": [
+        "(a) Select disk plus pellet, and measure angular momentum about the vertical axle through the disk center. The pellet–disk collision forces are internal. The axle may deliver an external linear impulse, so the system’s linear momentum can change, but the axle force has zero lever arm about the axle. With other external angular impulse negligible during the collision, total angular momentum about that axle is conserved.",
+        "(b) Before collision, only the pellet contributes: Li = muR because its velocity is tangent to the rim. After sticking, the total inertia is If = I0 + mR² and Lf = Ifωf. Therefore ωf = muR/(I0 + mR²), in the pellet’s initial rotational sense about the axle. The pellet’s own mr² contribution must be included after it sticks.",
+        "(c) Ki = ½mu². Kf = ½Ifωf² = m²u²R²/[2(I0 + mR²)]. Dividing yields Kf/Ki = mR²/(I0 + mR²). This is less than one for I0 > 0. The sticking interaction converts the difference into deformation and thermal energy; angular-momentum conservation did not imply kinetic-energy conservation.",
+        "(d) Braking work gives −τbΔθ = 0 − Kf, so Δθ = Kf/τb = m²u²R²/[2τb(I0 + mR²)]. Angular impulse gives −τbtstop = 0 − Lf, so tstop = muR/τb. Numerically, mR² = 0.080 kg·m², If = 0.160 kg·m², Li = 0.40 kg·m²/s, and ωf = 2.5 rad/s. Ki = 1.0 J and Kf = 0.50 J, so 0.50 J becomes internal energy in the collision. The brake then removes 0.50 J over Δθ = 5.0 rad, and tstop = 4.0 s. Check: constant angular deceleration is τb/If = 0.625 rad/s², so the average braking angular speed is 1.25 rad/s and its product with 4.0 s is 5.0 rad."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Chooses disk plus pellet and the fixed axle; identifies negligible external angular impulse.",
+          "points": 1
+        },
+        {
+          "criterion": "(a) Explains that an axle impulse can change linear momentum while exerting zero axle torque.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Uses incoming angular momentum muR and final inertia I0 + mR².",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives ωf = muR/(I0 + mR²).",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Derives Kf/Ki = mR²/(I0 + mR²) and identifies internal-energy increase.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Derives stopping angle from τbΔθ = Kf.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Derives stopping time from τbtstop = muR.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Obtains ωf = 2.5 rad/s, Ki = 1.0 J, and Kf = 0.50 J with units.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Obtains Δθ = 5.0 rad and tstop = 4.0 s with a consistent check.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Translation between representations",
+      "title": "One torque graph, several physical stories",
+      "prompt": "A fixed-axis rotor has constant inertia I = 0.20 kg·m² and initial angular velocity +2.0 rad/s. Positive rotation is counterclockwise. The net torque is +0.40 N·m during 0–2 s, zero during 2–3 s, and −0.20 N·m during 3–5 s. No other torques act.",
+      "parts": [
+        "(a) Draw a labelled torque–time graph and find the angular impulse on each interval.",
+        "(b) Draw the corresponding angular-momentum–time graph, labelling its values at 0, 2, 3, and 5 s. Find angular velocity at each of those times.",
+        "(c) Determine rotational kinetic energy at those four times and describe the shapes of K–t on the three intervals.",
+        "(d) Determine net work over the entire interval and the angular displacement during 3–5 s. Explain why the negative torque does not reverse the rotor during that interval and why torque–time area is not work."
+      ],
+      "solution": [
+        "(a) The torque graph has horizontal levels +0.40 N·m on 0–2 s, 0 on 2–3 s, and −0.20 N·m on 3–5 s. Signed rectangular areas are +0.80, 0, and −0.40 N·m·s, respectively. These are angular impulses; their sum is +0.40 kg·m²/s.",
+        "(b) Initially L0 = Iω0 = 0.20(2.0) = 0.40 kg·m²/s. Adding the angular impulses gives L2 = 1.20, L3 = 1.20, and L5 = 0.80 kg·m²/s. The L graph consists of a rising straight line of slope +0.40, a horizontal segment, and a falling straight line of slope −0.20. Dividing by I gives angular velocities +2.0, +6.0, +6.0, and +4.0 rad/s.",
+        "(c) K = ½Iω² yields K0 = 0.40 J, K2 = 3.60 J, K3 = 3.60 J, and K5 = 1.60 J. During the first interval ω increases linearly, so K rises quadratically with increasing positive slope. During the middle interval K stays constant. During the last interval ω remains positive while decreasing linearly, so K decreases along a concave-up curve whose slope becomes less negative. It is not a straight segment merely because torque is constant.",
+        "(d) Wnet = K5 − K0 = 1.60 − 0.40 = +1.20 J. On 3–5 s, α = −0.20/0.20 = −1.0 rad/s² and Δθ = 6.0(2.0) + ½(−1.0)(2.0²) = +10 rad. The torque’s work is (−0.20)(+10) = −2.0 J, matching 1.60 − 3.60 J. The final ω is still +4.0 rad/s, so the negative torque slows counterclockwise motion without reversing it. Torque–time area has units N·m·s and gives ΔL; torque–angle area has units N·m and gives work."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Draws correct torque levels and calculates impulses +0.80, 0, −0.40 N·m·s.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Uses L0 = 0.40 kg·m²/s and obtains L2 = L3 = 1.20 and L5 = 0.80.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Draws correct straight-line slopes and obtains ω values 2, 6, 6, 4 rad/s.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Calculates K values 0.40, 3.60, 3.60, 1.60 J.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Describes quadratic increase, constant energy, and concave-up decrease correctly.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Calculates total net work +1.20 J and last-interval displacement +10 rad.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Explains no reversal using the positive final angular velocity.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Distinguishes torque–time and torque–angle areas by their physical meanings and units.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Experimental design and analysis",
+      "title": "Test the no-slip energy model",
+      "prompt": "Students roll an unknown rigid circular body of mass M and radius R from rest down a stationary ramp. Its central rotational inertia is Icm = kMR², where k is unknown. They can measure the vertical drop h and the CM speed v at the bottom, and they can film a marked rim point. Available tools include a balance, ruler, video camera or photogates, and adjustable ramp. Use g = 10 m/s².",
+      "parts": [
+        "(a) Design a repeatable procedure to infer k. Describe an observational check of no slip and identify the independent and dependent variables.",
+        "(b) Derive a linear graph that yields k from its slope under the ideal rolling model.",
+        "(c) The data are h = 0.15, 0.30, 0.45, 0.60 m and v² = 1.50, 3.00, 4.50, 6.00 m²/s². Determine k from a slope and compare with a supplied thin-hoop model k = 1.",
+        "(d) Suppose the body actually loses mechanical energy to unmodeled dissipative effects. Explain the bias in the inferred k. Propose one additional measurement that could distinguish that issue from a different mass distribution.",
+        "(e) Explain why a nonzero uphill static-friction force is consistent with the ideal energy equation on a stationary ramp."
+      ],
+      "solution": [
+        "(a) Choose at least five release heights, measure the vertical CM drop to a fixed speed-measurement region, and release without pushing. Measure bottom CM speed with calibrated video or a photogate, repeat each release several times, and keep the same body and surface. The independent variable is h; the measured dependent variable is v, with v² used in analysis. Track the rim mark and CM together: no slip requires CM travel 2πR per full turn, or agreement of vcm with R|ω| within uncertainty. Avoid slipping trials when fitting the rolling model.",
+        "(b) Choose body plus Earth as the energy system. In ideal rolling, Mgh = ½Mv² + ½Icmω². Substitute Icm = kMR² and ω = v/R to obtain Mgh = ½M(1 + k)v², hence v² = [2g/(1 + k)]h. Plot v² on the vertical axis against h on the horizontal axis. Its slope S equals 2g/(1 + k), so k = 2g/S − 1. A zero intercept is predicted for true release from rest and a correctly defined height drop.",
+        "(c) From endpoints, S = (6.00 − 1.50)/(0.60 − 0.15) = 4.50/0.45 = 10.0 m/s². Thus k = 20.0/10.0 − 1 = 1.0. This is consistent with the supplied thin-hoop value under the model assumptions. It is evidence about inertia, not proof that the body’s interior must have one unique construction.",
+        "(d) Dissipation lowers measured v² at a given h, reducing S. Because k = 2g/S − 1, the inferred k becomes too large if the loss is attributed entirely to rotational energy. One useful additional measurement is a separate inertia experiment using measured net torque and angular acceleration about the same central axis; compare I = τnet/α with kMR². Another valid test is comparing equal-height descents along different path lengths or ramp angles while checking no slip: changing losses can change bottom speed while the true inertia remains fixed. State the model limits when interpreting that comparison.",
+        "(e) Static friction can create torque about the CM and therefore increase spin. On the fixed ideal ramp, however, the contact point is instantaneously stationary, so the static-friction force does no net work on the rigid body. Gravity supplies the total kinetic-energy increase. Treating fs times CM displacement as the total friction work would use the wrong point-of-application displacement."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Uses multiple measured vertical drops, repeated releases from rest, and controlled body/surface.",
+          "points": 1
+        },
+        {
+          "criterion": "(a) Specifies a quantitative observational no-slip check and correct measured variables.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Includes both kinetic-energy terms and substitutes Icm = kMR² and ω = v/R.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives v² = [2g/(1 + k)]h and identifies graph axes and k = 2g/S − 1.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Calculates S = 10.0 m/s² and k = 1.0 with a conditional hoop comparison.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Explains smaller speed, smaller slope, and overestimated k from dissipation.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Proposes an additional measurement with a physical explanation of what it tests.",
+          "points": 1
+        },
+        {
+          "criterion": "(e) Connects zero contact-point displacement to zero net static-friction work while allowing nonzero torque.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Qualitative/quantitative translation",
+      "title": "Higher orbit, changing orbit, and escape",
+      "prompt": "Two equal-mass satellites A and B move in separate circular orbits around a spherical planet of mass M. Satellite A’s radius is r and B’s is 4r. Their masses m are negligible compared with M. A third satellite C follows an unpowered elliptical orbit with closest radius r and farthest radius 4r. Ignore atmosphere, other bodies, and the planet’s motion. Define gravitational potential energy as zero at infinity.",
+      "parts": [
+        "(a) Predict whether B has greater, smaller, or equal speed and total mechanical energy compared with A. Justify qualitatively, including the sign of energy.",
+        "(b) Derive vB/vA, EB/EA, and LB/LA for the two circular orbits. Explain how a smaller speed can coexist with a larger angular momentum.",
+        "(c) Derive the ratio of C’s farthest-point speed to its closest-point speed. Explain why it differs from vB/vA even though the radii are the same pair.",
+        "(d) Derive the escape speed from radius r. Determine the additional mechanical energy needed to bring satellite A from its circular orbit to the escape threshold, without specifying a propulsion path."
+      ],
+      "solution": [
+        "(a) B’s circular speed is smaller because a circular orbit farther from the planet requires a smaller speed under the weaker central gravitational field. B’s total mechanical energy is greater, meaning less negative. Raising the orbital radius makes gravitational potential energy less negative by more than the accompanying decrease in kinetic energy. Both satellites remain bound and have negative total energy.",
+        "(b) Circular force balance gives GMm/r² = mv²/r, so v ∝ r^(−1/2) and vB/vA = 1/2. Combining K = GMm/(2r) with Ug = −GMm/r gives E = −GMm/(2r), so EB/EA = 1/4; both numerator and denominator are negative, while EB is closer to zero and therefore numerically greater. Angular momentum is L = mrv = m√(GMr), giving LB/LA = 2. The radius factor of four outweighs the speed factor of one-half in the product mrv.",
+        "(c) For C, central gravity exerts no torque about the planet. At closest and farthest points, velocity is perpendicular to the radius, so mr vnear = m(4r)vfar. Therefore vfar/vnear = 1/4. A and B occupy different circular orbits with different total angular momenta; C follows one ellipse with one constant angular momentum. The circular-orbit speed formula is not valid at the endpoints of a noncircular orbit.",
+        "(d) At threshold escape, the satellite reaches infinite separation with speed tending to zero, so Efinal = 0. Set ½mvesc² − GMm/r = 0 to derive vesc = √(2GM/r) = √2 vA. Satellite A initially has EA = −GMm/(2r), so the required increase in mechanical energy is ΔE = 0 − EA = GMm/(2r). This is an energy difference, not the total kinetic energy at the escape point: Kesc there is GMm/r because it must offset the negative potential energy."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Predicts smaller speed and greater, less negative total energy for B with qualitative support.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives v ∝ r^(−1/2) from circular force balance and obtains vB/vA = 1/2.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives E = −GMm/(2r) and obtains EB/EA = 1/4 while interpreting its sign.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Obtains LB/LA = 2 and explains the radius–speed product.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Uses conserved angular momentum at perpendicular endpoints to obtain vfar/vnear = 1/4.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Distinguishes one elliptical orbit from two different circular orbits.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Sets the zero-energy escape condition and derives √(2GM/r).",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Obtains added mechanical energy GMm/(2r) and distinguishes it from escape kinetic energy.",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "u6q1",
+      "topic": "6.1",
+      "prompt": "A fixed-axis rotor has I = 0.60 kg·m² and angular velocity −4.0 rad/s. What is its rotational kinetic energy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9.6 J",
+          "feedback": "This omits the factor ½."
+        },
+        {
+          "id": "b",
+          "text": "4.8 J",
+          "feedback": "Correct: ½(0.60)(4.0²) = 4.8 J, independent of the negative rotational sense."
+        },
+        {
+          "id": "c",
+          "text": "−4.8 J",
+          "feedback": "Kinetic energy is nonnegative; squaring ω removes the sign."
+        },
+        {
+          "id": "d",
+          "text": "1.2 J",
+          "feedback": "This uses angular speed to the first power instead of squaring it."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Krot = ½Iω² = ½(0.60)(−4.0)² = 4.8 J. The negative angular velocity indicates rotational sense, not negative energy."
+    },
+    {
+      "id": "u6q2",
+      "topic": "6.1",
+      "prompt": "A point mass m moves in a circle of radius r at speed v. A student calculates ½mv² + ½(mr²)(v/r)² as its total kinetic energy. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The expression should use m/r² as inertia.",
+          "feedback": "A point mass at perpendicular distance r has I = mr²."
+        },
+        {
+          "id": "b",
+          "text": "Kinetic energy cannot describe circular motion.",
+          "feedback": "Kinetic energy applies to any motion; the issue is duplicate accounting."
+        },
+        {
+          "id": "c",
+          "text": "Angular speed is rv rather than v/r.",
+          "feedback": "The correct relationship is v = rω, so ω = v/r."
+        },
+        {
+          "id": "d",
+          "text": "The same kinetic energy is counted twice.",
+          "feedback": "Correct: each term equals ½mv² for this one point mass’s circular motion."
+        }
+      ],
+      "correct": "d",
+      "explanation": "For this point mass, ½Iω² = ½(mr²)(v/r)² = ½mv². These are equivalent descriptions, not independent energy contributions."
+    },
+    {
+      "id": "u6q3",
+      "topic": "6.1",
+      "prompt": "A graph of rotational kinetic energy K vertically versus ω² horizontally is a straight line through the origin with slope 0.15 kg·m². What is the rotor’s inertia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.30 kg·m²",
+          "feedback": "Correct: K = (I/2)ω² gives I = 2(0.15)."
+        },
+        {
+          "id": "b",
+          "text": "Cannot be inferred without the radius",
+          "feedback": "The energy-versus-ω² slope already determines inertia without a shape model."
+        },
+        {
+          "id": "c",
+          "text": "0.15 kg·m²",
+          "feedback": "This identifies the slope as I but omits the factor ½ in the energy equation."
+        },
+        {
+          "id": "d",
+          "text": "0.075 kg·m²",
+          "feedback": "The graph slope is I/2, so multiply the slope by two rather than divide it."
+        }
+      ],
+      "correct": "a",
+      "explanation": "The linear model has slope I/2. Therefore I = 0.30 kg·m²."
+    },
+    {
+      "id": "u6q4",
+      "topic": "6.2",
+      "prompt": "A rotor turns through +5 rad while a motor exerts +3 N·m and a brake exerts −1 N·m. What is the change in rotational kinetic energy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+20 J",
+          "feedback": "The brake removes energy, so its work must not be added as a positive magnitude."
+        },
+        {
+          "id": "b",
+          "text": "+15 J",
+          "feedback": "That is the motor’s work alone; include the brake’s negative work."
+        },
+        {
+          "id": "c",
+          "text": "−10 J",
+          "feedback": "The positive motor torque exceeds the opposing brake torque, so net work is positive."
+        },
+        {
+          "id": "d",
+          "text": "+10 J",
+          "feedback": "Correct: net work is (3 − 1)(5) = 10 J."
+        }
+      ],
+      "correct": "d",
+      "explanation": "ΔKrot = Wnet = τnetΔθ = (3 − 1)(5) = +10 J for a fixed-axis rotor."
+    },
+    {
+      "id": "u6q5",
+      "topic": "6.2",
+      "prompt": "A torque–angle graph rises linearly from zero torque at θ = 0 to 4 N·m at θ = 3 rad. How much work does this torque do as the rotor moves through that positive angular interval?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 J",
+          "feedback": "Correct: the triangular area is ½(3)(4)."
+        },
+        {
+          "id": "b",
+          "text": "12 J",
+          "feedback": "That rectangular area would require 4 N·m throughout the whole interval."
+        },
+        {
+          "id": "c",
+          "text": "6 N·m·s",
+          "feedback": "The numerical area is six, but the horizontal axis is angle, not time; work is in joules."
+        },
+        {
+          "id": "d",
+          "text": "4/3 J",
+          "feedback": "Dividing torque by angle gives a slope, not work."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Work is the area under τ versus θ. The triangle has area ½ × 3 rad × 4 N·m = 6 J."
+    },
+    {
+      "id": "u6q6",
+      "topic": "6.2",
+      "prompt": "A motor applies constant positive torque while its rotor’s positive angular speed doubles. What happens to the motor’s instantaneous mechanical power?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It doubles.",
+          "feedback": "Correct: P = τω at the instant."
+        },
+        {
+          "id": "b",
+          "text": "It quadruples.",
+          "feedback": "Kinetic energy depends on ω², but power at fixed torque depends on ω."
+        },
+        {
+          "id": "c",
+          "text": "It stays constant.",
+          "feedback": "Constant torque does not mean constant power; rotation speed matters."
+        },
+        {
+          "id": "d",
+          "text": "It halves.",
+          "feedback": "For the same torque, faster rotation transfers more work per second."
+        }
+      ],
+      "correct": "a",
+      "explanation": "In a short interval the motor does work τΔθ, so power is τ(Δθ/Δt) = τω. Doubling ω doubles P at fixed τ."
+    },
+    {
+      "id": "u6q7",
+      "topic": "6.3",
+      "prompt": "A 0.20 kg puck travels at 6.0 m/s along a straight path whose perpendicular distance from point O is 0.50 m. What is its angular-momentum magnitude about O?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 kg·m²/s",
+          "feedback": "Straight-line motion can have angular momentum about a point off the path."
+        },
+        {
+          "id": "b",
+          "text": "0.60 kg·m²/s",
+          "feedback": "Correct: L = mvb = 0.20(6.0)(0.50)."
+        },
+        {
+          "id": "c",
+          "text": "2.4 kg·m²/s",
+          "feedback": "The offset multiplies linear momentum; it does not divide it."
+        },
+        {
+          "id": "d",
+          "text": "1.2 kg·m²/s",
+          "feedback": "1.2 kg·m/s is the linear momentum; multiply by the perpendicular offset."
+        }
+      ],
+      "correct": "b",
+      "explanation": "For a particle, |L| = mvb where b is the perpendicular distance from the reference point to the velocity line. Here |L| = 0.60 kg·m²/s."
+    },
+    {
+      "id": "u6q8",
+      "topic": "6.3",
+      "prompt": "A 0.50 kg point particle is 2.0 m from O, moving at 4.0 m/s at 30° to the outward radial direction. What is |L| about O?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.50 kg·m²/s",
+          "feedback": "This does not include the stated speed and radius correctly."
+        },
+        {
+          "id": "b",
+          "text": "2.0 kg·m²/s",
+          "feedback": "Correct: mvr sin 30° = 0.50(4.0)(2.0)(0.50)."
+        },
+        {
+          "id": "c",
+          "text": "3.46 kg·m²/s",
+          "feedback": "The angular-momentum magnitude uses the perpendicular component v sin 30°, not v cos 30°."
+        },
+        {
+          "id": "d",
+          "text": "4.0 kg·m²/s",
+          "feedback": "This assumes velocity is perpendicular to radius; include sin 30°."
+        }
+      ],
+      "correct": "b",
+      "explanation": "The perpendicular velocity component is 2.0 m/s. Thus |L| = mr vperp = 0.50(2.0)(2.0) = 2.0 kg·m²/s."
+    },
+    {
+      "id": "u6q9",
+      "topic": "6.3",
+      "prompt": "The net-torque–time graph for a rotor is a triangle with base 4 s and positive height 3 N·m. What is the rotor’s change in angular momentum?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+6 kg·m²/s",
+          "feedback": "Correct: angular impulse is the signed triangular area."
+        },
+        {
+          "id": "b",
+          "text": "+6 J",
+          "feedback": "The horizontal axis is time, so its area is angular impulse, not work."
+        },
+        {
+          "id": "c",
+          "text": "+12 kg·m²/s",
+          "feedback": "This treats the pulse as a rectangle at its peak torque."
+        },
+        {
+          "id": "d",
+          "text": "Cannot be found without inertia",
+          "feedback": "Inertia is needed to convert ΔL to Δω, but the net angular impulse already gives ΔL."
+        }
+      ],
+      "correct": "a",
+      "explanation": "ΔL = area under τnet–t = ½(4 s)(3 N·m) = +6 N·m·s = +6 kg·m²/s."
+    },
+    {
+      "id": "u6q10",
+      "topic": "6.3",
+      "prompt": "A rotor’s L–t graph is a straight line from +5 kg·m²/s at t = 1 s to +1 kg·m²/s at t = 3 s. What is the net torque during that interval?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 N·m",
+          "feedback": "Positive L does not mean constant L; the nonzero slope requires nonzero net torque."
+        },
+        {
+          "id": "b",
+          "text": "+2 N·m",
+          "feedback": "L decreases with time, so the torque is negative in the stated convention."
+        },
+        {
+          "id": "c",
+          "text": "−4 N·m",
+          "feedback": "−4 is the change in angular momentum, which must be divided by the 2 s interval."
+        },
+        {
+          "id": "d",
+          "text": "−2 N·m",
+          "feedback": "Correct: the slope is (1 − 5)/(3 − 1)."
+        }
+      ],
+      "correct": "d",
+      "explanation": "τnet = ΔL/Δt = (1 − 5)/(3 − 1) = −2 N·m. The rotor’s angular momentum remains positive while decreasing."
+    },
+    {
+      "id": "u6q11",
+      "topic": "6.4",
+      "prompt": "A rotating student pulls weights inward so total inertia decreases from 6 to 2 kg·m². External torque is negligible. If initial angular speed is 1.5 rad/s, what is the final angular speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.5 rad/s",
+          "feedback": "Angular momentum remains constant; angular speed need not when I changes."
+        },
+        {
+          "id": "b",
+          "text": "0.50 rad/s",
+          "feedback": "Decreasing inertia increases angular speed at fixed angular momentum."
+        },
+        {
+          "id": "c",
+          "text": "4.5 rad/s",
+          "feedback": "Correct: 6(1.5) = 2ωf."
+        },
+        {
+          "id": "d",
+          "text": "13.5 rad/s",
+          "feedback": "The inertia ratio is three; ω changes by that ratio, not its square."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Iiωi = Ifωf gives ωf = (6/2)(1.5) = 4.5 rad/s."
+    },
+    {
+      "id": "u6q12",
+      "topic": "6.4",
+      "prompt": "A system’s inertia halves while total angular momentum stays constant. What happens to its rotational kinetic energy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It quadruples.",
+          "feedback": "Angular speed doubles, but inertia also halves; both changes must be included in ½Iω²."
+        },
+        {
+          "id": "b",
+          "text": "It stays constant because angular momentum is conserved.",
+          "feedback": "Conservation of angular momentum does not require kinetic-energy conservation."
+        },
+        {
+          "id": "c",
+          "text": "It doubles.",
+          "feedback": "Correct: fixed L gives K inversely proportional to I."
+        },
+        {
+          "id": "d",
+          "text": "It halves.",
+          "feedback": "At fixed L, K = L²/(2I), so energy varies inversely with inertia."
+        }
+      ],
+      "correct": "c",
+      "explanation": "K = L²/(2I). Halving I doubles K. Internal work, such as muscular work while pulling masses inward, can supply the extra kinetic energy."
+    },
+    {
+      "id": "u6q13",
+      "topic": "6.4",
+      "prompt": "A disk with inertia I rotates at +6 rad/s. A second stationary coaxial disk with inertia 2I is dropped onto it, and they eventually rotate together. External axle torque is negligible. What is their final angular velocity?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+6 rad/s",
+          "feedback": "Adding a stationary disk increases total inertia; shared ω decreases at fixed L."
+        },
+        {
+          "id": "b",
+          "text": "+12 rad/s",
+          "feedback": "The stationary disk does not add positive initial angular momentum."
+        },
+        {
+          "id": "c",
+          "text": "+3 rad/s",
+          "feedback": "This treats the disks as having equal inertia, contrary to the given 2I."
+        },
+        {
+          "id": "d",
+          "text": "+2 rad/s",
+          "feedback": "Correct: initial L = 6I and final inertia is 3I."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Conservation for both disks gives I(6) + 2I(0) = (I + 2I)ωf. Therefore ωf = +2 rad/s."
+    },
+    {
+      "id": "u6q14",
+      "topic": "6.4",
+      "prompt": "A particle sticks to a disk rim during a brief collision. The disk’s axle can exert a large force at its center, but axle friction is negligible. Which conservation statement is justified for particle plus disk during the collision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the disk’s individual angular momentum is constant.",
+          "feedback": "The incoming particle transfers angular momentum to the disk; conservation applies to their combined system."
+        },
+        {
+          "id": "b",
+          "text": "Angular momentum is not conserved because any external force prevents it.",
+          "feedback": "External torque, not external force alone, governs angular-momentum change."
+        },
+        {
+          "id": "c",
+          "text": "Both linear momentum and kinetic energy must be constant.",
+          "feedback": "The axle can provide external linear impulse, and sticking can dissipate kinetic energy."
+        },
+        {
+          "id": "d",
+          "text": "Angular momentum about the axle is constant even though linear momentum and kinetic energy may change.",
+          "feedback": "Correct: the axle force has zero lever arm about that axis, while the collision is inelastic."
+        }
+      ],
+      "correct": "d",
+      "explanation": "For the combined system, the axle force gives zero torque about its own axis. Negligible external angular impulse therefore preserves total angular momentum, but not necessarily linear momentum or kinetic energy."
+    },
+    {
+      "id": "u6q15",
+      "topic": "6.5",
+      "prompt": "A uniform solid disk rolls without slipping with CM speed v. Its supplied inertia is Icm = ½MR². What is its total kinetic energy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mv²",
+          "feedback": "That result applies to a thin hoop with Icm = MR², not the supplied disk inertia."
+        },
+        {
+          "id": "b",
+          "text": "¾Mv²",
+          "feedback": "Correct: ½Mv² + ¼Mv² = ¾Mv²."
+        },
+        {
+          "id": "c",
+          "text": "½Mv²",
+          "feedback": "This includes only CM translation and omits rotation."
+        },
+        {
+          "id": "d",
+          "text": "¼Mv²",
+          "feedback": "This is only the rotational contribution after substituting ω = v/R."
+        }
+      ],
+      "correct": "b",
+      "explanation": "K = ½Mv² + ½(½MR²)(v/R)² = ½Mv² + ¼Mv² = ¾Mv²."
+    },
+    {
+      "id": "u6q16",
+      "topic": "6.5",
+      "prompt": "A thin hoop rolls from rest without slipping through a vertical drop h on a stationary ramp. Its supplied central inertia is MR², and dissipative losses are negligible. What is its CM speed at the bottom?",
+      "options": [
+        {
+          "id": "a",
+          "text": "√(2gh)",
+          "feedback": "This would result if all gravitational energy became translation; the hoop also rotates."
+        },
+        {
+          "id": "b",
+          "text": "2√(gh)",
+          "feedback": "This would exceed the energy available from the height drop."
+        },
+        {
+          "id": "c",
+          "text": "√(gh)",
+          "feedback": "Correct: Mgh = ½Mv² + ½Mv² = Mv²."
+        },
+        {
+          "id": "d",
+          "text": "√(gh/2)",
+          "feedback": "The two energy terms sum to Mv², not 2Mv²."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Using ω = v/R gives total kinetic energy Mv² for a hoop. Equating it with Mgh yields v = √(gh)."
+    },
+    {
+      "id": "u6q17",
+      "topic": "6.5",
+      "prompt": "A passive uniform disk accelerates down a stationary incline while rolling without slipping. Which statement about static friction is correct in the ideal rigid-surface model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It points downhill and supplies all the disk’s energy.",
+          "feedback": "For this passive downhill disk, static friction points uphill; gravity supplies the total energy increase."
+        },
+        {
+          "id": "b",
+          "text": "It must equal μsN at every instant.",
+          "feedback": "Static friction adjusts up to its maximum; it equals μsN only at the threshold of slipping."
+        },
+        {
+          "id": "c",
+          "text": "It points uphill, supplies a torque about the CM, and does no net work on the disk.",
+          "feedback": "Correct: the contact point is instantaneously stationary, while the friction torque increases spin."
+        },
+        {
+          "id": "d",
+          "text": "It must be zero because no mechanical energy is dissipated.",
+          "feedback": "A nonzero static-friction force can act without dissipating energy in ideal rolling."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Gravity acts through the CM, so uphill static friction creates the torque needed to increase spin. The stationary contact point gives zero power from ideal static friction on the rigid disk."
+    },
+    {
+      "id": "u6q18",
+      "topic": "6.5",
+      "prompt": "A nonspinning cylinder initially slides right on a rough horizontal stationary floor. While it still slips, which qualitative trend occurs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its CM speed increases while its angular speed stays zero.",
+          "feedback": "Friction opposes the contact’s rightward sliding and also has a nonzero torque about the CM."
+        },
+        {
+          "id": "b",
+          "text": "Its CM speed and clockwise angular speed both decrease.",
+          "feedback": "Friction starts clockwise rotation from zero, so clockwise angular speed initially increases."
+        },
+        {
+          "id": "c",
+          "text": "vcm = Rω holds immediately even during slipping.",
+          "feedback": "That relation characterizes no-slip rolling and cannot be imposed during the slipping interval."
+        },
+        {
+          "id": "d",
+          "text": "Its CM speed decreases while its clockwise angular speed increases.",
+          "feedback": "Correct: leftward kinetic friction slows translation and supplies clockwise torque."
+        }
+      ],
+      "correct": "d",
+      "explanation": "The contact point initially slides right relative to the floor, so kinetic friction acts left. Its translational effect reduces CM speed and its torque creates clockwise spin."
+    },
+    {
+      "id": "u6q19",
+      "topic": "6.5",
+      "prompt": "Students plot v² against vertical drop h for a body released from rest and rolling without slipping. The best-fit slope is 12.5 m/s². Assume negligible losses and Icm = kMR². Using g = 10 m/s², what is k?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.6",
+          "feedback": "Correct: k = 2g/S − 1 = 20/12.5 − 1."
+        },
+        {
+          "id": "b",
+          "text": "1.6",
+          "feedback": "2g/S = 1 + k, so subtract one after calculating 1.6."
+        },
+        {
+          "id": "c",
+          "text": "12.5",
+          "feedback": "The slope has acceleration units and is not the dimensionless inertia factor."
+        },
+        {
+          "id": "d",
+          "text": "0.4",
+          "feedback": "Use k = 20/12.5 − 1, not a reversed or subtracted slope ratio."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Energy conservation gives v² = [2g/(1 + k)]h. Therefore k = 2g/S − 1 = 1.6 − 1 = 0.6."
+    },
+    {
+      "id": "u6q20",
+      "topic": "6.6",
+      "prompt": "Two equal-mass satellites have circular orbit radii r and 9r about the same planet. What is the larger-orbit satellite’s speed divided by the smaller-orbit satellite’s speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3",
+          "feedback": "Correct: vcirc = √(GM/r), so the radius factor nine gives speed factor one-third."
+        },
+        {
+          "id": "b",
+          "text": "3",
+          "feedback": "This reverses the speed ratio; the farther satellite moves more slowly."
+        },
+        {
+          "id": "c",
+          "text": "9",
+          "feedback": "Circular speed decreases as radius increases."
+        },
+        {
+          "id": "d",
+          "text": "1/9",
+          "feedback": "The dependence is inverse square root of radius, not inverse radius for separate circular orbits."
+        }
+      ],
+      "correct": "a",
+      "explanation": "vlarge/vsmall = √[r/(9r)] = 1/3. This comparison concerns two separate circular orbits."
+    },
+    {
+      "id": "u6q21",
+      "topic": "6.6",
+      "prompt": "A satellite coasts in an elliptical orbit under only its planet’s gravity. Which quantities remain constant along the orbit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Total mechanical energy and angular momentum about the planet’s center",
+          "feedback": "Correct: gravity is conservative and radial in this model."
+        },
+        {
+          "id": "b",
+          "text": "Linear momentum and speed",
+          "feedback": "Gravity supplies a nonzero force, changing the satellite’s linear momentum and generally its speed."
+        },
+        {
+          "id": "c",
+          "text": "Speed and gravitational potential energy",
+          "feedback": "Both change as separation changes along an ellipse."
+        },
+        {
+          "id": "d",
+          "text": "Kinetic energy and gravitational potential energy separately",
+          "feedback": "Energy transfers between these two stores while their sum remains constant."
+        }
+      ],
+      "correct": "a",
+      "explanation": "With only central gravity, there is no torque about the planet center and no nonconservative work. L and E remain constant while K, Ug, and speed vary."
+    },
+    {
+      "id": "u6q22",
+      "topic": "6.6",
+      "prompt": "At the nearest and farthest points of an elliptical orbit, radii are 2r and 5r. If the nearest-point speed is 10 km/s, what is the farthest-point speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6.32 km/s",
+          "feedback": "This applies a circular-orbit square-root ratio to two points of one ellipse."
+        },
+        {
+          "id": "b",
+          "text": "4.0 km/s",
+          "feedback": "Correct: perpendicular endpoint velocities give 2r(10) = 5r vfar."
+        },
+        {
+          "id": "c",
+          "text": "10 km/s",
+          "feedback": "Elliptical-orbit speed is not constant."
+        },
+        {
+          "id": "d",
+          "text": "25 km/s",
+          "feedback": "The satellite moves more slowly at the farthest point, not faster."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Angular momentum is conserved about the central body. At each endpoint r and v are perpendicular, so rnearvnear = rfarvfar and vfar = (2/5)(10) = 4.0 km/s."
+    },
+    {
+      "id": "u6q23",
+      "topic": "6.6",
+      "prompt": "A planet has GM = 8.0 × 10¹³ m³/s². What is escape speed at radius r = 4.0 × 10⁶ m from its center, neglecting all other effects?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.47 × 10³ m/s",
+          "feedback": "This is the circular-orbit speed √(GM/r), smaller by √2 than escape speed."
+        },
+        {
+          "id": "b",
+          "text": "6.32 × 10³ m/s",
+          "feedback": "Correct: √(2GM/r) = √(4.0 × 10⁷)."
+        },
+        {
+          "id": "c",
+          "text": "2.0 × 10⁷ m/s",
+          "feedback": "That is GM/r numerically and has units of speed squared, not speed."
+        },
+        {
+          "id": "d",
+          "text": "8.94 × 10³ m/s",
+          "feedback": "This includes an extra factor of two inside the square root beyond the escape condition."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Threshold escape requires ½mvesc² − GMm/r = 0, so vesc = √[2(8.0 × 10¹³)/(4.0 × 10⁶)] = √(4.0 × 10⁷) = 6.32 × 10³ m/s."
+    },
+    {
+      "id": "u6q24",
+      "topic": "6.6",
+      "prompt": "Gravitational potential energy is zero at infinity. A satellite of mass m is in a circular orbit of radius r around mass M. Which expression is its total mechanical energy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0",
+          "feedback": "Zero total energy is the escape threshold, not a bound circular orbit."
+        },
+        {
+          "id": "b",
+          "text": "+GMm/(2r)",
+          "feedback": "That is the circular kinetic energy; total bound-orbit energy includes negative potential energy."
+        },
+        {
+          "id": "c",
+          "text": "−GMm/(2r)",
+          "feedback": "Correct: K = GMm/(2r) and Ug = −GMm/r."
+        },
+        {
+          "id": "d",
+          "text": "−GMm/r",
+          "feedback": "That is potential energy alone and omits the satellite’s kinetic energy."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Circular force balance gives v² = GM/r and K = ½mv² = GMm/(2r). Adding Ug yields E = −GMm/(2r)."
+    },
+    {
+      "id": "u6q25",
+      "topic": "6.4",
+      "prompt": "Two disks exchange angular momentum through friction while their common axle exerts negligible torque. Which statement best describes the role of system choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each disk’s angular momentum must stay constant because friction is internal to every system.",
+          "feedback": "Friction from the other disk is external when only one disk is selected as the system."
+        },
+        {
+          "id": "b",
+          "text": "The combined angular momentum decreases whenever kinetic energy decreases.",
+          "feedback": "Internal friction can dissipate kinetic energy without changing the combined angular momentum."
+        },
+        {
+          "id": "c",
+          "text": "Each disk’s angular momentum may change, while the combined system’s total stays constant.",
+          "feedback": "Correct: contact torque is external to either disk alone but internal to the combined system."
+        },
+        {
+          "id": "d",
+          "text": "Conservation is impossible whenever any friction force is present.",
+          "feedback": "Only net external angular impulse changes the selected system’s angular momentum; internal friction can exchange it."
+        }
+      ],
+      "correct": "c",
+      "explanation": "For either disk individually, the other disk supplies an external torque and changes its angular momentum. For both disks together, the opposite internal torques cancel in the total, and negligible axle torque preserves total L."
+    }
+  ],
+  "diagnosticIds": [
+    "u6q2",
+    "u6q5",
+    "u6q7",
+    "u6q9",
+    "u6q12",
+    "u6q14",
+    "u6q17",
+    "u6q18",
+    "u6q22",
+    "u6q24"
+  ],
+  "reference": [
+    {
+      "label": "Rotational kinetic energy",
+      "expression": "Krot = ½Iω²",
+      "conditions": "I and ω refer to the same axis; a scalar energy, independent of rotational sense."
+    },
+    {
+      "label": "Combined translation and rotation",
+      "expression": "Ktotal = ½Mvcm² + ½Icmω²",
+      "conditions": "Rigid-body planar motion; rotation measured about the center of mass."
+    },
+    {
+      "label": "Torque work and power",
+      "expression": "W = τΔθ; area under τ–θ = W; P = τω",
+      "conditions": "First formula requires constant torque; radians and consistent signs."
+    },
+    {
+      "label": "Angular momentum",
+      "expression": "L = Iω; |Lparticle| = mvr sin φ = mvb",
+      "conditions": "Named reference axis or point; b perpendicular to the velocity line; mvr requires perpendicular radius and velocity."
+    },
+    {
+      "label": "Angular impulse",
+      "expression": "ΔL = τnet,avgΔt; area under τnet–t = ΔL; slope of L–t = τnet",
+      "conditions": "Net external torque and angular momentum refer to the same axis and selected system."
+    },
+    {
+      "label": "Angular-momentum conservation",
+      "expression": "ΣLi = ΣLf; Iiωi = Ifωf for common-speed endpoint states",
+      "conditions": "Zero net external angular impulse about the reference; kinetic energy is a separate test."
+    },
+    {
+      "label": "Energy at fixed angular momentum",
+      "expression": "Krot = L²/(2I)",
+      "conditions": "Single-axis rotational state; changing I can change K even when L stays fixed."
+    },
+    {
+      "label": "No-slip rolling",
+      "expression": "vcm = R|ω|; Ktotal = ½M(1 + k)vcm²; Icm = kMR²",
+      "conditions": "Stationary rigid surface and no slip for the speed substitution; supplied shape and central axis determine k."
+    },
+    {
+      "label": "Ideal passive incline motion",
+      "expression": "v² = 2gh/(1 + k); a = g sin β/(1 + k)",
+      "conditions": "Release from rest for the speed formula; no slip; negligible dissipation; central inertia kMR²."
+    },
+    {
+      "label": "Supplied inertia examples",
+      "expression": "Thin hoop: MR²; uniform solid disk/cylinder: ½MR²; uniform solid sphere: 2MR²/5",
+      "conditions": "Central symmetry axes: hoop/disk perpendicular to face, cylinder along length, sphere through center. These example formulas are supplied rather than assumed memorized."
+    },
+    {
+      "label": "Orbital energy",
+      "expression": "Ug = −GMm/r; E = K + Ug",
+      "conditions": "Potential zero at infinity; center-to-center separation; isolated two-body approximation."
+    },
+    {
+      "label": "Circular orbit",
+      "expression": "v = √(GM/r); E = −GMm/(2r); L = m√(GMr)",
+      "conditions": "Circular orbit about a much more massive central body with only gravity."
+    },
+    {
+      "label": "Elliptical endpoints and escape",
+      "expression": "rnearvnear = rfarvfar; vesc = √(2GM/r)",
+      "conditions": "Endpoint relation uses perpendicular velocity and zero central torque; escape is the zero-energy threshold without drag or subsequent thrust."
+    }
+  ],
+  "sourceNotes": [
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf",
+      "note": "Current official CED checked September 8, 2026. Coverage maps to 6.1.A, 6.2.A, 6.3.A–C, 6.4.A–B, 6.5.A–C, and 6.6.A. Boundaries observed: planar scalar-sign treatment; slipping qualitative, no quantitative slipping transient; rolling resistance excluded; extended-body inertia expressions supplied. Satellites include gravitational potential zero at infinity and escape-speed derivation. All teaching explanations, example data, and assessment items are original."
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/courses/ap-physics-1",
+      "note": "Official course page verifies Unit 6 multiple-choice weighting of 5–8%."
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/courses/ap-physics-1/exam",
+      "note": "May 2027 official exam structure checked: 42 MCQs/85 minutes and 4 FRQs/95 minutes, each section 50%. Practice includes the four published FRQ categories. Rubrics here are instructional self-scoring guides, not official College Board scoring standards."
+    }
+  ]
+}

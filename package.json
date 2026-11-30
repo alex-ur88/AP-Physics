@@ -1,0 +1,11 @@
+{
+  "name": "vectorlab-ap-physics-1-complete",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Dependency-free interactive eight-unit AP Physics 1 study guide",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node tests/course.mjs && node tests/models.mjs && node tests/quiz.mjs",
+    "serve": "python3 -m http.server 4180 --bind 127.0.0.1"
+  }
+}

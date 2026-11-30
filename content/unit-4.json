@@ -1,0 +1,1517 @@
+{
+  "number": 4,
+  "title": "Linear Momentum",
+  "weight": "10–15%",
+  "bridge": "Energy tracks the amount of motion-related energy and its conversion. Momentum adds a directional account of motion, and impulse connects it to force acting over time. This is especially useful during collisions: the contact forces may change too rapidly to model at each instant, while their total effect is captured by the before-and-after momentum change.",
+  "overview": "Treat every velocity as signed or vector-valued, name the system, and specify the interaction interval. Momentum conservation depends on the external impulse during that interval, not on whether a collision looks gentle or violent. Use energy alongside momentum to classify collisions and analyze what happens before or afterward. All examples are original. Numerical near-Earth work uses g≈10 m/s² when stated.",
+  "prerequisites": [
+    "Add signed velocities and vector components consistently.",
+    "Apply Newton’s third law to paired forces on different objects.",
+    "Interpret area under force–time graphs and slope on momentum–time graphs.",
+    "Calculate translational kinetic energy and track thermal-energy conversion.",
+    "Distinguish a system’s center-of-mass motion from motion of its individual parts."
+  ],
+  "goals": [
+    "Calculate linear momentum of objects and systems.",
+    "Determine impulse from a force history and link it to velocity change.",
+    "Justify when momentum is approximately constant for a chosen system.",
+    "Solve one-dimensional collision and separation problems and set up two-dimensional component accounts.",
+    "Distinguish elastic, inelastic, and perfectly inelastic collisions using system kinetic energy.",
+    "Design a collision experiment that tests conservation while respecting measurement uncertainty."
+  ],
+  "topics": [
+    {
+      "id": "4.1",
+      "title": "Linear Momentum",
+      "minutes": 45,
+      "objectives": [
+        "Calculate signed momentum and the vector momentum of a system.",
+        "Distinguish total momentum from total kinetic energy and identify collision/explosion models."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the momentum model",
+          "paragraphs": [
+            "Linear momentum is mass times velocity: p⃗=mv⃗. It points with velocity and has units kg·m/s. In one dimension, define a positive axis before inserting numbers. A 2 kg cart traveling left at 3 m/s has p=−6 kg·m/s when right is positive. The minus sign is physically meaningful: it represents direction, not a negative amount of matter or a negative speed.",
+            "To obtain system momentum, add the momenta as vectors. Opposite motions can cancel. Two carts can have zero total momentum while both move rapidly and have positive kinetic energy. The center-of-mass velocity links the aggregate to translation: P⃗total=Mv⃗cm. Knowing P therefore describes the motion of the center of mass, but it does not specify how the parts move relative to one another.",
+            "Momentum and kinetic energy emphasize different aspects of motion. At equal speed, both increase with mass; at fixed mass, momentum varies with speed while kinetic energy varies with speed squared. For a single nonrelativistic object, K=p²/(2m), where p is momentum magnitude. Equal momentum does not imply equal kinetic energy: a lighter object with that momentum moves faster and has greater K.",
+            "A collision model focuses on a short interaction whose forces between the selected objects are much larger than the net external force during the event. The initial and final states may then be sufficient to predict motion. An explosion or separation model describes internal forces driving parts apart, often by converting stored internal energy into kinetic energy. Neither word automatically proves conservation for an arbitrary chosen subsystem; that judgment requires examining external impulse."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Object momentum",
+          "expression": "p⃗ = mv⃗",
+          "conditions": "Use the velocity in a stated reference frame; mass is positive."
+        },
+        {
+          "label": "System momentum",
+          "expression": "P⃗ = Σmᵢv⃗ᵢ = Mv⃗cm",
+          "conditions": "Sum vectors, not speed magnitudes; all velocities use the same frame."
+        },
+        {
+          "label": "Momentum and energy",
+          "expression": "K = p²/(2m)",
+          "conditions": "Single object’s translational kinetic energy; p is momentum magnitude."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Linear Momentum",
+        "headers": [
+          "Object",
+          "Mass",
+          "Velocity, right positive",
+          "Momentum",
+          "Kinetic energy"
+        ],
+        "rows": [
+          [
+            "A",
+            "2 kg",
+            "+3 m/s",
+            "+6 kg·m/s",
+            "9 J"
+          ],
+          [
+            "B",
+            "3 kg",
+            "−2 m/s",
+            "−6 kg·m/s",
+            "6 J"
+          ],
+          [
+            "Combined system",
+            "5 kg",
+            "vcm=0",
+            "0 kg·m/s",
+            "15 J"
+          ]
+        ],
+        "interpretation": "Momentum cancels directionally while kinetic energies add positively. The system has a stationary center of mass despite internal motion."
+      },
+      "worked": {
+        "title": "Define direction → track momentum",
+        "prompt": "Two carts A (2 kg) and B (3 kg) move on a straight track with velocities +3 m/s and −2 m/s, respectively. Find their total momentum, center-of-mass velocity, and total kinetic energy before they interact.",
+        "steps": [
+          {
+            "label": "Select the system",
+            "text": "Choose both carts and right positive. Write the velocities with their stated signs."
+          },
+          {
+            "label": "Write signed quantities",
+            "text": "pA=2(+3)=+6 kg·m/s and pB=3(−2)=−6 kg·m/s, so P=0."
+          },
+          {
+            "label": "Calculate",
+            "text": "vcm=P/(2+3)=0. Meanwhile Ktotal=½(2)(3²)+½(3)(2²)=9+6=15 J."
+          }
+        ],
+        "answer": "P=0, vcm=0, and Ktotal=15 J.",
+        "check": "Zero total momentum permits equal-and-opposite individual momenta; it does not require zero individual speeds."
+      },
+      "misconception": {
+        "claim": "A system with zero momentum has zero kinetic energy.",
+        "correction": "Vector momenta may cancel while scalar kinetic energies remain positive."
+      },
+      "checkpoint": {
+        "prompt": "Predict: keep both velocities the same but double both cart masses. What happens to P and total K?",
+        "answer": "P remains zero and K doubles to 30 J.",
+        "reasoning": "Each momentum doubles and they still cancel; each kinetic energy doubles."
+      },
+      "takeaways": [
+        "Momentum contains direction.",
+        "System momentum is the vector sum of individual momenta.",
+        "Zero total momentum does not mean no motion or no kinetic energy."
+      ],
+      "ced": [
+        "4.1.A"
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "Change in Momentum and Impulse",
+      "minutes": 45,
+      "objectives": [
+        "Relate net force, impulse, and signed momentum change.",
+        "Use force–time and momentum–time representations, including rebound cases."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the momentum model",
+          "paragraphs": [
+            "Impulse is the accumulated effect of a force over a time interval. A constant or interval-average net force gives J⃗net=F⃗net,avgΔt. The impulse–momentum theorem states J⃗net=Δp⃗. For constant mass in one dimension, this is m(vf−vi), not m times a change in speed unless motion remains in the same direction. A rebound often has a larger momentum change than a stop because the final and initial velocities point oppositely.",
+            "The signed area under a force–time curve is impulse. For a triangular pulse, use one half of base times height; the peak force is not the average. Positive and negative parts combine algebraically. A momentum–time graph supplies the complementary view: its slope is net force. A horizontal momentum graph means zero net force over that interval, while a steep segment indicates a large force.",
+            "The same momentum change can be produced by many force histories. If a cart comes to the same stop from the same initial velocity, a longer stopping time lowers the magnitude of average net force. It does not imply a particular peak force unless the pulse shape is also specified. Soft padding can increase stopping time, but a rebound may change the required impulse; compare identical initial and final velocities when isolating a time effect.",
+            "Choose the interval and include every important force on the selected object. In a short horizontal cart collision, track friction may supply negligible impulse compared with the contact impulse. For a ball hitting the floor, the measured floor force and net force differ by gravity: Jfloor−mgΔt=Δp upward. Neglect gravity only when its impulse is demonstrably small compared with the momentum change; do not silently equate every sensor force to net force.",
+            "For constant mass, Fnet,avg Δt = m Δv gives Fnet,avg = m aavg, connecting impulse–momentum to Newton’s second law. Quantitative variable-mass systems are outside AP Physics 1; do not apply the fixed-mass form blindly when matter crosses a system boundary."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Impulse–momentum theorem",
+          "expression": "J⃗net = Δp⃗ = F⃗net,avg Δt",
+          "conditions": "Use the net external force on the selected system over the stated interval."
+        },
+        {
+          "label": "Constant-mass one-dimensional change",
+          "expression": "Δp = m(vf−vi)",
+          "conditions": "Velocities are signed in one common frame."
+        },
+        {
+          "label": "Graph relationships",
+          "expression": "J = signed area under F versus t; Fnet = slope of p versus t",
+          "conditions": "A force graph gives that force’s impulse; a momentum graph gives net force."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Change in Momentum and Impulse",
+        "headers": [
+          "0.50 kg ball, right positive",
+          "Initial velocity",
+          "Final velocity",
+          "Momentum change"
+        ],
+        "rows": [
+          [
+            "Comes to rest",
+            "+4 m/s",
+            "0",
+            "−2 kg·m/s"
+          ],
+          [
+            "Rebounds at equal speed",
+            "+4 m/s",
+            "−4 m/s",
+            "−4 kg·m/s"
+          ],
+          [
+            "Speeds up to the right",
+            "+4 m/s",
+            "+6 m/s",
+            "+1 kg·m/s"
+          ]
+        ],
+        "interpretation": "The rebound doubles the impulse magnitude compared with stopping, despite equal initial speed. Keep velocity signs before subtracting."
+      },
+      "worked": {
+        "title": "Define direction → track momentum",
+        "prompt": "A 0.50 kg cart initially moves left at 2.0 m/s. It experiences a rightward triangular net-force pulse lasting 0.20 s with peak 15 N; force rises linearly to the peak and falls linearly to zero. Find impulse and final velocity.",
+        "steps": [
+          {
+            "label": "Select the system",
+            "text": "Choose right positive. Initial momentum is pi=(0.50)(−2.0)=−1.0 kg·m/s."
+          },
+          {
+            "label": "Write signed quantities",
+            "text": "The pulse’s area is J=½(0.20)(15)=+1.5 N·s."
+          },
+          {
+            "label": "Calculate",
+            "text": "pf=pi+J=−1.0+1.5=+0.50 kg·m/s. Divide by 0.50 kg to obtain vf=+1.0 m/s."
+          }
+        ],
+        "answer": "Impulse is +1.5 N·s; final velocity is 1.0 m/s right.",
+        "check": "The impulse exceeds the 1.0 N·s needed to stop the leftward motion, so reversal is consistent."
+      },
+      "misconception": {
+        "claim": "A force sensor’s maximum reading times the contact time is always impulse.",
+        "correction": "That assumes a rectangular pulse. Use the actual signed area or the interval-average force."
+      },
+      "checkpoint": {
+        "prompt": "Predict: stretch the same triangular pulse to twice its duration while halving its height. Does the final velocity change?",
+        "answer": "No.",
+        "reasoning": "The triangle’s area remains unchanged, giving the same impulse and final momentum."
+      },
+      "takeaways": [
+        "Impulse is force accumulated over time.",
+        "Use signed final minus initial momentum, especially for rebounds.",
+        "Area gives impulse; slope of momentum gives net force."
+      ],
+      "ced": [
+        "4.2.A",
+        "4.2.B"
+      ]
+    },
+    {
+      "id": "4.3",
+      "title": "Conservation of Linear Momentum",
+      "minutes": 45,
+      "objectives": [
+        "Justify momentum conservation using external impulse and system choice.",
+        "Solve one-dimensional interactions and construct component equations in two dimensions."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the momentum model",
+          "paragraphs": [
+            "A system’s momentum changes only through net external impulse. The most useful statement is Pf=Pi+Jexternal. If Jexternal is zero or small enough to neglect over the chosen interval, Pf≈Pi. The condition is about the complete vector sum of external forces accumulated over time; external forces may exist and balance. A short collision on a nearly frictionless level track is a common case because gravity and normal force cancel vertically and frictional impulse is small horizontally.",
+            "Interaction forces between two members of a system form equal-and-opposite pairs at every instant. Their impulses are therefore equal and opposite over the same contact interval. These internal transfers can substantially change each cart’s momentum while leaving their sum unchanged. Selecting only one cart excludes its partner, making the contact force external and its impulse nonzero. Selecting both carts makes that contact internal. State your choice instead of saying momentum is always conserved without qualification.",
+            "In one dimension, write m1v1i+m2v2i=m1v1f+m2v2f with signed velocities. If the objects stick, their common final velocity can be factored out. For a separation from rest, total final momentum is zero: the momenta are equal and opposite, but unequal masses have unequal speeds. The center-of-mass velocity remains constant when external impulse is negligible, even while kinetic energy changes through the internal interaction.",
+            "In two dimensions, momentum is conserved independently along x and y when external impulse is negligible along both. Draw vectors and write component equations before reasoning about speeds or angles. A deflected cart’s gained sideways momentum must be matched by opposite sideways momentum elsewhere in the system. AP Physics 1 expects component setup and semiquantitative comparisons for these cases; full simultaneous numerical solutions for general two-dimensional collisions are beyond this treatment."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "System balance",
+          "expression": "P⃗f = P⃗i + J⃗external",
+          "conditions": "Always identify the system and time interval."
+        },
+        {
+          "label": "One-dimensional conservation",
+          "expression": "m1v1i + m2v2i = m1v1f + m2v2f",
+          "conditions": "Negligible net external impulse; all velocities signed."
+        },
+        {
+          "label": "Common final velocity",
+          "expression": "vf = (m1v1i+m2v2i)/(m1+m2)",
+          "conditions": "Objects stick; net external impulse negligible."
+        },
+        {
+          "label": "Component conservation",
+          "expression": "Σpx,i = Σpx,f; Σpy,i = Σpy,f",
+          "conditions": "External impulse negligible in each stated direction; use component signs."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Conservation of Linear Momentum",
+        "headers": [
+          "Stage in a sticking collision",
+          "2 kg cart A momentum",
+          "1 kg cart B momentum",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Before: A=+3 m/s, B=−3 m/s",
+            "+6 kg·m/s",
+            "−3 kg·m/s",
+            "+3 kg·m/s"
+          ],
+          [
+            "After: both=+1 m/s",
+            "+2 kg·m/s",
+            "+1 kg·m/s",
+            "+3 kg·m/s"
+          ],
+          [
+            "Change",
+            "−4 kg·m/s",
+            "+4 kg·m/s",
+            "0"
+          ]
+        ],
+        "interpretation": "The carts exchange equal-and-opposite impulses. Their individual momenta change, but the common center-of-mass velocity is +1 m/s before and after."
+      },
+      "worked": {
+        "title": "Define direction → track momentum",
+        "prompt": "A 2 kg cart moving right at 3 m/s collides with a 1 kg cart moving left at 3 m/s. They stick on a level track with negligible external horizontal impulse. Find their final velocity and each cart’s momentum change.",
+        "steps": [
+          {
+            "label": "Select the system",
+            "text": "Choose both carts and right positive. Total initial momentum is (2)(3)+(1)(−3)=+3 kg·m/s."
+          },
+          {
+            "label": "Write signed quantities",
+            "text": "The combined mass is 3 kg, so 3vf=3 and vf=+1 m/s."
+          },
+          {
+            "label": "Calculate",
+            "text": "For A, ΔpA=(2)(1−3)=−4 kg·m/s. For B, ΔpB=(1)(1−(−3))=+4 kg·m/s. Their changes sum to zero."
+          }
+        ],
+        "answer": "Common final velocity 1 m/s right; impulses on A and B are −4 and +4 N·s.",
+        "check": "The final velocity lies between the initial velocities. The total before and after is +3 kg·m/s."
+      },
+      "misconception": {
+        "claim": "Momentum is conserved for each object in a collision.",
+        "correction": "Each receives an impulse from the other. Conservation usually applies to the combined system when external impulse is negligible."
+      },
+      "checkpoint": {
+        "prompt": "Predict: select only cart A as the system during this collision. Is its momentum constant?",
+        "answer": "No.",
+        "reasoning": "Cart B’s force is external to the one-cart system and delivers −4 N·s of impulse."
+      },
+      "takeaways": [
+        "Check external impulse before conserving momentum.",
+        "Internal impulses cancel for the combined system.",
+        "Conserve components separately; do not add speed magnitudes."
+      ],
+      "ced": [
+        "4.3.A",
+        "4.3.B"
+      ]
+    },
+    {
+      "id": "4.4",
+      "title": "Elastic and Inelastic Collisions",
+      "minutes": 45,
+      "objectives": [
+        "Classify collisions by the system’s total kinetic-energy change.",
+        "Combine momentum with energy without assuming both are conserved in every collision."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the momentum model",
+          "paragraphs": [
+            "Collision type is determined by what happens to the total kinetic energy of the colliding system. An elastic collision restores the system’s initial total kinetic energy after the interaction. Individual objects may gain or lose K, but their sum is unchanged. An inelastic collision leaves less total kinetic energy in the final translational motions; some becomes deformation, internal thermal energy, sound, or other nonmechanical forms.",
+            "A perfectly inelastic collision means the objects stick and share a final velocity. It does not mean all kinetic energy disappears. If the initial system momentum is nonzero, the combined object must continue moving when external impulse is negligible. Some kinetic energy remains associated with center-of-mass motion. For the same initial conditions in an isolated two-object system, sticking removes the kinetic energy associated with their relative motion.",
+            "Momentum conservation and kinetic-energy conservation are separate tests. A collision can conserve momentum while losing K. Calculate signed total momentum before and after to assess external impulse; calculate positive individual kinetic energies and then sum to classify the collision. Do not infer elasticity merely from a rebound or from the objects separating: many inelastic collisions bounce. Conversely, a temporary spring compression during an elastic collision stores energy that can later return to kinetic energy.",
+            "Use each principle over the interval where it applies. In a ballistic-pendulum-style event, momentum may be approximately conserved horizontally during the brief impact, but kinetic energy is not conserved if objects stick. During the later swing, a separate energy equation can describe conversion of post-impact kinetic energy to gravitational potential energy. Combining both stages into one mechanical-energy conservation equation incorrectly restores the energy dissipated during impact."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Elastic collision test",
+          "expression": "Ki,total = Kf,total",
+          "conditions": "Compare total kinetic energy of the colliding objects before and after, with measurement uncertainty."
+        },
+        {
+          "label": "Inelastic energy conversion",
+          "expression": "Ediss = Ki,total−Kf,total > 0",
+          "conditions": "Ordinary inelastic collision; total energy remains accounted for."
+        },
+        {
+          "label": "Sticking collision",
+          "expression": "vf = Pi/(m1+m2); Kf = Pi²/[2(m1+m2)]",
+          "conditions": "Negligible external impulse; one-dimensional common final velocity."
+        },
+        {
+          "label": "Two-object sticking loss",
+          "expression": "Ki−Kf = ½[m1m2/(m1+m2)](v1i−v2i)²",
+          "conditions": "One-dimensional isolated collision with the two objects sticking."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Elastic and Inelastic Collisions",
+        "headers": [
+          "Collision data for two 1 kg carts",
+          "Initial velocities",
+          "Final velocities",
+          "Pi; Pf",
+          "Ki; Kf"
+        ],
+        "rows": [
+          [
+            "Elastic exchange",
+            "+4, 0 m/s",
+            "0, +4 m/s",
+            "4; 4 kg·m/s",
+            "8; 8 J"
+          ],
+          [
+            "Sticking",
+            "+4, 0 m/s",
+            "+2, +2 m/s",
+            "4; 4 kg·m/s",
+            "8; 4 J"
+          ],
+          [
+            "Inelastic rebound/separation",
+            "+4, 0 m/s",
+            "+1, +3 m/s",
+            "4; 4 kg·m/s",
+            "8; 5 J"
+          ]
+        ],
+        "interpretation": "All three conserve the stated system momentum, but only the first preserves total kinetic energy. Objects need not stick for a collision to be inelastic."
+      },
+      "worked": {
+        "title": "Define direction → track momentum",
+        "prompt": "A 1 kg cart moving at +4 m/s hits a stationary 1 kg cart. They stick on a track with negligible external horizontal impulse. Find the final velocity, kinetic energies before and after, and energy converted out of translational kinetic energy.",
+        "steps": [
+          {
+            "label": "Select the system",
+            "text": "Choose both carts. Momentum conservation gives (1)(4)+(1)(0)=(2)vf."
+          },
+          {
+            "label": "Write signed quantities",
+            "text": "Thus vf=+2 m/s. Initial total K=½(1)(4²)+0=8 J."
+          },
+          {
+            "label": "Calculate",
+            "text": "Final K=½(2)(2²)=4 J, so 8−4=4 J becomes other forms. The collision is perfectly inelastic because the carts stick."
+          }
+        ],
+        "answer": "Final velocity 2 m/s right; Ki=8 J, Kf=4 J, converted energy 4 J.",
+        "check": "Half the initial K remains here, but that fraction is specific to equal masses with one initially at rest."
+      },
+      "misconception": {
+        "claim": "If momentum is conserved, kinetic energy must also be conserved.",
+        "correction": "Momentum is vector-valued and controlled by external impulse. Kinetic energy can become internal energy during the same interaction."
+      },
+      "checkpoint": {
+        "prompt": "Predict: replace the stationary target with a 3 kg cart and let them stick again. Does the retained fraction of initial K increase or decrease?",
+        "answer": "It decreases to one quarter.",
+        "reasoning": "Pi remains 4 kg·m/s and total mass becomes 4 kg, so vf=1 m/s and Kf=2 J out of the original 8 J."
+      },
+      "takeaways": [
+        "Elastic means total kinetic energy is restored.",
+        "Perfectly inelastic means sticking, not necessarily stopping.",
+        "Use separate momentum and energy accounts for separate physical stages."
+      ],
+      "ced": [
+        "4.4.A"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "u4q1",
+      "topic": "4.1",
+      "prompt": "A 0.40 kg cart travels left at 3 m/s. With right positive, its momentum is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "−1.2 kg·m/s",
+          "feedback": "Correct: momentum has the sign of velocity."
+        },
+        {
+          "id": "b",
+          "text": "+1.2 kg·m/s",
+          "feedback": "This loses the leftward direction."
+        },
+        {
+          "id": "c",
+          "text": "−3.6 kg·m/s",
+          "feedback": "Momentum is mv, not mv²."
+        },
+        {
+          "id": "d",
+          "text": "1.8 J",
+          "feedback": "That is kinetic energy, not momentum."
+        }
+      ],
+      "correct": "a",
+      "explanation": "p=mv=(0.40)(−3)=−1.2 kg·m/s."
+    },
+    {
+      "id": "u4q2",
+      "topic": "4.1",
+      "prompt": "A 2 kg cart moves right at 3 m/s and a 1 kg cart moves left at 6 m/s. The total momentum is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 kg·m/s",
+          "feedback": "Correct: +6 and −6 cancel."
+        },
+        {
+          "id": "b",
+          "text": "+3 kg·m/s",
+          "feedback": "Adding velocities and total mass separately is not the momentum sum."
+        },
+        {
+          "id": "c",
+          "text": "−3 kg·m/s",
+          "feedback": "The velocities must each be multiplied by their own masses."
+        },
+        {
+          "id": "d",
+          "text": "+12 kg·m/s",
+          "feedback": "Momentum is a vector; do not add both magnitudes."
+        }
+      ],
+      "correct": "a",
+      "explanation": "P=(2)(+3)+(1)(−6)=6−6=0 kg·m/s."
+    },
+    {
+      "id": "u4q3",
+      "topic": "4.1",
+      "prompt": "Two objects have equal nonzero momentum magnitudes. Object B has twice object A’s mass. Their kinetic energies satisfy:",
+      "options": [
+        {
+          "id": "a",
+          "text": "KB=KA/4",
+          "feedback": "The inverse-mass dependence of K at fixed p is first power."
+        },
+        {
+          "id": "b",
+          "text": "KB=KA",
+          "feedback": "Equal momentum is not equal kinetic energy for unequal masses."
+        },
+        {
+          "id": "c",
+          "text": "KB=2KA",
+          "feedback": "At fixed momentum, the heavier object moves more slowly."
+        },
+        {
+          "id": "d",
+          "text": "KB=KA/2",
+          "feedback": "Correct: K=p²/(2m) at fixed p."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Using K=p²/(2m), doubling m while holding p fixed halves K."
+    },
+    {
+      "id": "u4q4",
+      "topic": "4.1",
+      "prompt": "A 5 kg two-cart system has total momentum +10 kg·m/s. Its center-of-mass velocity is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "+50 m/s",
+          "feedback": "Divide momentum by mass, rather than multiplying."
+        },
+        {
+          "id": "b",
+          "text": "+2 m/s",
+          "feedback": "Correct: vcm=P/M."
+        },
+        {
+          "id": "c",
+          "text": "+10 m/s",
+          "feedback": "Total momentum is not velocity."
+        },
+        {
+          "id": "d",
+          "text": "Cannot be determined without each cart’s speed",
+          "feedback": "Total P and total M suffice for vcm."
+        }
+      ],
+      "correct": "b",
+      "explanation": "P=Mvcm, so vcm=10/5=+2 m/s."
+    },
+    {
+      "id": "u4q5",
+      "topic": "4.1",
+      "prompt": "A system’s total momentum is zero. Which conclusion is justified?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its center of mass is at rest in the stated frame",
+          "feedback": "Correct: P=Mvcm=0 for positive total mass."
+        },
+        {
+          "id": "b",
+          "text": "No forces act between its parts",
+          "feedback": "Internal forces may be present and change individual motions."
+        },
+        {
+          "id": "c",
+          "text": "Its kinetic energy is zero",
+          "feedback": "Moving parts can have positive kinetic energies whose momenta cancel."
+        },
+        {
+          "id": "d",
+          "text": "Every object in it is at rest",
+          "feedback": "Individual momenta can cancel."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Zero total momentum fixes center-of-mass velocity at zero, but does not determine internal motion, energy, or interactions."
+    },
+    {
+      "id": "u4q6",
+      "topic": "4.2",
+      "prompt": "A constant +8 N net force acts on a cart for 0.25 s. The impulse is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "+0.03125 N·s",
+          "feedback": "This inverts the product relationship."
+        },
+        {
+          "id": "b",
+          "text": "+8 N·s",
+          "feedback": "This ignores the duration."
+        },
+        {
+          "id": "c",
+          "text": "+32 N·s",
+          "feedback": "Dividing force by time does not yield impulse."
+        },
+        {
+          "id": "d",
+          "text": "+2 N·s",
+          "feedback": "Correct: impulse is force times duration."
+        }
+      ],
+      "correct": "d",
+      "explanation": "J=FnetΔt=(8)(0.25)=+2 N·s."
+    },
+    {
+      "id": "u4q7",
+      "topic": "4.2",
+      "prompt": "A triangular net force–time pulse has base 0.40 s and peak +10 N. Its impulse is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "+25 N·s",
+          "feedback": "Peak force divided by duration is not impulse."
+        },
+        {
+          "id": "b",
+          "text": "+0.4 N·s",
+          "feedback": "The force height and triangle factor are both needed."
+        },
+        {
+          "id": "c",
+          "text": "+2 N·s",
+          "feedback": "Correct: use one half base times height."
+        },
+        {
+          "id": "d",
+          "text": "+4 N·s",
+          "feedback": "That treats the triangular pulse as a rectangle at peak force."
+        }
+      ],
+      "correct": "c",
+      "explanation": "J=½(0.40 s)(10 N)=+2 N·s."
+    },
+    {
+      "id": "u4q8",
+      "topic": "4.2",
+      "prompt": "A 0.20 kg ball approaches a wall at +5 m/s and rebounds at −3 m/s. Its momentum change is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "−0.4 kg·m/s",
+          "feedback": "That uses the difference of speed magnitudes and misses reversal."
+        },
+        {
+          "id": "b",
+          "text": "−1.6 kg·m/s",
+          "feedback": "Correct: subtract the signed initial velocity from the signed final velocity."
+        },
+        {
+          "id": "c",
+          "text": "+1.6 kg·m/s",
+          "feedback": "The impulse is opposite the original positive motion."
+        },
+        {
+          "id": "d",
+          "text": "−1.0 kg·m/s",
+          "feedback": "This would stop the ball but would not produce the rebound."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Δp=m(vf−vi)=0.20(−3−5)=−1.6 kg·m/s."
+    },
+    {
+      "id": "u4q9",
+      "topic": "4.2",
+      "prompt": "Two identical carts stop from the same velocity without rebounding. Cart B stops in three times cart A’s stopping time. The magnitude of B’s average net force is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Three times A’s",
+          "feedback": "A longer interval reduces average force for fixed impulse."
+        },
+        {
+          "id": "b",
+          "text": "One ninth A’s",
+          "feedback": "Average force varies inversely with time, not time squared."
+        },
+        {
+          "id": "c",
+          "text": "One third A’s",
+          "feedback": "Correct: the same impulse is spread over three times the interval."
+        },
+        {
+          "id": "d",
+          "text": "The same as A’s",
+          "feedback": "The impulse is the same, but the average force differs."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Both have the same Δp. Since |Favg|=|Δp|/Δt, tripling the time divides average force by three."
+    },
+    {
+      "id": "u4q10",
+      "topic": "4.2",
+      "prompt": "A momentum–time graph rises linearly from −2 kg·m/s at t=0 to +4 kg·m/s at t=3 s. The net force is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "+6 N",
+          "feedback": "6 kg·m/s is momentum change, not force."
+        },
+        {
+          "id": "b",
+          "text": "−2 N",
+          "feedback": "The positive slope means a positive net force."
+        },
+        {
+          "id": "c",
+          "text": "+2/3 N",
+          "feedback": "This subtracts momentum signs incorrectly."
+        },
+        {
+          "id": "d",
+          "text": "+2 N",
+          "feedback": "Correct: the slope is (4−(−2))/3."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Fnet=Δp/Δt=(4+2)/3=+2 kg·m/s²=+2 N."
+    },
+    {
+      "id": "u4q11",
+      "topic": "4.2",
+      "prompt": "A 0.10 kg ball hits the floor. During a 0.020 s contact, the floor supplies +0.60 N·s upward impulse. With g≈10 m/s², the net impulse is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "+0.58 N·s",
+          "feedback": "Correct: subtract the downward gravitational impulse."
+        },
+        {
+          "id": "b",
+          "text": "+0.62 N·s",
+          "feedback": "Gravity points down, opposite the positive floor impulse."
+        },
+        {
+          "id": "c",
+          "text": "+0.40 N·s",
+          "feedback": "mgΔt=(0.10)(10)(0.020)=0.020 N·s, not 0.20."
+        },
+        {
+          "id": "d",
+          "text": "+0.60 N·s exactly",
+          "feedback": "This ignores the specified gravitational impulse."
+        }
+      ],
+      "correct": "a",
+      "explanation": "With up positive, Jnet=Jfloor−mgΔt=0.60−(0.10)(10)(0.020)=+0.58 N·s."
+    },
+    {
+      "id": "u4q12",
+      "topic": "4.3",
+      "prompt": "A 2 kg cart at +4 m/s sticks to a stationary 2 kg cart on a frictionless track. Their common final velocity is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "+4 m/s",
+          "feedback": "This would double total momentum."
+        },
+        {
+          "id": "b",
+          "text": "+1 m/s",
+          "feedback": "The total mass is 4 kg, not 8 kg."
+        },
+        {
+          "id": "c",
+          "text": "+2 m/s",
+          "feedback": "Correct: total initial momentum 8 kg·m/s is shared by 4 kg."
+        },
+        {
+          "id": "d",
+          "text": "0 m/s",
+          "feedback": "The initial system momentum is nonzero."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Pi=(2)(4)=8 kg·m/s; vf=Pi/(2+2)=2 m/s."
+    },
+    {
+      "id": "u4q13",
+      "topic": "4.3",
+      "prompt": "Two initially stationary skaters of masses 40 kg and 60 kg push apart with negligible external horizontal impulse. If the 40 kg skater moves at +3 m/s, the 60 kg skater moves at:",
+      "options": [
+        {
+          "id": "a",
+          "text": "−2 m/s",
+          "feedback": "Correct: equal-and-opposite momenta require 40(3)+60v=0."
+        },
+        {
+          "id": "b",
+          "text": "−4.5 m/s",
+          "feedback": "The heavier skater should have the smaller speed for equal momentum magnitudes."
+        },
+        {
+          "id": "c",
+          "text": "−3 m/s",
+          "feedback": "Speeds are equal only for equal masses."
+        },
+        {
+          "id": "d",
+          "text": "+2 m/s",
+          "feedback": "They must have opposite momentum directions."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Initial P=0, so final P=120+60v=0 and v=−2 m/s."
+    },
+    {
+      "id": "u4q14",
+      "topic": "4.3",
+      "prompt": "During a collision, cart A loses 0.80 kg·m/s of rightward momentum due to its contact with cart B. The contact impulse on B is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Depends on B’s mass",
+          "feedback": "Mass affects B’s velocity change, not the paired impulse magnitude."
+        },
+        {
+          "id": "b",
+          "text": "+0.40 N·s",
+          "feedback": "The impulse is not split in half between the carts."
+        },
+        {
+          "id": "c",
+          "text": "−0.80 N·s",
+          "feedback": "This assigns both contact impulses the same direction."
+        },
+        {
+          "id": "d",
+          "text": "+0.80 N·s",
+          "feedback": "Correct: paired contact impulses are equal and opposite."
+        }
+      ],
+      "correct": "d",
+      "explanation": "By Newton’s third law, contact forces are equal and opposite at each instant; integrating over the same interval gives opposite impulses."
+    },
+    {
+      "id": "u4q15",
+      "topic": "4.3",
+      "prompt": "A two-cart system starts with momentum +5 kg·m/s. During the measured interaction it receives net external impulse −1 N·s. Its final momentum is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "+5 kg·m/s",
+          "feedback": "The stated external impulse is not zero."
+        },
+        {
+          "id": "b",
+          "text": "+6 kg·m/s",
+          "feedback": "The negative impulse decreases positive momentum."
+        },
+        {
+          "id": "c",
+          "text": "+4 kg·m/s",
+          "feedback": "Correct: Pf=Pi+Jexternal."
+        },
+        {
+          "id": "d",
+          "text": "−1 kg·m/s",
+          "feedback": "The impulse is a change, not the whole final momentum."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Pf=5+(−1)=+4 kg·m/s."
+    },
+    {
+      "id": "u4q16",
+      "topic": "4.3",
+      "prompt": "A cart initially moving only in the +x direction hits a stationary cart on an air table. Afterward A has positive y momentum. If external impulse is negligible, B must have:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Negative y momentum equal in magnitude to A’s positive y momentum",
+          "feedback": "Correct: initial total y momentum is zero."
+        },
+        {
+          "id": "b",
+          "text": "Negative y velocity equal in magnitude to A’s, regardless of mass",
+          "feedback": "Equal-and-opposite momenta do not imply equal speeds for unequal masses."
+        },
+        {
+          "id": "c",
+          "text": "Zero y momentum",
+          "feedback": "Then A’s new y momentum would be unbalanced."
+        },
+        {
+          "id": "d",
+          "text": "Positive y momentum of the same magnitude",
+          "feedback": "That would create nonzero total y momentum."
+        }
+      ],
+      "correct": "a",
+      "explanation": "The y component obeys 0=pAy,f+pBy,f, so pBy,f=−pAy,f."
+    },
+    {
+      "id": "u4q17",
+      "topic": "4.3",
+      "prompt": "A cart A of mass m enters along +x with speed u and strikes a stationary cart B of mass M. Final speeds are vA and vB; A travels at angle θ above +x and B at angle φ below +x. Which y-momentum equation is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0=mvA sinθ+MvB sinφ",
+          "feedback": "Both sine magnitudes are positive, but B’s y direction is negative."
+        },
+        {
+          "id": "b",
+          "text": "0=mvA sinθ−MvB sinφ",
+          "feedback": "Correct: the upward and downward components carry opposite signs."
+        },
+        {
+          "id": "c",
+          "text": "0=mvA cosθ−MvB cosφ",
+          "feedback": "The angles are measured from +x, so sine gives y components."
+        },
+        {
+          "id": "d",
+          "text": "mu=mvA sinθ+MvB sinφ",
+          "feedback": "Initial momentum is along x, not y, and the y signs differ."
+        }
+      ],
+      "correct": "b",
+      "explanation": "There is no initial y momentum. A contributes +mvA sinθ and B contributes −MvB sinφ, which must sum to zero."
+    },
+    {
+      "id": "u4q18",
+      "topic": "4.4",
+      "prompt": "Two carts have total kinetic energy 9 J before a collision and 6 J afterward, while total momentum is unchanged. The collision is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elastic because momentum is conserved",
+          "feedback": "Momentum conservation does not define elasticity."
+        },
+        {
+          "id": "b",
+          "text": "Inelastic",
+          "feedback": "Correct: system kinetic energy decreases by 3 J."
+        },
+        {
+          "id": "c",
+          "text": "Impossible because energy disappeared",
+          "feedback": "The 3 J can become internal energy or sound."
+        },
+        {
+          "id": "d",
+          "text": "Necessarily perfectly inelastic",
+          "feedback": "Energy loss alone does not prove the carts stick."
+        }
+      ],
+      "correct": "b",
+      "explanation": "An inelastic collision has less final total kinetic energy. Perfectly inelastic additionally requires a common final velocity from sticking."
+    },
+    {
+      "id": "u4q19",
+      "topic": "4.4",
+      "prompt": "Two identical carts undergo an elastic, head-on collision. Initially A moves at +3 m/s and B is at rest. Which final state is consistent with both momentum and kinetic energy conservation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both move at +1.5 m/s",
+          "feedback": "This conserves momentum but loses half the kinetic energy."
+        },
+        {
+          "id": "b",
+          "text": "Both move at +3 m/s",
+          "feedback": "This doubles both total momentum and kinetic energy."
+        },
+        {
+          "id": "c",
+          "text": "A moves at −3 m/s and B rests",
+          "feedback": "This reverses system momentum."
+        },
+        {
+          "id": "d",
+          "text": "A rests and B moves at +3 m/s",
+          "feedback": "Correct: both the momentum and kinetic energy are transferred between equal masses."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Initial P=3m and K=½m(3²). A at rest and B at +3 m/s reproduce both totals."
+    },
+    {
+      "id": "u4q20",
+      "topic": "4.4",
+      "prompt": "A 1 kg cart at +4 m/s sticks to a stationary 3 kg cart. What fraction of its initial kinetic energy remains as translational kinetic energy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/4",
+          "feedback": "Correct: vf=1 m/s, so Kf=2 J while Ki=8 J."
+        },
+        {
+          "id": "b",
+          "text": "1/2",
+          "feedback": "That fraction applies to equal masses with a stationary target."
+        },
+        {
+          "id": "c",
+          "text": "3/4",
+          "feedback": "This is the converted fraction, not the retained fraction."
+        },
+        {
+          "id": "d",
+          "text": "1",
+          "feedback": "Sticking here is not elastic."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Pi=4 kg·m/s gives vf=4/4=1 m/s. Kf=½(4)(1²)=2 J and Ki=½(1)(4²)=8 J, so Kf/Ki=1/4."
+    },
+    {
+      "id": "u4q21",
+      "topic": "4.4",
+      "prompt": "A light projectile sticks in a suspended block. Which method correctly predicts the subsequent rise when external horizontal impulse during impact is negligible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mechanical energy from the projectile’s initial motion through the entire process",
+          "feedback": "This incorrectly ignores energy dissipated during sticking."
+        },
+        {
+          "id": "b",
+          "text": "Momentum during impact, then mechanical energy during the subsequent ideal swing",
+          "feedback": "Correct: sticking dissipates kinetic energy during impact, but the later swing can be conservative."
+        },
+        {
+          "id": "c",
+          "text": "Kinetic energy conservation during impact, then momentum conservation during the rise",
+          "feedback": "Both principles are assigned to unsuitable intervals."
+        },
+        {
+          "id": "d",
+          "text": "Momentum conservation throughout the whole swing",
+          "feedback": "External forces change the momentum during the swing."
+        }
+      ],
+      "correct": "b",
+      "explanation": "First determine shared post-impact velocity from momentum. Then convert that remaining kinetic energy into gravitational potential energy during the frictionless swing."
+    },
+    {
+      "id": "u4q22",
+      "topic": "4.4",
+      "prompt": "Two carts separate after a collision and both are moving. This observation alone proves that the collision is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elastic",
+          "feedback": "Inelastic collisions can also rebound or separate."
+        },
+        {
+          "id": "b",
+          "text": "Perfectly inelastic",
+          "feedback": "Perfectly inelastic collisions involve sticking."
+        },
+        {
+          "id": "c",
+          "text": "Momentum violating",
+          "feedback": "Moving apart is compatible with conserved system momentum."
+        },
+        {
+          "id": "d",
+          "text": "Not enough information to classify as elastic or inelastic",
+          "feedback": "Correct: compare total kinetic energy before and after."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Whether objects separate does not determine the total kinetic-energy change. Speeds and masses before and after are needed."
+    },
+    {
+      "id": "u4q23",
+      "topic": "4.2",
+      "prompt": "A net force–time graph has a +3 N rectangle lasting 2 s followed by a −2 N rectangle lasting 1 s. The total momentum change is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "−2 kg·m/s",
+          "feedback": "This counts only the last interval."
+        },
+        {
+          "id": "b",
+          "text": "+8 kg·m/s",
+          "feedback": "The negative-force interval must subtract."
+        },
+        {
+          "id": "c",
+          "text": "+4 kg·m/s",
+          "feedback": "Correct: signed area is +6−2=+4 N·s."
+        },
+        {
+          "id": "d",
+          "text": "+1 kg·m/s",
+          "feedback": "Adding force magnitudes without duration does not give impulse."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Δp=Jnet=(3)(2)+(−2)(1)=+4 N·s=+4 kg·m/s."
+    },
+    {
+      "id": "u4q24",
+      "topic": "4.4",
+      "prompt": "A collision experiment finds Pi=(1.00±0.03) kg·m/s and Pf=(0.99±0.03) kg·m/s. It finds Ki=(0.80±0.02) J and Kf=(0.60±0.02) J. Which conclusion is best supported?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The collision is elastic because momentum is nearly unchanged",
+          "feedback": "Elasticity is determined by total kinetic energy."
+        },
+        {
+          "id": "b",
+          "text": "Momentum is consistent with conservation; the collision is inelastic",
+          "feedback": "Correct: momentum ranges overlap, while kinetic-energy ranges are clearly separated."
+        },
+        {
+          "id": "c",
+          "text": "No energy conversion occurred because all measurements have uncertainty",
+          "feedback": "The 0.20 J energy decrease is much larger than the reported uncertainty."
+        },
+        {
+          "id": "d",
+          "text": "Momentum is definitely not conserved because 1.00≠0.99",
+          "feedback": "Measurement uncertainty is larger than the observed momentum difference."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Momentum differs by 0.01 kg·m/s, within the stated uncertainty. The kinetic-energy decrease of 0.20 J substantially exceeds the uncertainty and supports inelasticity."
+    },
+    {
+      "id": "u4q25",
+      "topic": "4.3",
+      "prompt": "A two-cart collision lasts 0.05 s. The measured total momentum changes by −0.02 kg·m/s. The average net external force over that interval is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "−0.001 N",
+          "feedback": "Multiplying momentum change by time does not give force."
+        },
+        {
+          "id": "b",
+          "text": "0 N exactly because it is a collision",
+          "feedback": "A collision label does not erase measured external impulse."
+        },
+        {
+          "id": "c",
+          "text": "−0.40 N",
+          "feedback": "Correct: average external force is total momentum change divided by collision time."
+        },
+        {
+          "id": "d",
+          "text": "−2.5 N",
+          "feedback": "Divide 0.02 by 0.05, retaining the sign."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Fexternal,avg=ΔP/Δt=−0.02/0.05=−0.40 N. Whether this is negligible depends on the scale and precision of the model."
+    }
+  ],
+  "diagnosticIds": [
+    "u4q2",
+    "u4q3",
+    "u4q7",
+    "u4q8",
+    "u4q10",
+    "u4q13",
+    "u4q15",
+    "u4q17",
+    "u4q20",
+    "u4q24"
+  ],
+  "investigation": {
+    "title": "Audit a collision with momentum and energy",
+    "question": "Do different bumpers change a collision’s kinetic-energy retention while leaving the total horizontal momentum approximately unchanged?",
+    "equipment": [
+      "Two carts and level low-friction track",
+      "Balance and removable masses",
+      "Two motion sensors or overhead video with scale",
+      "Magnetic/elastic bumpers and hook-and-loop bumpers",
+      "Track end stops or catchers"
+    ],
+    "procedure": [
+      "Measure each cart’s total mass including sensors and bumper attachments. Level the track and estimate the residual acceleration of an unforced moving cart.",
+      "Choose right positive and collect synchronized positions for both carts. If using two opposing sensors, convert both velocity records to the same positive direction.",
+      "Launch one cart toward a stationary cart. Use velocity fits from short intervals immediately before contact and after the carts separate or move together; omit data during contact.",
+      "Compute each cart’s momentum and kinetic energy at both stages. Sum the signed momenta and sum the nonnegative kinetic energies.",
+      "Repeat at least five times with the same mass configuration and bumper type. Change bumper type and repeat while keeping masses and the initial speed range similar.",
+      "Add mass to one cart and repeat selected trials to test whether your reasoning depends incorrectly on equal masses."
+    ],
+    "analysis": [
+      "For each trial calculate ΔP=Pf−Pi and ΔK=Kf−Ki. A small ΔP relative to its uncertainty supports negligible external impulse; ΔK classifies the kinetic-energy change.",
+      "Example: mA=mB=0.50 kg, vAi=+0.80 m/s, vBi=0, vAf=+0.10 m/s, vBf=+0.70 m/s gives Pi=Pf=0.40 kg·m/s. Ki=0.160 J while Kf=0.125 J, so 0.035 J is converted and the collision is inelastic despite separation.",
+      "For sticking bumpers with the same initial state, predict vf=0.40 m/s and Kf=0.080 J before taking data.",
+      "Graph Pf vertically against Pi horizontally across trials, adding the reference line Pf=Pi. Separately graph Kf against Ki and compare different bumpers with the reference line Kf=Ki.",
+      "Use the observed duration and residual friction estimate to bound external impulse fΔt. Compare this bound with measured momentum changes instead of asserting an exactly isolated apparatus."
+    ],
+    "uncertainty": "Velocity uncertainty usually dominates because kinetic energy contains v². Repeated trials reveal random scatter; an incorrect coordinate sign or sensor calibration creates systematic error. Use matching before-and-after intervals close to contact so friction before or after the collision does not dominate. Compare changes with propagated estimates or conservative uncertainty bounds; do not label a tiny measured energy loss meaningful without that comparison.",
+    "safety": "Use low launch speeds, keep carts below eye level, secure added masses, and catch carts before they leave the track."
+  },
+  "frqs": [
+    {
+      "type": "Mathematical routines",
+      "title": "A sticking collision followed by a slide",
+      "prompt": "A cart of mass m travels right with speed u on a smooth horizontal track and collides with a stationary cart of mass M. They stick. The collision is brief enough that external horizontal impulse is negligible. Afterward they immediately enter a rough horizontal region with constant coefficient μk and slide to rest. Use g≈10 m/s² for numerical work.",
+      "parts": [
+        "(a) Derive their speed V immediately after impact.",
+        "(b) Derive the fraction of initial kinetic energy retained immediately after impact and the energy converted during impact.",
+        "(c) Derive their stopping distance d in the rough region.",
+        "(d) Evaluate V, converted collision energy, and d for m=1.0 kg, M=3.0 kg, u=8.0 m/s, μk=0.20."
+      ],
+      "solution": [
+        "(a) Choose both carts during impact and right positive. Pi=mu and Pf=(m+M)V. Since external impulse is negligible, V=mu/(m+M). The positive result means rightward motion.",
+        "(b) Ki=½mu². Kafter=½(m+M)[mu/(m+M)]²=m²u²/[2(m+M)]. Dividing gives Kafter/Ki=m/(m+M). Thus Econverted=Ki−Kafter=½mu²[M/(m+M)]. This is energy converted during sticking, not energy lost from the universe.",
+        "(c) During the later slide, the external friction force is μk(m+M)g opposite motion. Its work removes the remaining kinetic energy: μk(m+M)gd=½(m+M)V². Therefore d=V²/(2μkg)=m²u²/[2μkg(m+M)²]. Momentum is not conserved during this stage because friction provides external impulse.",
+        "(d) V=(1)(8)/(1+3)=2.0 m/s. Ki=32 J and Kafter=½(4)(2²)=8 J, so impact converts 24 J. d=2²/[2(0.20)(10)]=1.0 m. The rough region then converts the remaining 8 J; its friction magnitude 8 N acting through 1 m confirms this."
+      ],
+      "rubric": [
+        {
+          "criterion": "Choose the two-cart system and justify negligible external impulse during impact.",
+          "points": 1
+        },
+        {
+          "criterion": "Write mu=(m+M)V with a consistent direction.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive V=mu/(m+M).",
+          "points": 1
+        },
+        {
+          "criterion": "Compute the symbolic post-impact kinetic energy.",
+          "points": 1
+        },
+        {
+          "criterion": "Obtain retained fraction m/(m+M).",
+          "points": 1
+        },
+        {
+          "criterion": "Derive Econverted=½mu²M/(m+M).",
+          "points": 1
+        },
+        {
+          "criterion": "Use friction work to remove post-impact K during the later stage.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive d=m²u²/[2μkg(m+M)²].",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate V=2.0 m/s and impact conversion 24 J.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate d=1.0 m and distinguish the two physical stages.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Translation between representations",
+      "title": "A force pulse turns a cart around",
+      "prompt": "A 0.50 kg cart initially moves left at 2.0 m/s. Right is positive. Its net force is +4 N from t=0 to 0.25 s, then +2 N from t=0.25 to 0.75 s, and zero from t=0.75 to 1.00 s. Treat the changes between intervals as ideal instantaneous steps.",
+      "parts": [
+        "(a) Sketch net force versus time with numerical axes.",
+        "(b) Construct a momentum table at t=0,0.25,0.75,1.00 s and sketch momentum versus time.",
+        "(c) Determine when the cart is at rest and describe its direction before and after that time.",
+        "(d) Construct the corresponding velocity graph and compare the initial and final kinetic energies. Explain why a positive impulse does not require kinetic energy to increase throughout the interaction."
+      ],
+      "solution": [
+        "(a) The force graph has plateaus at +4 N over 0–0.25 s, +2 N over 0.25–0.75 s, and 0 over 0.75–1.00 s. Label force in N and time in s.",
+        "(b) Initial momentum is (0.50)(−2.0)=−1.0 kg·m/s. First impulse is (4)(0.25)=+1.0 N·s, giving p(0.25)=0. Second impulse is (2)(0.50)=+1.0 N·s, giving p(0.75)=+1.0 kg·m/s. The final zero-force interval leaves p(1.00)=+1.0 kg·m/s. Connect these points with straight segments of slopes +4 N, +2 N, and 0.",
+        "(c) Momentum reaches zero at t=0.25 s, so the cart is instantaneously at rest then. Before that its momentum and velocity are negative, so it moves left and slows. After that it moves right and speeds up until 0.75 s, then moves steadily.",
+        "(d) Divide p by 0.50 kg: v passes through −2.0, 0, +2.0, +2.0 m/s at the listed times, using corresponding straight segments. Initial and final K are both ½(0.50)(2.0²)=1.0 J. K first decreases to zero, then increases back to 1.0 J. While the cart moves left, a rightward force does negative work; after reversal it does positive work. Impulse tracks signed momentum change, not a guaranteed increase in energy."
+      ],
+      "rubric": [
+        {
+          "criterion": "Graph +4 N and +2 N over the correct intervals with labeled axes.",
+          "points": 2
+        },
+        {
+          "criterion": "Graph zero force from 0.75 to 1.00 s.",
+          "points": 1
+        },
+        {
+          "criterion": "Find initial momentum −1.0 kg·m/s.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate both positive impulses as 1.0 N·s each.",
+          "points": 1
+        },
+        {
+          "criterion": "Give momentum values 0, +1.0, and +1.0 kg·m/s at the later times.",
+          "points": 1
+        },
+        {
+          "criterion": "Sketch continuous piecewise-linear p(t) with slopes matching force.",
+          "points": 1
+        },
+        {
+          "criterion": "Identify rest at 0.25 s and leftward/rightward directions on the proper sides.",
+          "points": 1
+        },
+        {
+          "criterion": "Construct the velocity graph by dividing momentum by 0.50 kg.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate equal initial and final K of 1.0 J.",
+          "points": 1
+        },
+        {
+          "criterion": "Explain decreasing K before reversal using opposite force and velocity.",
+          "points": 1
+        },
+        {
+          "criterion": "Explain increasing K afterward and distinguish impulse from energy transfer.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Experimental design and analysis",
+      "title": "Is a magnetic-bumper collision elastic?",
+      "prompt": "Students have two carts with magnetic bumpers, a level track, a balance, and a camera that can record both carts from above. They want to test whether a collision is approximately elastic and whether total horizontal momentum stays constant. One trial uses mA=0.40 kg and mB=0.60 kg. Measured velocities are vAi=+0.90 m/s, vBi=0, vAf=−0.18 m/s, and vBf=+0.72 m/s. Assume each velocity has uncertainty about ±0.01 m/s for qualitative uncertainty discussion.",
+      "parts": [
+        "(a) Describe a method to obtain both carts’ before-and-after velocities with a consistent sign convention.",
+        "(b) Specify calculations and comparisons needed to test both claims.",
+        "(c) Evaluate momentum and kinetic-energy totals for the given trial and state the conclusion the data support.",
+        "(d) Explain one improvement that reduces random uncertainty and one check for a systematic external impulse."
+      ],
+      "solution": [
+        "(a) Place a length scale in the plane of motion, film from above with the camera fixed, and choose right positive for both carts. Determine positions at several known frame times in short intervals immediately before and after contact. Fit position versus time for each cart in each interval; signed slopes give velocities. Weigh carts with all bumper attachments. Repeat several collisions with a similar initial-speed range.",
+        "(b) Compute Pi=mAvAi+mBvBi and Pf=mAvAf+mBvBf. Compare ΔP with its uncertainty to assess external impulse. Separately compute Ki=½mAvAi²+½mBvBi² and Kf=½mAvAf²+½mBvBf²; compare their difference with uncertainty to assess elasticity. Conserved momentum alone does not settle elasticity.",
+        "(c) Pi=(0.40)(0.90)=0.360 kg·m/s. Pf=(0.40)(−0.18)+(0.60)(0.72)=−0.072+0.432=0.360 kg·m/s. Ki=½(0.40)(0.90²)=0.162 J. Kf=½(0.40)(0.18²)+½(0.60)(0.72²)=0.00648+0.15552=0.162 J. The reported central values agree for both totals, supporting an approximately elastic collision with negligible external impulse at the measurement precision; they do not prove exact conservation from finite-precision data.",
+        "(d) Fit multiple frames and repeat trials to reduce the effect of random position selection and estimate scatter. To check external impulse, record the velocity trend of an unforced cart moving through the same region; a systematic drift indicates track tilt or resistance. Measure close to contact to limit accumulated external impulse. Repeat launches in the opposite direction to help identify a slope of the track."
+      ],
+      "rubric": [
+        {
+          "criterion": "Set a shared coordinate direction and calibrate a distance scale and time interval.",
+          "points": 1
+        },
+        {
+          "criterion": "Determine velocities from several positions before and after contact.",
+          "points": 1
+        },
+        {
+          "criterion": "Measure full cart masses and include repeated trials.",
+          "points": 1
+        },
+        {
+          "criterion": "Write correct signed momentum totals.",
+          "points": 1
+        },
+        {
+          "criterion": "Write correct sums of individual kinetic energies.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate Pi=Pf=0.360 kg·m/s.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate Ki=Kf=0.162 J.",
+          "points": 1
+        },
+        {
+          "criterion": "Conclude approximate elasticity and negligible external impulse within precision, without claiming proof of exact equality.",
+          "points": 1
+        },
+        {
+          "criterion": "Give a valid random-uncertainty reduction such as multi-frame fits or repeated runs.",
+          "points": 1
+        },
+        {
+          "criterion": "Give a systematic external-force check, such as unforced drift or reverse-direction trials.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Qualitative/quantitative translation",
+      "title": "Changing the stationary target",
+      "prompt": "A cart of mass m approaches at speed u and sticks to a stationary target cart on a frictionless horizontal track. In trial A the target mass is m; in trial B it is 3m. The incoming cart and its initial speed are unchanged, and external horizontal impulse is negligible during each impact.",
+      "parts": [
+        "(a) Predict which trial has the smaller common final speed and which converts more kinetic energy during the collision.",
+        "(b) Derive the final speed for each trial.",
+        "(c) Derive the fraction of initial kinetic energy retained in each trial and use it to assess your prediction.",
+        "(d) Explain whether the incoming cart experiences the same impulse in both trials."
+      ],
+      "solution": [
+        "(a) Trial B has the smaller common final speed because the same initial momentum is shared by greater total mass. It also converts more initial kinetic energy because less remains in the final translational motion. These claims can be checked from separate momentum and energy calculations.",
+        "(b) Initial momentum is mu in both trials. In A, mu=(2m)VA gives VA=u/2. In B, mu=(4m)VB gives VB=u/4. Hence VB=VA/2.",
+        "(c) Ki=½mu². In A, Kf,A=½(2m)(u/2)²=mu²/4=Ki/2. In B, Kf,B=½(4m)(u/4)²=mu²/8=Ki/4. Thus converted fractions are 1/2 in A and 3/4 in B, confirming greater conversion for the heavier target.",
+        "(d) The incoming cart’s impulse is its own momentum change. JA=m(u/2−u)=−mu/2; JB=m(u/4−u)=−3mu/4. The incoming cart receives a greater impulse magnitude in B. Within each individual trial, the target receives an equal-and-opposite contact impulse; third-law pairing does not require impulses in different experiments to be equal."
+      ],
+      "rubric": [
+        {
+          "criterion": "Predict smaller final speed for trial B with a same-momentum/greater-mass reason.",
+          "points": 1
+        },
+        {
+          "criterion": "Predict greater kinetic-energy conversion for trial B.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive VA=u/2 from momentum.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive VB=u/4 from momentum.",
+          "points": 1
+        },
+        {
+          "criterion": "Obtain retained fraction 1/2 for A.",
+          "points": 1
+        },
+        {
+          "criterion": "Obtain retained fraction 1/4 and converted fraction 3/4 for B.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate incoming-cart impulses −mu/2 and −3mu/4.",
+          "points": 1
+        },
+        {
+          "criterion": "Explain why third-law impulse equality applies within each collision and does not equate the two trials.",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "label": "Momentum",
+      "expression": "p⃗=mv⃗; P⃗=Σmᵢv⃗ᵢ=Mv⃗cm",
+      "conditions": "Use a common frame and vector components; units kg·m/s."
+    },
+    {
+      "label": "Impulse",
+      "expression": "J⃗net=ΔP⃗=F⃗net,avgΔt",
+      "conditions": "External impulse on the selected system over a specified interval; units N·s."
+    },
+    {
+      "label": "Graphs",
+      "expression": "Impulse=area under F–t; net force=slope of p–t",
+      "conditions": "Signed areas and slopes; one force’s area gives its own impulse."
+    },
+    {
+      "label": "Momentum conservation",
+      "expression": "Σmᵢv⃗ᵢ,initial=Σmᵢv⃗ᵢ,final",
+      "conditions": "Negligible net external impulse; conserve each component independently."
+    },
+    {
+      "label": "Sticking",
+      "expression": "vf=(m1v1i+m2v2i)/(m1+m2)",
+      "conditions": "One-dimensional common final velocity after sticking; negligible external impulse."
+    },
+    {
+      "label": "Collision energy",
+      "expression": "Ki=Σ½mᵢvᵢi²; Kf=Σ½mᵢvᵢf²; Ediss=Ki−Kf",
+      "conditions": "Elastic if total Ki and Kf agree; inelastic if Kf<Ki; sticking is perfectly inelastic. Compare experimental differences with uncertainty."
+    },
+    {
+      "label": "Staged reasoning",
+      "expression": "Impact: momentum account → later motion: force or energy account",
+      "conditions": "Reassess system, external forces, and dissipation for each stage."
+    }
+  ],
+  "sourceNotes": [
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf",
+      "note": "Verified Unit 4 title, 10–15% weighting, four topics 4.1–4.4, and objective IDs. Topic 4.4 Elastic and Inelastic Collisions is included. One-dimensional momentum receives quantitative treatment; two-dimensional work here is component setup and semiquantitative reasoning, within the CED boundary. All narrative, numerical examples, data, questions, and rubrics are original."
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description-clarifications-effective-fall-2026.pdf",
+      "note": "Checked Fall 2026 clarifications for the 2026–27 school year: 2027 exam has 42 MCQs in 85 minutes and four FRQs in 95 minutes. The original practice FRQs use the four official task categories, not copied official problems."
+    }
+  ]
+}

@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243e">
+  <meta name="description" content="An interactive, accessible AP Physics 1 Unit 1 guide for kinematics, graphs, reference frames, relative motion, vectors, and projectile motion.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VectorLab · AP Physics 1 Unit 1">
+  <meta property="og:description" content="See motion. Predict it. Prove it. An interactive guide to AP Physics 1 kinematics.">
+  <meta property="og:url" content="https://alex-ur88.github.io/AP-Physics/dist/unit-1.html">
+  <meta property="og:image" content="https://alex-ur88.github.io/AP-Physics/assets/og.png">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="VectorLab AP Physics 1 Unit 1 social card with motion curves and vector arrows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VectorLab · AP Physics 1 Unit 1">
+  <meta name="twitter:description" content="See motion. Predict it. Prove it. An interactive guide to AP Physics 1 kinematics.">
+  <meta name="twitter:image" content="https://alex-ur88.github.io/AP-Physics/assets/og.png">
+  <meta name="twitter:image:alt" content="VectorLab AP Physics 1 Unit 1 social card with motion curves and vector arrows">
+  <title>VectorLab · AP Physics 1 Unit 1</title>
+  <link rel="canonical" href="https://alex-ur88.github.io/AP-Physics/dist/unit-1.html">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to the lesson</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="VectorLab home">
+      <span class="brand-mark" aria-hidden="true">→</span>
+      <span>
+        <strong>VectorLab</strong>
+        <small>AP Physics 1 · Unit 1</small>
+      </span>
+    </a>
+    <nav class="header-actions" aria-label="Page actions">
+      <a class="text-link" href="#sources">Sources</a>
+      <button class="button button-quiet" type="button" data-reset-progress>Reset progress</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Unit 1 · Kinematics</p>
+        <h1 id="hero-title">See motion.<br><span>Predict it. Prove it.</span></h1>
+        <p class="hero-lede">A visual, algebra-based path through motion—built around the exact habits AP Physics 1 rewards: represent, reason, calculate, and justify.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#topic-1-1">Start Unit 1 <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="#unit-practice">Take the diagnostic</a>
+        </div>
+        <p class="microcopy">2027 edition · About 3–4 hours plus practice · Progress stays on this device</p>
+      </div>
+
+      <div class="hero-visual" aria-label="A motion map connecting position, velocity, and acceleration">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="motion-node node-position">
+          <span>position</span>
+          <strong><var>x</var></strong>
+        </div>
+        <div class="motion-node node-velocity">
+          <span>slope</span>
+          <strong><var>v</var></strong>
+        </div>
+        <div class="motion-node node-acceleration">
+          <span>slope</span>
+          <strong><var>a</var></strong>
+        </div>
+        <svg class="hero-arrows" viewBox="0 0 480 380" role="img" aria-labelledby="hero-diagram-title hero-diagram-desc">
+          <title id="hero-diagram-title">Relationship among motion quantities</title>
+          <desc id="hero-diagram-desc">Velocity is the slope of a position-time graph. Acceleration is the slope of a velocity-time graph.</desc>
+          <defs>
+            <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L0,6 L9,3 z"></path>
+            </marker>
+          </defs>
+          <path d="M130 258 C190 214 215 194 258 141" marker-end="url(#arrow-gold)"></path>
+          <path d="M284 128 C336 144 356 174 368 222" marker-end="url(#arrow-gold)"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section class="unit-dashboard" aria-labelledby="path-title">
+      <div class="section-heading">
+        <p class="eyebrow">Your learning path</p>
+        <h2 id="path-title">Five ideas, one connected model</h2>
+        <p>Move in order the first time. Return by topic when you review.</p>
+      </div>
+
+      <div class="progress-summary" aria-live="polite">
+        <div>
+          <span class="progress-label">Unit progress</span>
+          <strong><span data-progress-count>0</span> of 5 topics complete</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Unit completion" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" data-progress-bar>
+          <span></span>
+        </div>
+      </div>
+
+      <ol class="topic-grid">
+        <li>
+          <a href="#topic-1-1" class="topic-card" data-topic-card="1.1">
+            <span class="topic-number">1.1</span>
+            <strong>Scalars &amp; vectors</strong>
+            <small>Signs, magnitude, position, and displacement</small>
+            <span class="topic-status">Start</span>
+          </a>
+        </li>
+        <li>
+          <a href="#topic-1-2" class="topic-card" data-topic-card="1.2">
+            <span class="topic-number">1.2</span>
+            <strong>Motion quantities</strong>
+            <small>Velocity, acceleration, free fall, and equations</small>
+            <span class="topic-status">Start</span>
+          </a>
+        </li>
+        <li>
+          <a href="#topic-1-3" class="topic-card" data-topic-card="1.3">
+            <span class="topic-number">1.3</span>
+            <strong>Representing motion</strong>
+            <small>Diagrams, tables, and three graph families</small>
+            <span class="topic-status">Start</span>
+          </a>
+        </li>
+        <li>
+          <a href="#topic-1-4" class="topic-card" data-topic-card="1.4">
+            <span class="topic-number">1.4</span>
+            <strong>Relative motion</strong>
+            <small>Reference frames and velocity addition</small>
+            <span class="topic-status">Start</span>
+          </a>
+        </li>
+        <li>
+          <a href="#topic-1-5" class="topic-card" data-topic-card="1.5">
+            <span class="topic-number">1.5</span>
+            <strong>Motion in 2D</strong>
+            <small>Components and projectile motion</small>
+            <span class="topic-status">Start</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <div class="study-layout">
+      <aside class="lesson-nav" aria-label="Unit 1 topics">
+        <p>Unit 1</p>
+        <a class="active" href="#topic-1-1" aria-current="location"><span>1.1</span> Scalars &amp; vectors</a>
+        <a href="#topic-1-2"><span>1.2</span> Motion quantities</a>
+        <a href="#topic-1-3"><span>1.3</span> Representing motion</a>
+        <a href="#topic-1-4"><span>1.4</span> Relative motion</a>
+        <a href="#topic-1-5"><span>1.5</span> Motion in 2D</a>
+        <a href="#unit-practice"><span>✓</span> Unit practice</a>
+      </aside>
+
+      <div class="lesson-stream">
+        <article class="lesson" id="topic-1-1" data-topic="1.1" aria-labelledby="topic-1-1-title">
+          <header class="lesson-header">
+            <div>
+              <p class="eyebrow">Topic 1.1</p>
+              <h2 id="topic-1-1-title">Scalars and vectors in one dimension</h2>
+              <p>Physics starts with a choice: where is zero, and which direction is positive?</p>
+            </div>
+            <span class="time-chip">25 min</span>
+          </header>
+
+          <section class="goal-card" aria-labelledby="goals-1-1">
+            <h3 id="goals-1-1">By the end, you can…</h3>
+            <ul class="check-list">
+              <li>distinguish a scalar from a vector or signed component;</li>
+              <li>calculate displacement and distance traveled;</li>
+              <li>explain how an origin and positive direction affect signs—not the physical motion.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Build the coordinate system first</h3>
+            <p>A <strong>reference frame</strong> tells us how positions and times are measured. In one dimension, choose an origin, label it <var>x</var> = 0, and declare one direction positive. That choice is arbitrary; consistency is not.</p>
+
+            <figure class="diagram-card">
+              <svg viewBox="0 0 760 210" role="img" aria-labelledby="number-line-title number-line-desc">
+                <title id="number-line-title">One-dimensional coordinate line</title>
+                <desc id="number-line-desc">A horizontal number line runs from negative twelve meters to positive twelve meters. A student begins at positive six meters and finishes at negative four meters, giving a displacement of negative ten meters.</desc>
+                <defs>
+                  <marker id="axis-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z"></path></marker>
+                  <marker id="move-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z"></path></marker>
+                </defs>
+                <line class="axis" x1="70" y1="112" x2="700" y2="112" marker-end="url(#axis-arrow)"></line>
+                <g class="ticks">
+                  <line x1="92" y1="102" x2="92" y2="122"></line><text x="92" y="150">−12</text>
+                  <line x1="197" y1="102" x2="197" y2="122"></line><text x="197" y="150">−8</text>
+                  <line x1="302" y1="102" x2="302" y2="122"></line><text x="302" y="150">−4</text>
+                  <line x1="407" y1="98" x2="407" y2="126"></line><text x="407" y="150">0</text>
+                  <line x1="512" y1="102" x2="512" y2="122"></line><text x="512" y="150">+4</text>
+                  <line x1="617" y1="102" x2="617" y2="122"></line><text x="617" y="150">+8</text>
+                </g>
+                <line class="motion-arrow" x1="565" y1="66" x2="312" y2="66" marker-end="url(#move-arrow)"></line>
+                <text class="diagram-label" x="565" y="43">start: +6 m</text>
+                <text class="diagram-label" x="310" y="43">finish: −4 m</text>
+                <text class="axis-label" x="704" y="138"><tspan>position, </tspan><tspan font-style="italic">x</tspan><tspan> (m)</tspan></text>
+              </svg>
+              <figcaption>The motion points left, so the displacement is negative in this frame.</figcaption>
+            </figure>
+          </section>
+
+          <section>
+            <h3>Scalar, vector, or signed component?</h3>
+            <div class="concept-grid three-up">
+              <div class="concept-card">
+                <span class="concept-icon" aria-hidden="true">7</span>
+                <h4>Scalar</h4>
+                <p>A number with units and no direction: time, mass, distance, speed.</p>
+              </div>
+              <div class="concept-card">
+                <span class="concept-icon arrow-icon" aria-hidden="true">→</span>
+                <h4>Vector</h4>
+                <p>A magnitude and direction: displacement, velocity, acceleration.</p>
+              </div>
+              <div class="concept-card">
+                <span class="concept-icon" aria-hidden="true">−</span>
+                <h4>Component</h4>
+                <p>A signed number such as <var>v</var><sub>x</sub> = −3 m/s. The sign encodes direction.</p>
+              </div>
+            </div>
+
+            <p>A vector may be written in bold or with an arrow above its symbol and drawn as an arrow. The arrow points in the vector’s direction, and its drawn length is proportional to magnitude. For example, with a scale of 1 cm = 2 m, a 6 m displacement is a 3 cm arrow.</p>
+
+            <aside class="callout misconception">
+              <p class="callout-label">Common trap</p>
+              <p>A negative vector component is not a “negative magnitude.” The magnitude of <var>v</var><sub>x</sub> = −3 m/s is 3 m/s.</p>
+            </aside>
+          </section>
+
+          <section>
+            <h3>Add one-dimensional vectors with signs</h3>
+            <p>Choose a positive direction, give opposite directions opposite signs, then add the signed components. For three displacements, <strong>Δ<var>x</var><sub>net</sub> = ΣΔ<var>x</var><sub>i</sub></strong>. For example, +12 m − 5 m − 4 m = <strong>+3 m</strong>.</p>
+          </section>
+
+          <section class="worked-example" aria-labelledby="walk-example-title">
+            <div class="worked-heading">
+              <span>Worked example</span>
+              <h3 id="walk-example-title">The out-and-back walk</h3>
+            </div>
+            <p>A student starts at <var>x</var><sub>i</sub> = +6 m, walks to +12 m, then finishes at <var>x</var><sub>f</sub> = −4 m. The trip takes 8 s.</p>
+            <div class="equation-stack">
+              <p><span>Displacement</span><strong>Δ<var>x</var> = <var>x</var><sub>f</sub> − <var>x</var><sub>i</sub> = −4 − 6 = −10 m</strong></p>
+              <p><span>Distance</span><strong>|12 − 6| + |−4 − 12| = 6 + 16 = 22 m</strong></p>
+              <p><span>Average velocity</span><strong><var>v</var><sub>avg</sub> = Δ<var>x</var>/Δ<var>t</var> = −10/8 = −1.25 m/s</strong></p>
+              <p><span>Average speed</span><strong>distance/Δ<var>t</var> = 22/8 = 2.75 m/s</strong></p>
+            </div>
+          </section>
+
+          <details class="checkpoint">
+            <summary>
+              <span><small>Predict first</small>A runner completes one 400 m lap and stops at the starting line. What are the distance and displacement?</span>
+              <span class="reveal-label">Reveal reasoning</span>
+            </summary>
+            <div class="checkpoint-answer">
+              <p><strong>Distance = 400 m; displacement = 0 m.</strong></p>
+              <p>Distance counts the entire path. Displacement depends only on final minus initial position, and those positions are the same.</p>
+            </div>
+          </details>
+
+          <section class="lesson-summary">
+            <h3>Lock it in</h3>
+            <ul>
+              <li>Magnitude is nonnegative; signed components may be negative.</li>
+              <li>Displacement is change in position. Distance is total path length.</li>
+              <li>Your coordinate choice changes signs, not what physically happens.</li>
+            </ul>
+            <button class="button button-complete" type="button" data-complete-topic="1.1">Mark Topic 1.1 complete</button>
+          </section>
+        </article>
+
+        <article class="lesson" id="topic-1-2" data-topic="1.2" aria-labelledby="topic-1-2-title">
+          <header class="lesson-header">
+            <div>
+              <p class="eyebrow">Topic 1.2</p>
+              <h2 id="topic-1-2-title">Displacement, velocity, and acceleration</h2>
+              <p>Position tells you where. Velocity tells you how position changes. Acceleration tells you how velocity changes.</p>
+            </div>
+            <span class="time-chip">35 min</span>
+          </header>
+
+          <section class="goal-card" aria-labelledby="goals-1-2">
+            <h3 id="goals-1-2">By the end, you can…</h3>
+            <ul class="check-list">
+              <li>calculate average velocity and average acceleration with correct signs;</li>
+              <li>distinguish instantaneous quantities from interval averages;</li>
+              <li>use signs of velocity and acceleration to decide whether speed increases or decreases.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Three layers of change</h3>
+            <div class="change-chain" role="list" aria-label="Position, velocity, and acceleration relationships">
+              <div role="listitem">
+                <span>Where?</span>
+                <strong><var>x</var></strong>
+                <small>position · m</small>
+              </div>
+              <span class="chain-arrow" aria-hidden="true">slope →</span>
+              <div role="listitem">
+                <span>How fast and which way?</span>
+                <strong><var>v</var><sub>x</sub></strong>
+                <small>velocity · m/s</small>
+              </div>
+              <span class="chain-arrow" aria-hidden="true">slope →</span>
+              <div role="listitem">
+                <span>How is velocity changing?</span>
+                <strong><var>a</var><sub>x</sub></strong>
+                <small>acceleration · m/s<sup>2</sup></small>
+              </div>
+            </div>
+            <div class="equation-grid">
+              <div class="equation-card">
+                <span>Displacement</span>
+                <strong>Δ<var>x</var> = <var>x</var><sub>f</sub> − <var>x</var><sub>i</sub></strong>
+                <small>Change in position—not divided by time.</small>
+              </div>
+              <div class="equation-card">
+                <span>Average velocity</span>
+                <strong><var>v</var><sub>avg,x</sub> = Δ<var>x</var> / Δ<var>t</var></strong>
+                <small>Net displacement per elapsed time.</small>
+              </div>
+              <div class="equation-card">
+                <span>Average acceleration</span>
+                <strong><var>a</var><sub>avg,x</sub> = Δ<var>v</var><sub>x</sub> / Δ<var>t</var></strong>
+                <small>Final velocity minus initial velocity, per time.</small>
+              </div>
+            </div>
+            <aside class="callout note">
+              <p class="callout-label">The object model</p>
+              <p>When an object’s size, shape, rotation, and internal configuration do not affect the question, model it as a single point at position <var>x</var>. State why that simplification is reasonable before using it.</p>
+            </aside>
+          </section>
+
+          <section class="interactive-lab" data-sign-lab aria-labelledby="sign-lab-title">
+            <div class="lab-heading">
+              <div>
+                <p class="eyebrow">Interactive · Sign sense</p>
+                <h3 id="sign-lab-title">Is the object speeding up?</h3>
+              </div>
+              <span class="lab-badge">Try all four</span>
+            </div>
+            <p>Choose the signs of the instantaneous velocity and acceleration. The coordinate system uses right as positive.</p>
+            <div class="lab-controls two-controls">
+              <label>
+                Velocity, <var>v</var><sub>x</sub>
+                <select data-sign-velocity>
+                  <option value="positive">positive →</option>
+                  <option value="negative">negative ←</option>
+                </select>
+              </label>
+              <label>
+                Acceleration, <var>a</var><sub>x</sub>
+                <select data-sign-acceleration>
+                  <option value="positive">positive →</option>
+                  <option value="negative">negative ←</option>
+                </select>
+              </label>
+            </div>
+            <div class="lab-result sign-result" data-sign-result role="status" aria-live="polite">
+              <div class="direction-demo" aria-hidden="true">
+                <span class="velocity-arrow">velocity →</span>
+                <span class="acceleration-arrow">acceleration →</span>
+              </div>
+              <strong>Speeding up to the right</strong>
+              <p>Velocity and acceleration point in the same direction, so the speed increases.</p>
+            </div>
+          </section>
+
+          <aside class="callout misconception">
+            <p class="callout-label">Common trap</p>
+            <p>“Negative acceleration” does not automatically mean slowing down. Compare directions: same sign means speeding up; opposite signs mean slowing down.</p>
+          </aside>
+
+          <section class="worked-example" aria-labelledby="reversal-title">
+            <div class="worked-heading">
+              <span>Worked example</span>
+              <h3 id="reversal-title">Acceleration through a reversal</h3>
+            </div>
+            <p>A cart’s velocity changes at a constant rate from −6 m/s to +2 m/s in 4 s. What is its acceleration?</p>
+            <div class="equation-stack">
+              <p><span>Choose positive</span><strong>right is +<var>x</var></strong></p>
+              <p><span>Change in velocity</span><strong>Δ<var>v</var><sub>x</sub> = 2 − (−6) = +8 m/s</strong></p>
+              <p><span>Acceleration</span><strong><var>a</var><sub>x</sub> = 8/4 = +2 m/s<sup>2</sup></strong></p>
+              <p><span>Meaning</span><strong>It first slows while moving left, stops briefly, then speeds up right.</strong></p>
+            </div>
+          </section>
+
+          <section>
+            <h3>Instantaneous quantities</h3>
+            <p>An average describes an interval. An <strong>instantaneous</strong> value describes one moment. On a graph, estimate instantaneous velocity from the tangent slope of a position–time curve, or instantaneous acceleration from the tangent slope of a velocity–time curve. A very short average interval around the moment provides an estimate—curved graphs are not off limits.</p>
+          </section>
+
+          <details class="checkpoint">
+            <summary>
+              <span><small>Predict first</small>A ball moving upward slows as it rises. If up is positive, what are the signs of <var>v</var><sub>y</sub> and <var>a</var><sub>y</sub> before the peak?</span>
+              <span class="reveal-label">Reveal reasoning</span>
+            </summary>
+            <div class="checkpoint-answer">
+              <p><strong><var>v</var><sub>y</sub> is positive; <var>a</var><sub>y</sub> is negative.</strong></p>
+              <p>The velocity points up while gravitational acceleration points down. Opposite directions reduce the ball’s speed.</p>
+            </div>
+          </details>
+
+          <section class="lesson-summary">
+            <h3>Lock it in</h3>
+            <ul>
+              <li>Δ means final minus initial; it does not mean “divide by time.”</li>
+              <li>Acceleration is any change in velocity—speed, direction, or both.</li>
+              <li>Zero acceleration can coexist with nonzero constant velocity.</li>
+            </ul>
+            <button class="button button-complete" type="button" data-complete-topic="1.2">Mark Topic 1.2 complete</button>
+          </section>
+        </article>
+
+        <article class="lesson" id="topic-1-3" data-topic="1.3" aria-labelledby="topic-1-3-title">
+          <header class="lesson-header">
+            <div>
+              <p class="eyebrow">Topic 1.3</p>
+              <h2 id="topic-1-3-title">Representing motion</h2>
+              <p>A graph is not a picture of the road. It is a compact story about how one quantity changes with another.</p>
+            </div>
+            <span class="time-chip">55 min</span>
+          </header>
+
+          <section class="goal-card" aria-labelledby="goals-1-3">
+            <h3 id="goals-1-3">By the end, you can…</h3>
+            <ul class="check-list">
+              <li>translate among words, motion diagrams, tables, graphs, and equations;</li>
+              <li>interpret graph slopes and signed areas physically;</li>
+              <li>apply constant-acceleration equations only when their model is justified.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>The graph translation map</h3>
+            <div class="graph-rule-grid">
+              <article>
+                <span class="graph-tag">position–time</span>
+                <strong>slope → velocity</strong>
+                <p>Steeper means greater speed. Positive or negative slope gives direction.</p>
+              </article>
+              <article>
+                <span class="graph-tag">velocity–time</span>
+                <strong>slope → acceleration</strong>
+                <p>Signed area → displacement. Area under |<var>v</var>| → distance.</p>
+              </article>
+              <article>
+                <span class="graph-tag">acceleration–time</span>
+                <strong>signed area → Δvelocity</strong>
+                <p>Add that change to the initial velocity to obtain the final velocity.</p>
+              </article>
+            </div>
+            <aside class="callout note">
+              <p class="callout-label">Boundary to remember</p>
+              <p>The current AP course expects qualitative analysis of nonuniform acceleration. Jerk is valid physics, but it is enrichment—not a Unit 1 priority.</p>
+            </aside>
+
+            <details class="checkpoint">
+              <summary>
+                <span><small>Qualitative challenge</small>A velocity–time curve stays above the time axis, rises, and becomes progressively steeper. What does that say about acceleration and the matching position–time graph?</span>
+                <span class="reveal-label">Reveal reasoning</span>
+              </summary>
+              <div class="checkpoint-answer">
+                <p><strong>Acceleration is positive and increasing; position increases with an increasingly steep slope.</strong></p>
+                <p>The velocity–time slope is positive and growing. Because velocity is positive and increasing, the position–time graph rises and is concave up. No numerical nonuniform-acceleration calculation is needed.</p>
+              </div>
+            </details>
+          </section>
+
+          <section>
+            <h3>One motion, three graphs</h3>
+            <p>A cart begins at rest and accelerates at +2 m/s<sup>2</sup> for 4 s. Position grows quadratically, velocity grows linearly, and acceleration stays constant.</p>
+            <figure class="diagram-card graph-triptych">
+              <svg viewBox="0 0 900 330" role="img" aria-labelledby="triptych-title triptych-desc">
+                <title id="triptych-title">Position, velocity, and acceleration graphs for constant positive acceleration</title>
+                <desc id="triptych-desc">From zero to four seconds, the position-time graph curves upward from zero to sixteen meters, the velocity-time graph is a straight line from zero to eight meters per second, and the acceleration-time graph is horizontal at two meters per second squared.</desc>
+                <g class="mini-graph" transform="translate(45 25)">
+                  <text class="panel-title" x="115" y="0">position</text>
+                  <line class="graph-axis" x1="0" y1="245" x2="225" y2="245"></line><line class="graph-axis" x1="0" y1="245" x2="0" y2="20"></line>
+                  <path class="graph-line graph-position" d="M0 245 C70 241 138 202 210 45"></path>
+                  <text class="small-axis" x="217" y="270">t</text><text class="small-axis" x="-10" y="18">x</text>
+                  <text class="graph-end-label" x="190" y="39">16 m</text>
+                </g>
+                <g class="mini-graph" transform="translate(338 25)">
+                  <text class="panel-title" x="115" y="0">velocity</text>
+                  <line class="graph-axis" x1="0" y1="245" x2="225" y2="245"></line><line class="graph-axis" x1="0" y1="245" x2="0" y2="20"></line>
+                  <path class="graph-line graph-velocity" d="M0 245 L210 55"></path>
+                  <path class="graph-area" d="M0 245 L210 55 L210 245 Z"></path>
+                  <text class="small-axis" x="217" y="270">t</text><text class="small-axis" x="-10" y="18">v</text>
+                  <text class="graph-end-label" x="188" y="49">8 m/s</text>
+                </g>
+                <g class="mini-graph" transform="translate(631 25)">
+                  <text class="panel-title" x="115" y="0">acceleration</text>
+                  <line class="graph-axis" x1="0" y1="245" x2="225" y2="245"></line><line class="graph-axis" x1="0" y1="245" x2="0" y2="20"></line>
+                  <path class="graph-line graph-acceleration" d="M0 105 L210 105"></path>
+                  <text class="small-axis" x="217" y="270">t</text><text class="small-axis" x="-10" y="18">a</text>
+                  <text class="graph-end-label" x="165" y="94">2 m/s²</text>
+                </g>
+              </svg>
+              <figcaption>Read each vertical axis before interpreting the shape. The shaded velocity–time area equals the cart’s 16 m displacement.</figcaption>
+            </figure>
+            <details class="data-description">
+              <summary>Text description and graph data</summary>
+              <div class="table-scroll" tabindex="0" aria-label="Motion data table, horizontally scrollable on small screens">
+                <table>
+                  <caption>Constant-acceleration data for <var>a</var> = 2 m/s<sup>2</sup></caption>
+                  <thead><tr><th scope="col">Time (s)</th><th scope="col">Position (m)</th><th scope="col">Velocity (m/s)</th><th scope="col">Acceleration (m/s²)</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+                    <tr><td>1</td><td>1</td><td>2</td><td>2</td></tr>
+                    <tr><td>2</td><td>4</td><td>4</td><td>2</td></tr>
+                    <tr><td>3</td><td>9</td><td>6</td><td>2</td></tr>
+                    <tr><td>4</td><td>16</td><td>8</td><td>2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          <section class="interactive-lab" data-motion-lab aria-labelledby="motion-lab-title">
+            <div class="lab-heading">
+              <div>
+                <p class="eyebrow">Interactive · Motion model</p>
+                <h3 id="motion-lab-title">Change the initial velocity and acceleration</h3>
+              </div>
+              <span class="lab-badge">4-second interval</span>
+            </div>
+            <div class="lab-controls slider-controls">
+              <label>
+                <span>Initial velocity: <output data-v0-output>2</output> m/s</span>
+                <input type="range" min="-6" max="6" step="1" value="2" data-v0-input>
+              </label>
+              <label>
+                <span>Acceleration: <output data-a-output>1</output> m/s<sup>2</sup></span>
+                <input type="range" min="-3" max="3" step="1" value="1" data-a-input>
+              </label>
+            </div>
+            <div class="motion-lab-grid">
+              <svg data-motion-plot viewBox="0 0 520 280" role="img" aria-labelledby="motion-plot-title motion-plot-desc">
+                <title id="motion-plot-title">Interactive velocity-time graph</title>
+                <desc id="motion-plot-desc" data-motion-plot-desc>The graph begins at two meters per second and rises linearly to six meters per second after four seconds.</desc>
+                <line class="graph-axis" x1="58" y1="140" x2="485" y2="140"></line>
+                <line class="graph-axis" x1="58" y1="250" x2="58" y2="25"></line>
+                <text class="small-axis" x="482" y="165">time (s)</text>
+                <text class="small-axis" x="75" y="26">velocity (m/s)</text>
+                <path class="motion-area" data-motion-area d=""></path>
+                <path class="motion-line" data-motion-line d=""></path>
+                <g data-motion-points></g>
+              </svg>
+              <div class="lab-readout" role="status" aria-live="polite">
+                <p><span>Final velocity</span><strong data-final-velocity>6 m/s</strong></p>
+                <p><span>Displacement</span><strong data-displacement>16 m</strong></p>
+                <p><span>Motion story</span><strong data-motion-story>Moving right and speeding up.</strong></p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3>The constant-acceleration toolbox</h3>
+            <p>Use these only over an interval where acceleration is constant. Sketch and list known quantities before choosing an equation.</p>
+            <div class="formula-sheet" role="list" aria-label="Constant acceleration equations">
+              <p role="listitem"><var>v</var><sub>f</sub> = <var>v</var><sub>i</sub> + <var>a</var>Δ<var>t</var></p>
+              <p role="listitem">Δ<var>x</var> = <var>v</var><sub>i</sub>Δ<var>t</var> + ½<var>a</var>(Δ<var>t</var>)<sup>2</sup></p>
+              <p role="listitem"><var>v</var><sub>f</sub><sup>2</sup> = <var>v</var><sub>i</sub><sup>2</sup> + 2<var>a</var>Δ<var>x</var></p>
+              <p role="listitem">Δ<var>x</var> = ½(<var>v</var><sub>i</sub> + <var>v</var><sub>f</sub>)Δ<var>t</var></p>
+            </div>
+            <p class="formula-note">The final relationship uses average velocity for constant acceleration. It is not a universal average-velocity formula.</p>
+          </section>
+
+          <section class="worked-example" aria-labelledby="free-fall-title">
+            <div class="worked-heading">
+              <span>Worked example · Free fall</span>
+              <h3 id="free-fall-title">Launched upward</h3>
+            </div>
+            <p>A ball is launched upward at 20 m/s. Choose up as positive and use <var>g</var> = 10 m/s<sup>2</sup>. Find the time and displacement at the peak.</p>
+            <div class="equation-stack">
+              <p><span>Model</span><strong><var>a</var><sub>y</sub> = −<var>g</var> = −10 m/s<sup>2</sup>; at the peak, <var>v</var><sub>y</sub> = 0</strong></p>
+              <p><span>Time</span><strong>0 = 20 − 10<var>t</var> → <var>t</var> = 2.0 s</strong></p>
+              <p><span>Maximum rise</span><strong>Δ<var>y</var> = 20(2) + ½(−10)(2)<sup>2</sup> = 20 m</strong></p>
+              <p><span>Crucial idea</span><strong>Velocity is zero for an instant; acceleration is still −10 m/s<sup>2</sup>.</strong></p>
+            </div>
+          </section>
+
+          <details class="checkpoint">
+            <summary>
+              <span><small>Predict first</small>A velocity–time graph lies below the time axis for 3 s. Is its area distance or displacement?</span>
+              <span class="reveal-label">Reveal reasoning</span>
+            </summary>
+            <div class="checkpoint-answer">
+              <p><strong>The signed area is displacement, and it is negative.</strong></p>
+              <p>Distance is the area under the speed graph, or equivalently the area under |<var>v</var>|, so the corresponding contribution to distance is positive.</p>
+            </div>
+          </details>
+
+          <section class="lesson-summary">
+            <h3>Lock it in</h3>
+            <ul>
+              <li>Slope and area only have meaning after you read both axes.</li>
+              <li>Areas below a velocity–time graph’s axis count negatively toward displacement.</li>
+              <li>Constant-acceleration equations require constant acceleration.</li>
+            </ul>
+            <button class="button button-complete" type="button" data-complete-topic="1.3">Mark Topic 1.3 complete</button>
+          </section>
+        </article>
+
+        <article class="lesson" id="topic-1-4" data-topic="1.4" aria-labelledby="topic-1-4-title">
+          <header class="lesson-header">
+            <div>
+              <p class="eyebrow">Topic 1.4 · New expansion</p>
+              <h2 id="topic-1-4-title">Reference frames and relative motion</h2>
+              <p>Two observers can report different velocities and both be correct. The missing phrase is usually “relative to what?”</p>
+            </div>
+            <span class="time-chip">30 min</span>
+          </header>
+
+          <section class="goal-card" aria-labelledby="goals-1-4">
+            <h3 id="goals-1-4">By the end, you can…</h3>
+            <ul class="check-list">
+              <li>name the observed object and observer in relative-velocity notation;</li>
+              <li>calculate relative velocity in one dimension;</li>
+              <li>explain why inertial observers disagree about velocity but agree about acceleration.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Every velocity needs an observer</h3>
+            <p><var>v</var><sub>A/B</sub> means “the velocity of A measured by an observer moving with B.” Using the ground, G, as a shared frame:</p>
+            <div class="hero-equation" aria-label="Velocity of A relative to B equals velocity of A relative to ground minus velocity of B relative to ground">
+              <var>v</var><sub>A/B</sub> = <var>v</var><sub>A/G</sub> − <var>v</var><sub>B/G</sub>
+            </div>
+            <p>Assign signs from one coordinate system first. The algebra then handles whether velocities numerically add or subtract.</p>
+          </section>
+
+          <section class="interactive-lab" data-relative-lab aria-labelledby="relative-lab-title">
+            <div class="lab-heading">
+              <div>
+                <p class="eyebrow">Interactive · Change observers</p>
+                <h3 id="relative-lab-title">Walking inside a moving train</h3>
+              </div>
+              <span class="lab-badge">east is positive</span>
+            </div>
+            <div class="lab-controls slider-controls">
+              <label>
+                <span>Train relative to ground: <output data-train-output>18</output> m/s</span>
+                <input type="range" min="-20" max="20" step="1" value="18" data-train-input>
+              </label>
+              <label>
+                <span>Student relative to train: <output data-walker-output>2</output> m/s</span>
+                <input type="range" min="-5" max="5" step="1" value="2" data-walker-input>
+              </label>
+            </div>
+            <div class="frame-stage" aria-hidden="true">
+              <div class="ground-line"><span>ground frame</span></div>
+              <div class="train-car" data-train-car><span class="train-window"></span><span class="train-window"></span><span class="train-window"></span></div>
+              <div class="walker" data-walker>●</div>
+            </div>
+            <div class="relative-results" role="status" aria-live="polite">
+              <p><span>Student relative to ground</span><strong data-ground-result>+20 m/s east</strong></p>
+              <p><span>Student relative to train</span><strong data-train-result>+2 m/s east</strong></p>
+              <p><span>Equation</span><strong data-relative-equation>+2 + 18 = +20 m/s</strong></p>
+            </div>
+          </section>
+
+          <section class="worked-example" aria-labelledby="cars-title">
+            <div class="worked-heading">
+              <span>Worked example</span>
+              <h3 id="cars-title">Two cars, same direction</h3>
+            </div>
+            <p>Car A moves east at +25 m/s; Car B moves east at +20 m/s. What does a passenger in B measure for A?</p>
+            <div class="equation-stack">
+              <p><span>Relative velocity</span><strong><var>v</var><sub>A/B</sub> = 25 − 20 = +5 m/s</strong></p>
+              <p><span>Passenger’s view</span><strong>A moves forward at 5 m/s.</strong></p>
+              <p><span>Reverse the observer</span><strong><var>v</var><sub>B/A</sub> = 20 − 25 = −5 m/s</strong></p>
+            </div>
+          </section>
+
+          <aside class="callout note">
+            <p class="callout-label">AP boundary</p>
+            <p>Explicit relative-velocity calculations in AP Physics 1 are restricted to one dimension. Between inertial frames moving at constant relative velocity, measured velocities can differ but measured acceleration is the same.</p>
+          </aside>
+
+          <details class="checkpoint">
+            <summary>
+              <span><small>Predict first</small>Train A travels east at +18 m/s while Train B travels west at −12 m/s. What is A’s velocity relative to B?</span>
+              <span class="reveal-label">Reveal reasoning</span>
+            </summary>
+            <div class="checkpoint-answer">
+              <p><strong><var>v</var><sub>A/B</sub> = 18 − (−12) = +30 m/s.</strong></p>
+              <p>The positive result says A moves east in B’s frame. Their relative speed is 30 m/s; whether their separation is shrinking also depends on their positions.</p>
+            </div>
+          </details>
+
+          <section class="lesson-summary">
+            <h3>Lock it in</h3>
+            <ul>
+              <li>Velocity is always relative to a stated or implied frame.</li>
+              <li>“Object relative to observer” means object velocity minus observer velocity.</li>
+              <li>Switching inertial frames changes velocity, not acceleration.</li>
+            </ul>
+            <button class="button button-complete" type="button" data-complete-topic="1.4">Mark Topic 1.4 complete</button>
+          </section>
+        </article>
+
+        <article class="lesson" id="topic-1-5" data-topic="1.5" aria-labelledby="topic-1-5-title">
+          <header class="lesson-header">
+            <div>
+              <p class="eyebrow">Topic 1.5</p>
+              <h2 id="topic-1-5-title">Vectors and motion in two dimensions</h2>
+              <p>Split one two-dimensional motion into two one-dimensional stories that share the same clock.</p>
+            </div>
+            <span class="time-chip">50 min</span>
+          </header>
+
+          <section class="goal-card" aria-labelledby="goals-1-5">
+            <h3 id="goals-1-5">By the end, you can…</h3>
+            <ul class="check-list">
+              <li>resolve a vector into perpendicular components and reconstruct it;</li>
+              <li>analyze horizontal and vertical projectile motion independently;</li>
+              <li>state the assumptions that make common projectile shortcuts valid.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Resolve first, then solve</h3>
+            <p>When angle θ is measured from the positive horizontal axis, the horizontal component is adjacent and the vertical component is opposite.</p>
+            <div class="equation-grid">
+              <div class="equation-card"><span>Horizontal component</span><strong><var>A</var><sub>x</sub> = <var>A</var> cos θ</strong><small>Include its sign from the quadrant.</small></div>
+              <div class="equation-card"><span>Vertical component</span><strong><var>A</var><sub>y</sub> = <var>A</var> sin θ</strong><small>This swaps if θ is measured from vertical.</small></div>
+              <div class="equation-card"><span>Reconstruct magnitude</span><strong>|<b>A</b>| = √(<var>A</var><sub>x</sub><sup>2</sup> + <var>A</var><sub>y</sub><sup>2</sup>)</strong><small>Use component signs to choose the quadrant.</small></div>
+            </div>
+            <p>To reconstruct direction, start with tan θ = <var>A</var><sub>y</sub>/<var>A</var><sub>x</sub>, then use the component signs to place the vector in the correct quadrant. A calculator’s <code>atan2</code> function handles that quadrant choice directly.</p>
+          </section>
+
+          <section class="interactive-lab" data-vector-lab aria-labelledby="vector-lab-title">
+            <div class="lab-heading">
+              <div>
+                <p class="eyebrow">Interactive · Vector resolver</p>
+                <h3 id="vector-lab-title">Turn magnitude and angle into components</h3>
+              </div>
+              <span class="lab-badge">angle from +x</span>
+            </div>
+            <div class="lab-controls slider-controls">
+              <label>
+                <span>Magnitude: <output data-magnitude-output>20</output> m/s</span>
+                <input type="range" min="5" max="30" step="1" value="20" data-magnitude-input>
+              </label>
+              <label>
+                <span>Angle: <output data-angle-output>30</output>°</span>
+                <input type="range" min="0" max="90" step="5" value="30" data-angle-input>
+              </label>
+            </div>
+            <div class="vector-lab-grid">
+              <svg data-vector-plot viewBox="0 0 520 360" role="img" aria-labelledby="vector-title vector-desc">
+                <title id="vector-title">Vector and its horizontal and vertical components</title>
+                <desc id="vector-desc" data-vector-desc>A 20 meter per second vector points 30 degrees above horizontal. Its horizontal component is 17.3 meters per second and its vertical component is 10 meters per second.</desc>
+                <defs>
+                  <marker id="vector-arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z"></path></marker>
+                  <marker id="component-arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z"></path></marker>
+                </defs>
+                <line class="graph-axis" x1="60" y1="300" x2="475" y2="300"></line>
+                <line class="graph-axis" x1="60" y1="300" x2="60" y2="30"></line>
+                <path class="component-line x-component" data-vector-x d="" marker-end="url(#component-arrowhead)"></path>
+                <path class="component-line y-component" data-vector-y d="" marker-end="url(#component-arrowhead)"></path>
+                <path class="resultant-line" data-vector-resultant d="" marker-end="url(#vector-arrowhead)"></path>
+                <path class="angle-arc" data-angle-arc d=""></path>
+                <text class="vector-label" data-x-label></text>
+                <text class="vector-label" data-y-label></text>
+                <text class="vector-label" data-resultant-label></text>
+              </svg>
+              <div class="lab-readout" role="status" aria-live="polite">
+                <p><span><var>v</var><sub>0x</sub></span><strong data-vx-result>17.3 m/s</strong></p>
+                <p><span><var>v</var><sub>0y</sub></span><strong data-vy-result>10.0 m/s</strong></p>
+                <p><span>Component relationship</span><strong data-component-story>Horizontal is larger.</strong></p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3>The ideal projectile model</h3>
+            <div class="assumption-banner">
+              <strong>Assume:</strong>
+              <span>point object</span>
+              <span>negligible air resistance</span>
+              <span>constant near-Earth gravity</span>
+            </div>
+            <div class="projectile-columns">
+              <div>
+                <p class="dimension-label">Horizontal story</p>
+                <p><strong><var>a</var><sub>x</sub> = 0</strong></p>
+                <p><strong><var>v</var><sub>x</sub> = <var>v</var><sub>0x</sub></strong></p>
+                <p><strong>Δ<var>x</var> = <var>v</var><sub>0x</sub><var>t</var></strong></p>
+              </div>
+              <div>
+                <p class="dimension-label">Vertical story · up is positive</p>
+                <p><strong><var>a</var><sub>y</sub> = −<var>g</var></strong></p>
+                <p><strong><var>v</var><sub>y</sub> = <var>v</var><sub>0y</sub> − <var>g</var><var>t</var></strong></p>
+                <p><strong>Δ<var>y</var> = <var>v</var><sub>0y</sub><var>t</var> − ½<var>g</var><var>t</var><sup>2</sup></strong></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="worked-example" aria-labelledby="projectile-example-title">
+            <div class="worked-heading">
+              <span>Worked example</span>
+              <h3 id="projectile-example-title">20 m/s at 30°</h3>
+            </div>
+            <p>A ball is launched from level ground and returns to the same height. Use <var>g</var> = 10 m/s<sup>2</sup> and neglect air resistance.</p>
+            <div class="equation-stack">
+              <p><span>Components</span><strong><var>v</var><sub>0x</sub> = 20 cos 30° = 17.3 m/s; <var>v</var><sub>0y</sub> = 20 sin 30° = 10.0 m/s</strong></p>
+              <p><span>Time to peak</span><strong>0 = 10 − 10<var>t</var> → 1.0 s</strong></p>
+              <p><span>Maximum rise</span><strong>Δ<var>y</var> = 10(1) − 5(1)<sup>2</sup> = 5.0 m</strong></p>
+              <p><span>Total time</span><strong>2.0 s—symmetry applies because launch and landing heights match.</strong></p>
+              <p><span>Range</span><strong>Δ<var>x</var> = 17.3(2.0) = 34.6 m</strong></p>
+            </div>
+          </section>
+
+          <aside class="callout misconception">
+            <p class="callout-label">Common traps</p>
+            <p>At the peak, only <var>v</var><sub>y</sub> is zero. Horizontal velocity remains constant and gravitational acceleration remains downward. For a first-quadrant vector measured from +<var>x</var>, the positive components are equal at 45°.</p>
+          </aside>
+
+          <section class="investigation" aria-labelledby="investigation-title">
+            <div class="investigation-heading">
+              <span aria-hidden="true">⌁</span>
+              <div>
+                <p class="eyebrow">Mini-investigation</p>
+                <h3 id="investigation-title">Measure a horizontal launch speed</h3>
+              </div>
+            </div>
+            <p>Launch a ball horizontally from several measured heights <var>h</var>. Measure horizontal range <var>R</var> from the point directly below the launch point.</p>
+            <ol>
+              <li>Level the launcher and keep its setting unchanged.</li>
+              <li>Use at least five heights and repeat each trial.</li>
+              <li>Plot <var>R</var><sup>2</sup> vertically against <var>h</var> horizontally.</li>
+              <li>From <var>R</var><sup>2</sup> = (2<var>u</var><sup>2</sup>/<var>g</var>)<var>h</var>, use slope <var>m</var> to find <var>u</var> = √(<var>mg</var>/2).</li>
+            </ol>
+            <p class="investigation-prompt"><strong>Uncertainty prompt:</strong> What would a nonzero vertical intercept suggest? Consider the origin, launch angle, and systematic measurement error.</p>
+          </section>
+
+          <details class="checkpoint">
+            <summary>
+              <span><small>Predict first</small>A ball leaves a 20 m ledge horizontally at 6 m/s. Using <var>g</var> = 10 m/s², how long is it airborne and how far does it travel horizontally?</span>
+              <span class="reveal-label">Reveal reasoning</span>
+            </summary>
+            <div class="checkpoint-answer">
+              <p><strong>Time = 2.0 s; horizontal range = 12 m.</strong></p>
+              <p>Vertical: 20 = ½(10)<var>t</var><sup>2</sup>. Horizontal: Δ<var>x</var> = 6(2). The horizontal speed does not determine the fall time.</p>
+            </div>
+          </details>
+
+          <section class="lesson-summary">
+            <h3>Lock it in</h3>
+            <ul>
+              <li>Resolve vectors using the angle’s actual adjacent and opposite sides.</li>
+              <li>Projectile components share time but follow separate equations.</li>
+              <li>For fixed launch speed, a 45° maximum range requires equal launch/landing heights and no drag.</li>
+            </ul>
+            <button class="button button-complete" type="button" data-complete-topic="1.5">Mark Topic 1.5 complete</button>
+          </section>
+        </article>
+
+        <section class="practice-section" id="unit-practice" aria-labelledby="practice-title">
+          <header class="practice-header">
+            <div>
+              <p class="eyebrow">Unit 1 practice</p>
+              <h2 id="practice-title">Test the model—not your memory</h2>
+              <p>Every question diagnoses a specific misconception. Results are practice feedback, not an official AP score prediction.</p>
+            </div>
+            <div class="best-score" data-best-score>
+              <span>Best full-practice score</span>
+              <strong>Not attempted</strong>
+            </div>
+          </header>
+
+          <aside class="callout note practice-context">
+            <p class="callout-label">2027 exam context</p>
+            <p>Unit 1 typically contributes 10%–15% of multiple-choice weighting. The full AP exam has 42 multiple-choice questions in 85 minutes and four free-response questions in 95 minutes; this focused set deliberately gives Unit 1 more space than the real exam does.</p>
+          </aside>
+
+          <div class="practice-launcher" data-practice-launcher>
+            <button class="practice-mode" type="button" data-start-quiz="diagnostic">
+              <span class="mode-kicker">Quick check</span>
+              <strong>10-question diagnostic</strong>
+              <small>One question from every major skill · about 12 minutes</small>
+              <span class="mode-action">Begin diagnostic →</span>
+            </button>
+            <button class="practice-mode" type="button" data-start-quiz="full">
+              <span class="mode-kicker">Mastery practice</span>
+              <strong>25-question Unit 1 set</strong>
+              <small>All five topics with targeted feedback · about 30 minutes</small>
+              <span class="mode-action">Begin full practice →</span>
+            </button>
+          </div>
+
+          <div class="quiz-shell" data-quiz-shell hidden>
+            <div class="quiz-toolbar">
+              <div>
+                <span data-quiz-mode>Diagnostic</span>
+                <strong>Question <span data-question-number>1</span> of <span data-question-total>10</span></strong>
+              </div>
+              <div class="quiz-progress" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" data-quiz-progress><span></span></div>
+              <button class="button button-quiet" type="button" data-exit-quiz>Exit practice</button>
+            </div>
+            <div data-quiz-question></div>
+            <div class="quiz-navigation">
+              <button class="button button-secondary" type="button" data-previous-question>← Previous</button>
+              <button class="button button-primary" type="button" data-next-question>Next →</button>
+            </div>
+          </div>
+
+          <div class="quiz-summary" data-quiz-summary hidden tabindex="-1">
+            <p class="eyebrow">Practice complete</p>
+            <h3><span data-summary-score>0</span>/<span data-summary-total>10</span> correct</h3>
+            <p data-summary-message></p>
+            <div class="topic-breakdown" data-topic-breakdown></div>
+            <div class="summary-actions">
+              <button class="button button-primary" type="button" data-retry-missed>Retry missed questions</button>
+              <button class="button button-secondary" type="button" data-new-practice>Choose another set</button>
+            </div>
+          </div>
+          <noscript><p class="noscript-note">Interactive multiple-choice practice requires JavaScript. The lessons and written-response self-checks remain available.</p></noscript>
+        </section>
+
+        <section class="frq-section" aria-labelledby="frq-title">
+          <div class="section-heading">
+            <p class="eyebrow">AP-style written response</p>
+            <h2 id="frq-title">Show the reasoning a multiple-choice answer cannot</h2>
+            <p>Write your response before opening the self-check. These are original practice prompts, not released College Board questions.</p>
+          </div>
+
+          <div class="frq-list">
+            <details class="frq-card">
+              <summary><span>01</span><strong>Mathematical routines · Catch-up motion</strong><small>Suggested time: 12 min</small></summary>
+              <div class="frq-body">
+                <p>At <var>t</var> = 0, cyclist A passes <var>x</var> = 0 at constant speed <var>u</var>. Scooter B starts from rest at the same point with constant acceleration <var>a</var> &gt; 0.</p>
+                <ol type="a">
+                  <li>Write <var>x</var><sub>A</sub>(<var>t</var>) and <var>x</var><sub>B</sub>(<var>t</var>).</li>
+                  <li>Derive the nonzero catch time and catch position.</li>
+                  <li>Find B’s velocity relative to A at that instant.</li>
+                  <li>Evaluate: “Same position means same velocity.”</li>
+                </ol>
+                <details class="rubric"><summary>Open self-check and solution</summary><div><p><var>x</var><sub>A</sub> = <var>ut</var>; <var>x</var><sub>B</sub> = ½<var>at</var><sup>2</sup>. Setting them equal gives <strong><var>t</var><sub>c</sub> = 2<var>u</var>/<var>a</var></strong> and <strong><var>x</var><sub>c</sub> = 2<var>u</var><sup>2</sup>/<var>a</var></strong>. Then <var>v</var><sub>B</sub> = <var>at</var><sub>c</sub> = 2<var>u</var>, so <strong><var>v</var><sub>B/A</sub> = <var>u</var></strong>. The claim is false: equal positions do not require equal graph slopes.</p><p><strong>Check for:</strong> correct models, nonzero solution, symbolic algebra, relative-velocity subtraction, and a physics-based claim.</p></div></details>
+              </div>
+            </details>
+
+            <details class="frq-card">
+              <summary><span>02</span><strong>Translation between representations</strong><small>Suggested time: 15 min</small></summary>
+              <div class="frq-body">
+                <p>An object begins at <var>x</var> = 0. From 0–2 s it moves at +4 m/s. From 2–5 s its acceleration is −2 m/s². From 5–7 s it moves at −2 m/s.</p>
+                <ol type="a">
+                  <li>Sketch velocity versus time and acceleration versus time.</li>
+                  <li>Sketch position versus time and label its maximum position.</li>
+                  <li>Create a motion diagram at one-second intervals.</li>
+                </ol>
+                <details class="rubric"><summary>Open self-check and solution</summary><div><p>Velocity is +4 from 0–2 s, falls linearly to −2 from 2–5 s, crosses zero at 4 s, and stays −2 from 5–7 s. Acceleration is 0, then −2, then 0. Positions at whole seconds are <strong>0, 4, 8, 11, 12, 11, 9, 7 m</strong>; maximum position is 12 m at 4 s.</p><p><strong>Check for:</strong> continuity, correct slopes, the velocity zero matching the position maximum, and dot spacing/direction consistent with the graphs.</p></div></details>
+              </div>
+            </details>
+
+            <details class="frq-card">
+              <summary><span>03</span><strong>Experimental design and analysis</strong><small>Suggested time: 15 min</small></summary>
+              <div class="frq-body">
+                <p>A repeatable launcher fires a ball horizontally at unknown speed <var>u</var>. Treat the ball as a point object, neglect air resistance, and take <var>g</var> as constant. Available equipment: adjustable-height support, metersticks, level, plumb line, paper, and impact-marking paper.</p>
+                <ol type="a">
+                  <li>Describe measurements, controls, and a repeatable procedure.</li>
+                  <li>Choose a graph that linearizes range and height data.</li>
+                  <li>Explain how its slope determines <var>u</var>.</li>
+                  <li>Identify one uncertainty and a matching improvement.</li>
+                </ol>
+                <details class="rubric"><summary>Open self-check and solution</summary><div><p>Measure height <var>h</var> and horizontal range <var>R</var> from the plumb-line origin. Keep the launcher level and setting fixed; use at least five heights and repeat trials. Plot <strong><var>R</var><sup>2</sup> versus <var>h</var></strong>. Because <var>R</var><sup>2</sup> = (2<var>u</var><sup>2</sup>/<var>g</var>)<var>h</var>, slope <var>m</var> gives <strong><var>u</var> = √(<var>mg</var>/2)</strong>. Match an improvement to the named error—for example, repeated trials reduce random impact scatter.</p></div></details>
+              </div>
+            </details>
+
+            <details class="frq-card">
+              <summary><span>04</span><strong>Qualitative/quantitative translation</strong><small>Suggested time: 15 min</small></summary>
+              <div class="frq-body">
+                <p>Projectiles P and Q launch from level ground and return to that level. Neglect air resistance and take <var>g</var> as constant. Their initial velocity components are P: (<var>u</var>, <var>w</var>) and Q: (2<var>u</var>, <var>w</var>), where both symbols are positive.</p>
+                <ol type="a">
+                  <li>Compare flight times, maximum heights, ranges, and impact-speed magnitudes.</li>
+                  <li>Derive expressions supporting your comparisons.</li>
+                  <li>Sketch both trajectories on common axes.</li>
+                  <li>Evaluate: “Q spends less time airborne because its launch speed is greater.”</li>
+                </ol>
+                <details class="rubric"><summary>Open self-check and solution</summary><div><p>Vertical motion is identical: both have <strong><var>T</var> = 2<var>w</var>/<var>g</var></strong> and <strong><var>H</var> = <var>w</var><sup>2</sup>/(2<var>g</var>)</strong>. Ranges are <var>R</var><sub>P</sub> = 2<var>uw</var>/<var>g</var> and <strong><var>R</var><sub>Q</sub> = 2<var>R</var><sub>P</sub></strong>. Impact speeds are √(<var>u</var><sup>2</sup> + <var>w</var><sup>2</sup>) and √(4<var>u</var><sup>2</sup> + <var>w</var><sup>2</sup>), so Q’s is greater. The claim is false because flight time depends on vertical initial conditions.</p></div></details>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="reference-section" aria-labelledby="reference-title">
+          <div>
+            <p class="eyebrow">Unit 1 reference</p>
+            <h2 id="reference-title">Model checklist</h2>
+          </div>
+          <ol class="routine-list">
+            <li><span>01</span><p><strong>Sketch and choose axes.</strong> State the origin and positive direction.</p></li>
+            <li><span>02</span><p><strong>Assign signs.</strong> Write vector components before substituting.</p></li>
+            <li><span>03</span><p><strong>Name the model.</strong> Constant velocity, constant acceleration, free fall, or projectile?</p></li>
+            <li><span>04</span><p><strong>Choose a representation.</strong> Words, diagram, table, graph, or equation.</p></li>
+            <li><span>05</span><p><strong>Solve and check.</strong> Inspect units, sign, scale, and physical sense.</p></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <section class="sources" id="sources" aria-labelledby="sources-title">
+      <div>
+        <p class="eyebrow">Accuracy &amp; attribution</p>
+        <h2 id="sources-title">Built against the current course framework</h2>
+      </div>
+      <p>This independent guide is not affiliated with or endorsed by College Board. AP® is a registered trademark of College Board. Content alignment follows the current AP Physics 1 Course and Exam Description; linked sources remain the authority.</p>
+      <ul>
+        <li><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf">AP Physics 1 Course and Exam Description</a></li>
+        <li><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description-clarifications-effective-fall-2026.pdf">Clarifications and corrections effective Fall 2026</a></li>
+        <li><a href="https://apcentral.collegeboard.org/courses/ap-physics-1/exam">Official 2027 exam information</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>VectorLab</strong> · AP Physics 1 Unit 1 · <a href="LICENSE">MIT License</a></p>
+    <p>Learn the model. Test the model. Explain the model.</p>
+  </footer>
+
+  <dialog class="reset-dialog" data-reset-dialog aria-labelledby="reset-title">
+    <h2 id="reset-title">Reset your Unit 1 progress?</h2>
+    <p>This clears topic completion and practice responses stored on this device. It cannot be undone.</p>
+    <div class="dialog-actions">
+      <button class="button button-quiet" type="button" data-cancel-reset>Keep progress</button>
+      <button class="button button-danger" type="button" data-confirm-reset>Reset progress</button>
+    </div>
+  </dialog>
+</body>
+</html>

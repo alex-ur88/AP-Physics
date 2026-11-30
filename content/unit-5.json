@@ -1,0 +1,1706 @@
+{
+  "number": 5,
+  "title": "Torque and Rotational Dynamics",
+  "weight": "10–15%",
+  "bridge": "You already know how net force changes linear velocity and how a system boundary organizes interactions. Now give an extended object a shape and an axis: the same force can translate a body, turn it, or do both. Your familiar kinematics and Newton’s laws remain useful, but the location of each force and the distribution of mass become essential information.",
+  "overview": "Why is a door easier to open at its handle, and why does a long pole resist being spun more than a compact object of the same mass? This chapter builds a complete model of rotation in one plane. Start by describing angular motion, connect each rotating point to its linear motion, and then explain changes using torque and rotational inertia. Every calculation begins by naming the system, axis, and positive rotational sense. Numerical examples use g = 10 m/s² unless another value is given.",
+  "prerequisites": [
+    "Interpret slopes and signed areas on position, velocity, and acceleration graphs.",
+    "Resolve a force into perpendicular components using sine and cosine.",
+    "Draw free-body diagrams and apply ΣF = ma separately along chosen axes.",
+    "Distinguish a system’s center of mass from an arbitrarily selected pivot.",
+    "Solve simultaneous algebraic equations and check dimensions."
+  ],
+  "goals": [
+    "Translate among angular position, velocity, acceleration, tables, graphs, and verbal descriptions.",
+    "Use radians to connect rotation to the motion of individual points.",
+    "Determine signed torques from force locations and perpendicular lever arms.",
+    "Calculate discrete-system inertia and use a supplied extended-body inertia with the parallel-axis theorem.",
+    "Distinguish rotational equilibrium from translational equilibrium.",
+    "Combine linear and rotational dynamics in a coupled system and test models with experimental data."
+  ],
+  "topics": [
+    {
+      "id": "5.1",
+      "title": "Rotational Kinematics",
+      "minutes": 35,
+      "objectives": [
+        "Describe angular displacement, angular velocity, and angular acceleration using a consistent sign convention.",
+        "Extract angular changes from graph slopes and areas and use constant-acceleration equations only when justified."
+      ],
+      "explanations": [
+        {
+          "heading": "Describe the rotation before explaining it",
+          "paragraphs": [
+            "Choose a fixed axis and view the rotation from one stated side. In this chapter counterclockwise is usually positive. Angular position θ locates a mark relative to a reference ray; angular displacement Δθ records how far it turns, including complete revolutions. A wheel that turns through 3π rad ends opposite its starting orientation, but its displacement is 3π rad, not merely π rad. One full revolution equals 2π rad, and a radian is the ratio of arc length to radius.",
+            "Angular velocity ω describes the rate of angular position change. A positive ω means counterclockwise motion under our convention, while angular acceleration α describes the rate of change of ω. Neither the sign of α alone nor the sign of ω alone tells you whether the speed is increasing. Matching signs mean increasing angular speed; opposite signs mean slowing until the wheel may reverse. At a turning instant ω can be zero even when α is not.",
+            "Graphs encode the same story as equations. The slope of θ versus time gives ω; the slope of ω versus time gives α. Signed area under ω versus time gives angular displacement, and signed area under α versus time gives Δω. The familiar three kinematics equations work with angular quantities when α is constant. If the torque changes later, analyze separate intervals or use graph areas instead of inserting a single arbitrary acceleration into a constant-acceleration equation."
+          ],
+          "bullets": [
+            "Mark the viewing direction and positive sense before assigning signs.",
+            "Convert revolutions or degrees to radians before using rotational formulas.",
+            "Distinguish signed displacement from total angular distance when motion reverses."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Average rates",
+          "expression": "ωavg = Δθ/Δt; αavg = Δω/Δt",
+          "conditions": "Finite time intervals; an instantaneous value is the local graph slope."
+        },
+        {
+          "label": "Constant angular acceleration",
+          "expression": "ωf = ωi + αΔt; Δθ = ωiΔt + ½α(Δt)²; ωf² = ωi² + 2αΔθ",
+          "conditions": "α is constant; angles in radians; all quantities use one sign convention."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "A wheel with θ0 = 0, ω0 = +6 rad/s, and α = −2 rad/s²",
+        "headers": [
+          "t (s)",
+          "θ (rad)",
+          "ω (rad/s)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "+6"
+          ],
+          [
+            "1",
+            "5",
+            "+4"
+          ],
+          [
+            "2",
+            "8",
+            "+2"
+          ],
+          [
+            "3",
+            "9",
+            "0"
+          ],
+          [
+            "4",
+            "8",
+            "−2"
+          ]
+        ],
+        "interpretation": "θ reaches a maximum at 3 s as its slope becomes zero. The wheel then reverses. The ω–t graph is a straight descending line; its positive and negative areas produce +8 rad displacement over 4 s, while the total angular distance is 10 rad."
+      },
+      "worked": {
+        "title": "Brake, stop, and reverse",
+        "prompt": "A rotor initially turns counterclockwise at 6 rad/s. A controller maintains clockwise angular acceleration of magnitude 2 rad/s² for 4 s. Find when it stops, its final angular velocity, its displacement, and its angular distance.",
+        "steps": [
+          {
+            "label": "Set signs",
+            "text": "Take counterclockwise positive: ωi = +6 rad/s, α = −2 rad/s², Δt = 4 s."
+          },
+          {
+            "label": "Find the reversal",
+            "text": "Set ω = 0 in 0 = 6 − 2t. The rotor stops at t = 3 s; it then rotates clockwise."
+          },
+          {
+            "label": "Calculate the final state",
+            "text": "ωf = 6 − 2(4) = −2 rad/s. Δθ = 6(4) + ½(−2)(4²) = +8 rad."
+          },
+          {
+            "label": "Count all turning",
+            "text": "Before stopping, Δθ1 = 6(3) − 3² = +9 rad. During the final second, Δθ2 = −1 rad. Angular distance is |9| + |−1| = 10 rad."
+          }
+        ],
+        "answer": "Stops at 3 s; ωf = −2 rad/s; displacement +8 rad; angular distance 10 rad.",
+        "check": "The ω–t graph has a +9 rad triangle followed by a −1 rad triangle, matching both results."
+      },
+      "misconception": {
+        "claim": "A negative angular acceleration always means the wheel slows down.",
+        "correction": "It means ω becomes more negative. A clockwise wheel with negative ω and negative α speeds up."
+      },
+      "checkpoint": {
+        "prompt": "Predict: a θ–t graph has a horizontal tangent and is concave downward at an instant. Must the net torque be zero then?",
+        "answer": "No. The angular velocity is zero, but the angular acceleration is negative.",
+        "reasoning": "Slope determines ω; change of slope determines α. A momentary stop is not equilibrium."
+      },
+      "takeaways": [
+        "Angular quantities need an axis, viewing direction, units, and sign convention.",
+        "Slope and signed area connect the three rotational graphs.",
+        "Constant-α formulas do not apply automatically to changing-α motion."
+      ],
+      "ced": [
+        "5.1.A"
+      ]
+    },
+    {
+      "id": "5.2",
+      "title": "Connecting Linear and Rotational Motion",
+      "minutes": 30,
+      "objectives": [
+        "Relate arc distance, tangential speed, and tangential acceleration to angular motion.",
+        "Compare the motion of points at different radii on the same rigid object."
+      ],
+      "explanations": [
+        {
+          "heading": "One rotation, different linear motions",
+          "paragraphs": [
+            "A rigid wheel maintains fixed separations among its points. When the wheel turns through an angle, every point turns through that same angle in the same time, so all points share ω and α. They do not travel equal distances: a point twice as far from the axis follows a circle twice as large. The relation s = rΔθ expresses this geometric difference when the angle is in radians. Here s is arc length, not the straight chord connecting the endpoints.",
+            "Dividing the arc relation by elapsed time gives tangential speed v = r|ω|. For a point at constant radius, changes of that speed correspond to tangential acceleration with magnitude r|α|. On a rotating disk, an outer marker can move faster and have greater tangential acceleration than an inner marker even though both belong to the same rigid body. Conversely, two pulleys joined by a belt that does not slip have equal rim speeds, not necessarily equal angular speeds.",
+            "Tangential acceleration changes speed, whereas centripetal acceleration changes the direction of velocity. A point on a wheel can have zero α and still accelerate inward because its velocity direction changes continuously. At an instant, the two perpendicular components have magnitudes at = r|α| and ac = rω². Keep those roles separate: a string unwinding without slipping from a fixed-radius hub has linear acceleration magnitude r|α| along the string, while a material point on the rim also has inward acceleration."
+          ],
+          "bullets": [
+            "Use distance from the rotation axis, not diameter.",
+            "Use v = rω for tangential quantities, not for the center-of-mass speed of every rotating object.",
+            "For connected belts or strings, state the no-slip constraint explicitly."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Angular–linear geometry",
+          "expression": "s = rΔθ; v = r|ω|; at = r|α|",
+          "conditions": "Point at fixed radius from the axis; radians; s is signed arc coordinate or magnitude as defined."
+        },
+        {
+          "label": "Inward acceleration",
+          "expression": "ac = v²/r = rω²; |a| = √(at² + ac²)",
+          "conditions": "Circular motion at fixed radius; tangential and inward components are perpendicular."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Points on a disk at ω = 4 rad/s and α = 3 rad/s²",
+        "headers": [
+          "Radius (m)",
+          "Speed (m/s)",
+          "Tangential a (m/s²)",
+          "Inward a (m/s²)"
+        ],
+        "rows": [
+          [
+            "0.10",
+            "0.40",
+            "0.30",
+            "1.60"
+          ],
+          [
+            "0.20",
+            "0.80",
+            "0.60",
+            "3.20"
+          ],
+          [
+            "0.30",
+            "1.20",
+            "0.90",
+            "4.80"
+          ]
+        ],
+        "interpretation": "Each linear quantity grows in proportion to radius for this common ω and α. Doubling radius doubles speed and both acceleration components, while leaving angular motion unchanged."
+      },
+      "worked": {
+        "title": "A belt drives a smaller pulley",
+        "prompt": "A belt does not slip on two fixed-axis pulleys of radii 0.30 m and 0.10 m. At an instant the large pulley has angular speed 4 rad/s and angular acceleration magnitude 2 rad/s². Find the small pulley’s angular speed and angular acceleration magnitude, and a small-rim point’s centripetal acceleration.",
+        "steps": [
+          {
+            "label": "Use the belt constraint",
+            "text": "The same belt has the same speed at both rims: vbelt = Rlargeωlarge = 0.30(4) = 1.2 m/s."
+          },
+          {
+            "label": "Find small-pulley rates",
+            "text": "ωsmall = 1.2/0.10 = 12 rad/s. Belt tangential acceleration is 0.30(2) = 0.60 m/s², so |αsmall| = 0.60/0.10 = 6 rad/s²."
+          },
+          {
+            "label": "Find the inward component",
+            "text": "A rim point on the small pulley has ac = rω² = 0.10(12²) = 14.4 m/s². This differs from the belt’s tangential acceleration."
+          }
+        ],
+        "answer": "ωsmall = 12 rad/s; |αsmall| = 6 rad/s²; ac = 14.4 m/s².",
+        "check": "The small pulley has one-third the radius, so it needs three times the angular speed to give the same rim speed."
+      },
+      "misconception": {
+        "claim": "Every point on a rotating rigid disk has the same speed.",
+        "correction": "Every point has the same angular speed; tangential speed increases with radius."
+      },
+      "checkpoint": {
+        "prompt": "Predict: a wheel’s angular speed is doubled without changing α. How do a fixed rim point’s tangential and centripetal accelerations change?",
+        "answer": "Tangential acceleration stays the same; centripetal acceleration becomes four times as large.",
+        "reasoning": "at depends on α, whereas ac depends on ω²."
+      },
+      "takeaways": [
+        "Points on one rigid body share angular motion, not linear speed.",
+        "No slip connects a rim’s tangential motion to a belt or unwinding string.",
+        "Zero angular acceleration does not imply zero linear acceleration."
+      ],
+      "ced": [
+        "5.2.A"
+      ]
+    },
+    {
+      "id": "5.3",
+      "title": "Torque",
+      "minutes": 35,
+      "objectives": [
+        "Identify which forces produce torque about a chosen axis.",
+        "Calculate torque from a perpendicular force component or lever arm and add clockwise and counterclockwise contributions."
+      ],
+      "explanations": [
+        {
+          "heading": "The location of a force matters",
+          "paragraphs": [
+            "A force diagram for an extended body must show where each force acts. Moving an arrow along its line of action leaves its torque about an axis unchanged, but moving it to a different parallel line generally changes torque. Torque measures the tendency of a force to change rotation about the selected axis. The same applied force can produce different torques about different axes, so an answer such as ‘the torque is 6 N·m’ is incomplete until the reference axis is clear.",
+            "Two equivalent constructions prevent angle mistakes. Draw the position vector from the axis to the application point, and use only the force component perpendicular to that vector: |τ| = rF sin φ. Alternatively, extend the force’s line of action and measure the shortest perpendicular distance from the axis to that line: |τ| = Fℓ. A force directed toward or away from the axis has zero lever arm even if its application point lies far from the axis. A tangential force has the largest torque for given r and F.",
+            "Choose counterclockwise or clockwise as positive and decide which way each force tends to turn the body. Add those signed contributions to find net torque. Do not assign torque signs merely from upward or downward force directions: an upward force to the right of a pivot and an upward force to the left turn it opposite ways. This course treats rotation in one plane; clockwise and counterclockwise bookkeeping is sufficient without constructing three-dimensional torque vectors."
+          ],
+          "bullets": [
+            "Label the pivot before drawing position vectors.",
+            "Show gravity at the center of mass in a uniform gravitational field.",
+            "Write each torque separately before calculating the net value."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Torque magnitude",
+          "expression": "|τ| = rF sin φ = Fℓ",
+          "conditions": "φ is the angle between the axis-to-application-point vector and force; ℓ is perpendicular distance to the force’s line of action."
+        },
+        {
+          "label": "Signed torque sum",
+          "expression": "τnet = Στ = Σ(±Fℓ)",
+          "conditions": "All torques are about the same axis; assign signs by rotational tendency in the chosen plane."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Horizontal bar pivoted at its left end; counterclockwise positive",
+        "headers": [
+          "Force",
+          "Application location",
+          "Lever arm",
+          "Torque"
+        ],
+        "rows": [
+          [
+            "10 N upward",
+            "0.40 m right",
+            "0.40 m",
+            "+4.0 N·m"
+          ],
+          [
+            "8 N downward",
+            "0.25 m right",
+            "0.25 m",
+            "−2.0 N·m"
+          ],
+          [
+            "20 N rightward",
+            "0.50 m right",
+            "0",
+            "0"
+          ]
+        ],
+        "interpretation": "The 20 N force is largest but creates no torque because its line passes through the pivot. The net is +2.0 N·m even though the net force is not determined by this torque sum alone."
+      },
+      "worked": {
+        "title": "Two pulls on a hatch",
+        "prompt": "A hatch rotates in a horizontal plane about a vertical hinge. At a point 0.60 m from the hinge, a 20 N pull makes 30° with the outward hinge-to-point direction and tends to turn the hatch counterclockwise. A second, tangential 8 N pull acts 0.50 m from the hinge clockwise. Find the net torque.",
+        "steps": [
+          {
+            "label": "Define the reference",
+            "text": "Take counterclockwise positive and calculate all torques about the hinge. The hinge force has zero lever arm about this axis."
+          },
+          {
+            "label": "Resolve the angled pull",
+            "text": "The perpendicular part is F⊥ = 20 sin 30° = 10 N. Thus τ1 = +0.60(10) = +6.0 N·m."
+          },
+          {
+            "label": "Add the opposing torque",
+            "text": "The tangential pull has τ2 = −0.50(8) = −4.0 N·m. Therefore τnet = 6.0 − 4.0 = +2.0 N·m."
+          }
+        ],
+        "answer": "2.0 N·m counterclockwise tendency about the hinge.",
+        "check": "Using the first force’s lever arm gives ℓ = 0.60 sin 30° = 0.30 m and the same 6.0 N·m."
+      },
+      "misconception": {
+        "claim": "The lever arm is always the distance from the pivot to where the force acts.",
+        "correction": "That distance is r. The lever arm is the perpendicular distance from the pivot to the force’s entire line of action, r sin φ."
+      },
+      "checkpoint": {
+        "prompt": "Predict: you double your distance from a door’s hinge and reduce the pull angle from 90° to 30°, keeping force magnitude fixed. What happens to the torque?",
+        "answer": "It stays the same.",
+        "reasoning": "The radius factor doubles while sin φ falls from 1 to ½, so their product is unchanged."
+      },
+      "takeaways": [
+        "Torque requires a named axis and a force application location.",
+        "Only the perpendicular force component produces torque.",
+        "Torque signs follow rotational tendency, not vertical force direction."
+      ],
+      "ced": [
+        "5.3.A",
+        "5.3.B"
+      ]
+    },
+    {
+      "id": "5.4",
+      "title": "Rotational Inertia",
+      "minutes": 40,
+      "objectives": [
+        "Calculate inertia for up to five pointlike objects arranged in a plane.",
+        "Explain the effect of mass distribution and use the parallel-axis theorem with a supplied center-of-mass inertia."
+      ],
+      "explanations": [
+        {
+          "heading": "Resistance depends on where the mass is",
+          "paragraphs": [
+            "Rotational inertia I measures resistance to angular acceleration about a specified axis. Mass alone does not determine it. For a compact particle at perpendicular distance r, I = mr²; for several particles rigidly connected, add their individual contributions. The squared radius means moving a mass from r to 2r quadruples its contribution. A mass on the axis contributes approximately zero if its own size is negligible, even though it still increases the system’s total mass.",
+            "An extended object contains mass at many radii, so replacing its entire mass by one particle at the outer edge is generally wrong. For example, a thin hoop has all its mass near its radius, whereas a uniform solid disk places much of the same mass closer to the axis. About their central axes perpendicular to their faces, the supplied expressions Ihoop = MR² and Idisk = ½MR² reflect that difference. The AP exam supplies needed extended-body formulas; you should understand their conditions rather than memorize an unlabelled collection of shape formulas.",
+            "Changing axes changes inertia. For a parallel axis a perpendicular distance d from an axis through the center of mass, I = Icm + Md². This parallel-axis theorem starts from the center-of-mass axis; do not use an arbitrary old axis in place of Icm. Among parallel axes, the center-of-mass one gives the minimum inertia because Md² is nonnegative. The theorem does not compare axes pointing in different directions. Our direct sums use five or fewer pointlike objects in a two-dimensional arrangement, matching the course calculation boundary."
+          ],
+          "bullets": [
+            "Write the axis orientation with every shape formula.",
+            "Use perpendicular distance to an axis, not distance to an arbitrary point on it.",
+            "Add inertias only when they refer to the same axis."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Discrete-system inertia",
+          "expression": "I = Σmᵢrᵢ²",
+          "conditions": "Each object is pointlike at distance rᵢ, or its own size is negligible; all distances are perpendicular to the same axis."
+        },
+        {
+          "label": "Parallel-axis theorem",
+          "expression": "Iparallel = Icm + Md²",
+          "conditions": "Axes must be parallel; one passes through the system’s center of mass; d is their perpendicular separation."
+        },
+        {
+          "label": "Supplied shape examples",
+          "expression": "Thin hoop: Icm = MR²; uniform solid disk: Icm = ½MR²",
+          "conditions": "Both axes pass through the center and are perpendicular to the circular face; these are supplied models, not universal formulas for all axes."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "One 2.0 kg point mass placed at different radii",
+        "headers": [
+          "r (m)",
+          "r² (m²)",
+          "I (kg·m²)"
+        ],
+        "rows": [
+          [
+            "0.10",
+            "0.010",
+            "0.020"
+          ],
+          [
+            "0.20",
+            "0.040",
+            "0.080"
+          ],
+          [
+            "0.30",
+            "0.090",
+            "0.180"
+          ]
+        ],
+        "interpretation": "A graph of I versus r is curved, but I versus r² is linear with slope equal to the mass. Squaring a measured radius also makes radius uncertainty especially important."
+      },
+      "worked": {
+        "title": "A disk about an offset axle",
+        "prompt": "A uniform solid disk has mass 3.0 kg and radius 0.40 m. Its inertia about its central axis perpendicular to its face is supplied as Icm = ½MR². Find its inertia about a parallel axle 0.20 m from the center. Then find the total inertia if a 0.50 kg point mass is attached 0.30 m from that new axle.",
+        "steps": [
+          {
+            "label": "Use the stated central axis",
+            "text": "Icm = ½(3.0)(0.40²) = 0.24 kg·m²."
+          },
+          {
+            "label": "Shift the disk’s axis",
+            "text": "The axle is parallel and displaced by d = 0.20 m, so Idisk,new = 0.24 + 3.0(0.20²) = 0.36 kg·m²."
+          },
+          {
+            "label": "Add the attached particle",
+            "text": "The particle’s contribution about the new axle is 0.50(0.30²) = 0.045 kg·m². Itotal = 0.36 + 0.045 = 0.405 kg·m²."
+          }
+        ],
+        "answer": "Offset disk: 0.36 kg·m²; disk plus particle: 0.405 kg·m².",
+        "check": "The offset inertia exceeds Icm. The particle uses its distance from the new axle; shifting its contribution again would count an axis change twice."
+      },
+      "misconception": {
+        "claim": "Objects with the same mass and radius always have the same rotational inertia.",
+        "correction": "The shape, mass distribution, and axis also matter. A hoop has greater central inertia than an equal-mass, equal-radius solid disk."
+      },
+      "checkpoint": {
+        "prompt": "Predict: a rigid object’s rotation axis is shifted from its center of mass to a parallel axis a distance d away, then to one 2d away. Does the total inertia quadruple?",
+        "answer": "Not generally. Only the added Md² term quadruples.",
+        "reasoning": "The two inertias are Icm + Md² and Icm + 4Md²; the unchanged Icm prevents a universal factor of four."
+      },
+      "takeaways": [
+        "Inertia is a property of both mass distribution and chosen axis.",
+        "Each pointlike mass contributes mr², making outer mass especially influential.",
+        "The parallel-axis theorem requires a center-of-mass starting axis and a parallel target axis."
+      ],
+      "ced": [
+        "5.4.A",
+        "5.4.B"
+      ]
+    },
+    {
+      "id": "5.5",
+      "title": "Rotational Equilibrium and Newton’s First Law in Rotational Form",
+      "minutes": 40,
+      "objectives": [
+        "Identify conditions for constant angular velocity of a rigid system.",
+        "Apply force and torque balance independently in static equilibrium."
+      ],
+      "explanations": [
+        {
+          "heading": "Balanced turning effects do not require rest",
+          "paragraphs": [
+            "For a rigid object rotating about a fixed axis with constant inertia, zero net torque means zero angular acceleration. Its angular velocity remains whatever it already was: zero or nonzero. Thus a spinning ideal wheel with no net torque is in rotational equilibrium. A momentary zero angular velocity does not establish equilibrium; a swinging object at its turning point can have a substantial unbalanced torque.",
+            "Rotational and translational equilibrium answer different questions. Net force determines the acceleration of the center of mass, whereas net torque about a suitable axis determines the change in rotation. Equal and opposite forces applied on different parallel lines can have zero net force but nonzero net torque. A force through the center of mass can accelerate translation without causing angular acceleration about the center of mass. Static equilibrium requires both ΣF = 0 and Στ = 0, plus the object being at rest initially.",
+            "To solve a supported beam, first draw every force at its application point, including the beam’s own weight at its center of mass. Choosing an axis through one unknown support can eliminate that support’s torque from an equation without eliminating its force. Use torque balance to find another support force, then use force balance to find the first. Check that any support assumed to push upward really can supply the calculated force; a simple support cannot pull downward. All rotation in this course is analyzed within one plane."
+          ],
+          "bullets": [
+            "Do not replace a beam by a point when locating torques.",
+            "Choose an axis that removes an inconvenient unknown torque.",
+            "After torque balance, still apply force balance."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Rotational equilibrium",
+          "expression": "Στ = 0 → α = 0 → ω = constant",
+          "conditions": "Rigid system with constant inertia; fixed axis or standard center-of-mass rotational analysis."
+        },
+        {
+          "label": "Static equilibrium",
+          "expression": "ΣFx = 0; ΣFy = 0; Στ = 0",
+          "conditions": "Body initially at rest; all external forces and torques included; any convenient fixed axis may be used when net force is zero."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Translation and rotation are independent tests",
+        "headers": [
+          "Net force",
+          "Net torque about CM",
+          "Prediction"
+        ],
+        "rows": [
+          [
+            "Zero",
+            "Zero",
+            "Constant CM velocity and constant angular velocity"
+          ],
+          [
+            "Nonzero",
+            "Zero",
+            "CM accelerates; angular velocity stays constant"
+          ],
+          [
+            "Zero",
+            "Nonzero",
+            "CM velocity constant; angular velocity changes"
+          ],
+          [
+            "Nonzero",
+            "Nonzero",
+            "Both translational and rotational motion change"
+          ]
+        ],
+        "interpretation": "A stationary photograph cannot select a row. The force and torque sums determine accelerations, so equilibrium requires information about interactions, not just an instant of motion."
+      },
+      "worked": {
+        "title": "Unequal support forces",
+        "prompt": "A uniform 4.0 m horizontal beam of mass 6.0 kg rests on supports at its two ends. A 20 kg box rests 1.0 m from the left end. Find the upward support forces. Use g = 10 m/s².",
+        "steps": [
+          {
+            "label": "Locate the forces",
+            "text": "The beam weight is 60 N at 2.0 m from the left. The box weight is 200 N at 1.0 m. Let support forces be FL and FR."
+          },
+          {
+            "label": "Balance torques about the left end",
+            "text": "Counterclockwise positive gives 4.0FR − 60(2.0) − 200(1.0) = 0. Therefore FR = 320/4.0 = 80 N."
+          },
+          {
+            "label": "Balance vertical forces",
+            "text": "FL + FR − 60 − 200 = 0. Substituting FR = 80 N gives FL = 180 N."
+          },
+          {
+            "label": "Verify with another axis",
+            "text": "About the right end: 60(2.0) + 200(3.0) − 180(4.0) = 120 + 600 − 720 = 0 N·m."
+          }
+        ],
+        "answer": "Left support 180 N upward; right support 80 N upward.",
+        "check": "The support forces sum to 260 N, the total weight, and the support closer to the heavy box carries the larger share."
+      },
+      "misconception": {
+        "claim": "If net force is zero, the object must be in rotational equilibrium.",
+        "correction": "Zero net force constrains translation only. A pair of equal, opposite, separated forces can still turn the object."
+      },
+      "checkpoint": {
+        "prompt": "Predict: the box in the example is moved toward the right support while the beam stays at rest. How do the support forces change?",
+        "answer": "The right support force increases and the left decreases by the same amount.",
+        "reasoning": "The total weight stays fixed, but the box’s clockwise torque about the left support increases, requiring a larger right-support torque."
+      },
+      "takeaways": [
+        "Rotational equilibrium means constant angular velocity, not necessarily rest.",
+        "Static equilibrium requires both force and torque balance.",
+        "An axis choice simplifies algebra without deleting physical forces."
+      ],
+      "ced": [
+        "5.5.A"
+      ]
+    },
+    {
+      "id": "5.6",
+      "title": "Newton’s Second Law in Rotational Form",
+      "minutes": 45,
+      "objectives": [
+        "Relate net torque, inertia, and angular acceleration.",
+        "Solve coupled translational and rotational motion using separate equations and a justified constraint."
+      ],
+      "explanations": [
+        {
+          "heading": "From turning effects to changing motion",
+          "paragraphs": [
+            "For a rigid body with constant inertia, Στ = Iα plays the rotational role of ΣF = ma. Larger net torque causes larger angular acceleration; larger inertia causes smaller angular acceleration for the same torque. The torque and inertia must refer to the same axis. A positive torque changes ω toward more positive values, so it can either speed up a counterclockwise wheel or slow a clockwise one under a counterclockwise-positive convention.",
+            "A real pulley has inertia. If a hanging mass descends while turning a pulley, the string tension is not automatically mg. The mass needs a nonzero net force to accelerate downward, while the pulley needs a nonzero torque to increase its angular speed. Write mg − T = ma for the mass and TR = Iα for the pulley, then connect a and α through the no-slip condition a = Rα using compatible positive directions. The axle force can keep the pulley’s center stationary while exerting no torque about the axle.",
+            "Experiments can reveal inertia without knowing every detail of an object’s shape. Plot applied torque against angular acceleration. If bearing friction is negligible, the slope is I and the line passes through the origin. If an approximately constant opposing frictional torque acts during positive rotation, τapplied = Iα + τfriction; the slope still gives I and the positive intercept estimates the loss torque. For positive angular acceleration, a single ratio τapplied/α would then overestimate inertia. For negative angular acceleration that bias reverses; at zero acceleration the ratio is undefined. This example illustrates why you must distinguish applied torque from net torque."
+          ],
+          "bullets": [
+            "Choose the body and its rotation axis before writing Στ = Iα.",
+            "For connected objects, draw a separate force diagram for each and label the shared constraints.",
+            "Use constant-α kinematics only after the torque and inertia model supports constant α."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Rotational dynamics",
+          "expression": "Στ = Iα",
+          "conditions": "Rigid body with constant I, about a fixed axis or the center of mass in a standard planar analysis."
+        },
+        {
+          "label": "Hanging mass and fixed pulley",
+          "expression": "mg − T = ma; TR = Iα; a = Rα",
+          "conditions": "Massless taut string unwinds without slipping; radius R fixed; negligible axle friction; downward translation and unwinding rotation chosen positive."
+        },
+        {
+          "label": "Linear experimental model",
+          "expression": "τapplied = Iα + τfriction",
+          "conditions": "Opposing frictional torque approximately constant over the measured range and rotation sense unchanged."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Applied-torque data for a rotor with constant opposing axle torque",
+        "headers": [
+          "τapplied (N·m)",
+          "α (rad/s²)"
+        ],
+        "rows": [
+          [
+            "0.30",
+            "1.0"
+          ],
+          [
+            "0.50",
+            "2.0"
+          ],
+          [
+            "0.70",
+            "3.0"
+          ],
+          [
+            "0.90",
+            "4.0"
+          ]
+        ],
+        "interpretation": "A graph of applied torque versus α has slope 0.20 kg·m² and intercept 0.10 N·m. The intercept represents torque spent overcoming axle friction; using 0.30/1.0 as I would be wrong."
+      },
+      "worked": {
+        "title": "A falling mass turns a pulley",
+        "prompt": "A 2.0 kg mass hangs from a light string wrapped around a fixed-axis pulley of radius 0.20 m and inertia 0.080 kg·m². The string does not slip and axle friction is negligible. Released from rest, find the mass’s acceleration, string tension, and pulley angular speed after 0.50 s. Use g = 10 m/s².",
+        "steps": [
+          {
+            "label": "Write both dynamics equations",
+            "text": "For the mass, 20 − T = 2a. For the pulley, T(0.20) = 0.080α. No slip gives α = a/0.20."
+          },
+          {
+            "label": "Eliminate the rotation variable",
+            "text": "T = Ia/R² = (0.080/0.040)a = 2a. Substitute into the mass equation: 20 − 2a = 2a, so a = 5.0 m/s² downward."
+          },
+          {
+            "label": "Recover tension and angular motion",
+            "text": "T = 2a = 10 N. α = 5.0/0.20 = 25 rad/s². Because the model gives constant α, ω = αt = 25(0.50) = 12.5 rad/s in the unwinding sense."
+          }
+        ],
+        "answer": "a = 5.0 m/s² downward; T = 10 N; ω = 12.5 rad/s after 0.50 s.",
+        "check": "T is less than mg, as required for downward acceleration. In the limit I → 0, the derived a = mg/(m + I/R²) approaches g."
+      },
+      "misconception": {
+        "claim": "The torque driving the pulley is mgR because gravity pulls the hanging mass.",
+        "correction": "The pulley is pulled by the string, so its torque is TR. Gravity acts directly on the hanging mass, and T differs from mg while the mass accelerates."
+      },
+      "checkpoint": {
+        "prompt": "Predict: the pulley’s inertia doubles while the hanging mass and radius remain unchanged. Is the hanging mass’s acceleration exactly halved?",
+        "answer": "No. It decreases, but is not generally halved.",
+        "reasoning": "a = mg/(m + I/R²); doubling I changes only one of the two denominator terms. In the example a changes from 5.0 to 10/3 m/s²."
+      },
+      "takeaways": [
+        "Net torque and inertia must use the same axis.",
+        "Separate linear and rotational equations before linking them with a no-slip constraint.",
+        "Experimental slopes and intercepts can separate inertia from an opposing frictional torque."
+      ],
+      "ced": [
+        "5.6.A"
+      ]
+    }
+  ],
+  "investigation": {
+    "title": "Measure a rotor’s inertia and bearing torque",
+    "question": "Can a torque-versus-angular-acceleration graph separate rotational inertia from an approximately constant opposing bearing torque?",
+    "equipment": [
+      "Low-friction rotary platform with a fixed-radius hub",
+      "Light string and force sensor",
+      "Rotary motion sensor or video with a visible angle marker",
+      "Caliper or ruler",
+      "Data collection software or graph paper"
+    ],
+    "procedure": [
+      "Measure the hub radius from the axle center to the string’s center line; record its uncertainty. Keep the string in one layer so the torque radius stays fixed.",
+      "Check the force sensor zero with no tension. Wind the string and align it tangentially to the hub; level and secure the platform.",
+      "Pull gently to rotate the platform in one chosen positive sense. Record tension and angular velocity simultaneously over an interval with nearly constant tension and no slip.",
+      "Find α from a best-fit line to ω versus t over the selected interval; average the tension over that same interval and compute τapplied = TR.",
+      "Repeat with at least five tension levels while keeping the same rotor, axle, string radius, and rotation sense. Repeat each level three times and record the spread rather than hiding it.",
+      "Perform a coasting trial after removing tension. Use a comparable positive-speed range to estimate whether the opposing angular acceleration is roughly constant.",
+      "If coasting deceleration changes strongly with speed, shorten the common speed range or report that the constant-friction model is inadequate."
+    ],
+    "analysis": [
+      "Plot τapplied vertically against α horizontally with units and uncertainty bars. Fit a line without forcing it through the origin.",
+      "From TR − τf = Iα, identify slope as I and vertical intercept as τf. A slope of 0.024 kg·m² and intercept of 0.006 N·m would imply those parameter values.",
+      "For the illustrative data α = 1, 2, 3, 4 rad/s² and τapplied = 0.030, 0.054, 0.078, 0.102 N·m, calculate slope using widely separated points: (0.102 − 0.030)/(4 − 1) = 0.024 kg·m².",
+      "Compare coasting prediction αcoast = −τf/I = −0.25 rad/s² with the measured coasting slope. This independent comparison tests whether the intercept plausibly represents bearing torque.",
+      "Discuss residuals: random scatter supports a linear model within uncertainty; a speed-related pattern suggests torque losses vary with speed."
+    ],
+    "uncertainty": "Radius error rescales all calculated torques and therefore biases both fitted parameters; repeated trials do not remove it. Sensor zero error shifts the torque intercept. Fitting ω over many frames reduces random timing noise, while matching the force and velocity intervals prevents a systematic mismatch. Quote uncertainties for the fitted slope and intercept or use steepest and shallowest plausible lines.",
+    "safety": "Secure the axle, use low rotation speeds, keep loose clothing clear, and stop before the string end or attached sensor can strike the rotor."
+  },
+  "frqs": [
+    {
+      "type": "Mathematical routines",
+      "title": "A mass drives an inertial drum",
+      "prompt": "A block of mass m hangs from a light string wound on a fixed drum of radius R and rotational inertia I. The string stays taut and does not slip. The drum axle is frictionless. The block is released from rest; downward translation and unwinding rotation are positive. This is an original practice problem, not a released College Board item.",
+      "parts": [
+        "(a) Draw or describe separate force diagrams for the block and drum, identifying which forces create torque about the axle.",
+        "(b) Derive the block’s acceleration and string tension in terms of m, g, I, and R.",
+        "(c) Derive the time for the block to descend distance h and the drum’s angular speed then.",
+        "(d) Evaluate a, T, and the time for m = 1.5 kg, R = 0.20 m, I = 0.060 kg·m², h = 0.40 m, and g = 10 m/s². Explain the limit I → 0."
+      ],
+      "solution": [
+        "(a) The block has downward weight mg and upward tension T. The drum has tangential string force T at radius R, its own weight through its center, and an axle support force. About the axle, the latter two exert zero torque; tension supplies torque TR in the unwinding sense.",
+        "(b) Apply mg − T = ma and TR = Iα. With no slip, α = a/R, so T = Ia/R². Substitute into the block equation to obtain mg = (m + I/R²)a and a = mg/(m + I/R²) = mgR²/(mR² + I). Then T = mgI/(mR² + I). Each step identifies the force on the body whose motion is being described.",
+        "(c) Since all model parameters are constant, a is constant. From h = ½at², t = √[2h(m + I/R²)/(mg)]. The speed is v = √(2ah), so ω = v/R = √[2mgh/(mR² + I)]. These relations apply before the block reaches the floor or the string ends.",
+        "(d) I/R² = 0.060/0.040 = 1.5 kg. Therefore a = 15/3.0 = 5.0 m/s², T = 1.5(10 − 5) = 7.5 N, and t = √[0.80/5.0] = 0.40 s. The drum’s angular speed is √(2×5×0.40)/0.20 = 10 rad/s. When I tends to zero, the tension needed to accelerate the drum tends to zero and the block acceleration approaches g."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Places mg and T correctly on the block and identifies TR as the drum’s driving torque.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Writes mg − T = ma with a consistent sign convention.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Writes TR = Iα and the no-slip relation a = Rα.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives a = mgR²/(mR² + I).",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives T = mgI/(mR² + I).",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Uses constant-acceleration kinematics to derive the stated time expression.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Derives ω = √[2mgh/(mR² + I)].",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Obtains a = 5.0 m/s² and T = 7.5 N with units.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Obtains t = 0.40 s and explains the I → 0 limit physically.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Translation between representations",
+      "title": "Read a rotor’s changing motion",
+      "prompt": "A rigid rotor has I = 0.50 kg·m² about a fixed axle. Counterclockwise is positive and θ = 0 at t = 0. Its ω–t graph consists of straight segments joining (0 s, 2 rad/s), (2 s, 6 rad/s), (4 s, 6 rad/s), and (7 s, −3 rad/s).",
+      "parts": [
+        "(a) Draw the corresponding α–t and net-torque–t graphs, labelling numerical heights.",
+        "(b) Determine θ at t = 2 s, 4 s, 6 s, and 7 s, then describe the curvature and turning point of θ–t.",
+        "(c) Find angular displacement and total angular distance over the full 7 s.",
+        "(d) At t = 5 s a 0.20 m hub is acted on by a single tangential driving or braking force; all other torques are negligible. Determine the force magnitude and rotational tendency. Explain why rotation and acceleration have different senses then."
+      ],
+      "solution": [
+        "(a) Slopes of the three ω segments are (6 − 2)/2 = +2 rad/s², 0, and (−3 − 6)/3 = −3 rad/s². The α graph has these constant heights on 0–2, 2–4, and 4–7 s. Multiplying by I gives net-torque heights +1.0, 0, and −1.5 N·m. Idealized corner instants have abrupt changes in α; do not draw impulses there.",
+        "(b) The first trapezoid area is [(2 + 6)/2](2) = 8 rad. The next rectangle adds 6(2) = 12 rad, so θ4 = 20 rad. During 4–6 s, ω falls to zero and adds ½(2)(6) = 6 rad, so θ6 = 26 rad. The final second adds −½(1)(3) = −1.5 rad, so θ7 = 24.5 rad. θ–t is increasing and concave up first, linear next, then concave down. Its maximum occurs at 6 s.",
+        "(c) Signed displacement is 24.5 rad. Total angular distance adds magnitudes of forward and backward turning: 26 + 1.5 = 27.5 rad. A graph area below the time axis subtracts from displacement but adds to distance.",
+        "(d) The torque at 5 s is −1.5 N·m, so F = |τ|/R = 1.5/0.20 = 7.5 N with clockwise tendency. At 5 s, ω = 6 − 3(1) = +3 rad/s, so the rotor is still turning counterclockwise while the clockwise acceleration decreases its angular speed."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Shows α levels +2, 0, −3 rad/s² on the correct intervals.",
+          "points": 1
+        },
+        {
+          "criterion": "(a) Shows net torque +1.0, 0, −1.5 N·m on the correct intervals.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Uses signed graph areas and obtains θ2 = 8 rad and θ4 = 20 rad.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Obtains θ6 = 26 rad and θ7 = 24.5 rad.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Describes correct curvature and maximum at 6 s.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Distinguishes 24.5 rad displacement from 27.5 rad angular distance.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Calculates F = 7.5 N and identifies clockwise tendency.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Uses positive ω and negative α to explain slowing counterclockwise motion.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Experimental design and analysis",
+      "title": "Locate an unknown center of mass",
+      "prompt": "An irregular rigid bar of unknown mass M and unknown center-of-mass position c is held horizontally by a hinge at its left end, x = 0, and an upward force sensor at adjustable position x. The hinge does not exert a couple torque. The bar is at rest. Available equipment includes a ruler, force sensor, stand, and balance for an optional independent check. Use g = 10 m/s². A separate measurement gives the downward gravitational force of the bar as 24.0 N with small uncertainty.",
+      "parts": [
+        "(a) Design a procedure using at least five support positions to determine c. Identify controlled variables and how to avoid a zero-reading mistake.",
+        "(b) Derive a linear graph whose slope gives c using the known weight.",
+        "(c) For x = 0.30, 0.40, 0.50, 0.60 m, force readings are 16.0, 12.0, 9.60, 8.00 N. Use a slope to find c and explain why the graph must not be F versus x with a straight-line fit.",
+        "(d) Explain the effect of an uncorrected positive force-sensor zero offset and give an experimental improvement."
+      ],
+      "solution": [
+        "(a) Zero the unloaded force sensor, attach it vertically upward at measured position x, and support the bar until it is horizontal and motionless. Record x and sensor force F. Repeat at five or more positions greater than the expected c, ensuring stable support, and repeat each reading. Keep the same bar, hinge, orientation, and force direction. A force reading of zero before attachment is a calibration reference, not the bar’s weight. The hinge carries part of the weight, so the sensor is not generally expected to read 24 N.",
+        "(b) About the hinge, upward support gives +Fx and weight gives −(24.0 N)c. Equilibrium gives Fx = 24.0c, hence F = (24.0c)(1/x). Plot F vertically against 1/x horizontally. The slope S has units N·m and equals 24.0c; therefore c = S/(24.0 N). No knowledge of the hinge force is needed.",
+        "(c) Using the endpoints, S = (16.0 − 8.00)/(1/0.30 − 1/0.60) = 8.00/1.6667 = 4.80 N·m. Thus c = 4.80/24.0 = 0.200 m from the hinge. F is proportional to 1/x, so F versus x is a decreasing curve; forcing a straight line on that graph would not implement the torque model.",
+        "(d) If the sensor reads Fmeasured = Ftrue + b for constant b > 0, the F versus 1/x graph shifts upward by b. A free-intercept fit retains the correct slope and reveals the offset, while forcing the fit through the origin biases the inferred slope upward for these positive x values and overestimates c. Re-zero the sensor, fit an intercept, and inspect residuals. Measure x to the actual vertical line of action to reduce lever-arm bias."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Describes multiple measured positions, repeated force readings, and horizontal static equilibrium.",
+          "points": 1
+        },
+        {
+          "criterion": "(a) Controls geometry and calibrates the unloaded sensor.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives Fx = Wc from torques about the hinge.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Specifies F versus 1/x and identifies slope Wc with units.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Calculates slope 4.80 N·m and c = 0.200 m.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Explains inverse dependence and why F versus x is not linear.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Explains a constant offset changes intercept and why a forced-zero fit biases c.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Proposes a concrete calibration or lever-arm measurement improvement.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Qualitative/quantitative translation",
+      "title": "Move the masses, change the response",
+      "prompt": "A massless rigid rod rotates horizontally about a fixed vertical axle through its midpoint. Two identical pointlike masses m are attached symmetrically at distance r from the axle. A motor applies a constant net torque τ0. In a second trial the same two masses are attached at distance 2r. Both trials start from rest; the rod is long enough for both configurations and no masses move during a trial.",
+      "parts": [
+        "(a) Predict which trial reaches a larger angular speed after the same time and explain without equations.",
+        "(b) Derive the ratio of the second trial’s angular acceleration to the first and its angular displacement after time t.",
+        "(c) Compare each mass’s tangential acceleration in the two trials.",
+        "(d) A student says, ‘Twice the lever arm means twice the angular acceleration.’ Explain why that reasoning does not describe this experiment. What would change if an equal tangential force, instead of an equal net torque, were applied at each configuration’s mass radius?"
+      ],
+      "solution": [
+        "(a) The first trial reaches greater angular speed. The motor supplies the same turning effect for the same time, but the outer configuration resists changes in rotation more strongly because both masses lie farther from the axis. Both start from rest, so smaller angular acceleration throughout leads to smaller final angular speed.",
+        "(b) I1 = 2mr² and I2 = 2m(2r)² = 8mr² = 4I1. From α = τ0/I, α2/α1 = 1/4. Starting from rest, Δθ2 = ½α2t² = τ0t²/(16mr²), which is one-fourth Δθ1 = τ0t²/(4mr²). The same one-fourth ratio applies to angular speed at equal t.",
+        "(c) Tangential acceleration is radius times angular acceleration. Thus at,2/at,1 = (2rα2)/(rα1) = 2(1/4) = 1/2. Moving the masses farther out does not make their tangential acceleration larger in this fixed-torque experiment.",
+        "(d) The claim confuses applied force with applied torque and ignores the change in inertia. Here τ0 is already specified as equal, so no lever-arm increase in torque occurs. If the same single tangential force F were applied at radius r in trial 1 and 2r in trial 2, the torque would double but inertia would quadruple. Then α2/α1 = 2/4 = 1/2, and the masses’ tangential accelerations would be equal. The force’s point of application must be stated to make the comparison meaningful."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Predicts trial 1 is faster and connects farther mass to greater resistance to angular acceleration.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Correctly calculates I1 = 2mr² and I2 = 8mr².",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Uses equal torque to obtain α2/α1 = 1/4.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives Δθ2 = τ0t²/(16mr²).",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Combines radius and angular-acceleration ratios to obtain at,2/at,1 = 1/2.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Identifies the distinction between fixed force and fixed torque.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) For equal tangential force, obtains torque ratio 2 and angular-acceleration ratio 1/2.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Concludes tangential accelerations are equal in the modified experiment.",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "u5q1",
+      "topic": "5.1",
+      "prompt": "A wheel turns through 2.5 revolutions counterclockwise without reversing. Taking counterclockwise positive, what is its angular displacement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+2.5π rad",
+          "feedback": "This uses π rad per revolution; one revolution is 2π rad."
+        },
+        {
+          "id": "b",
+          "text": "+π rad",
+          "feedback": "This describes the final orientation relative to the start but omits two full turns."
+        },
+        {
+          "id": "c",
+          "text": "+5π rad",
+          "feedback": "Correct: each revolution contributes 2π rad."
+        },
+        {
+          "id": "d",
+          "text": "−5π rad",
+          "feedback": "The magnitude is right, but counterclockwise was defined positive."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Δθ = 2.5(2π) = +5π rad. Displacement tracks all completed turns, not only the final orientation."
+    },
+    {
+      "id": "u5q2",
+      "topic": "5.1",
+      "prompt": "A rotor has ωi = −8 rad/s and constant α = +2 rad/s². Its motion during the first 3 s is described by which choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It reverses within 3 s",
+          "feedback": "It would reach ω = 0 after 4 s, after the stated interval."
+        },
+        {
+          "id": "b",
+          "text": "Clockwise and slowing down",
+          "feedback": "Correct: ω rises from −8 to −2 rad/s, so its magnitude decreases."
+        },
+        {
+          "id": "c",
+          "text": "Clockwise and speeding up",
+          "feedback": "Positive α opposes the initially negative angular velocity, decreasing its magnitude here."
+        },
+        {
+          "id": "d",
+          "text": "Counterclockwise and speeding up",
+          "feedback": "Negative ω indicates clockwise rotation under the usual positive-counterclockwise convention."
+        }
+      ],
+      "correct": "b",
+      "explanation": "ωf = −8 + 2(3) = −2 rad/s. The sign remains clockwise and the angular speed falls from 8 to 2 rad/s."
+    },
+    {
+      "id": "u5q3",
+      "topic": "5.1",
+      "prompt": "An ω–t graph rises linearly from 2 rad/s at t = 0 to 8 rad/s at t = 3 s. What is the angular displacement during that interval?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15 rad",
+          "feedback": "Correct: the trapezoid area is average angular velocity times time."
+        },
+        {
+          "id": "b",
+          "text": "6 rad",
+          "feedback": "This is the change in angular velocity numerically, not a graph area."
+        },
+        {
+          "id": "c",
+          "text": "9 rad",
+          "feedback": "This triangular area omits the initial 2 rad/s contribution."
+        },
+        {
+          "id": "d",
+          "text": "24 rad",
+          "feedback": "This treats the final angular velocity as constant over the entire interval."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Δθ = [(2 + 8)/2](3) = 15 rad. Equivalently, the rectangle contributes 6 rad and the triangle 9 rad."
+    },
+    {
+      "id": "u5q4",
+      "topic": "5.1",
+      "prompt": "At one instant a θ–t graph is increasing but concave downward. Which pair of signs is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ω > 0 and α < 0",
+          "feedback": "Correct: positive slope gives positive ω; decreasing slope gives negative α."
+        },
+        {
+          "id": "b",
+          "text": "ω = 0 and α < 0",
+          "feedback": "The graph is increasing at this instant, so its slope is not zero."
+        },
+        {
+          "id": "c",
+          "text": "ω < 0 and α < 0",
+          "feedback": "An increasing θ graph has positive slope, so ω is positive."
+        },
+        {
+          "id": "d",
+          "text": "ω > 0 and α > 0",
+          "feedback": "Concave downward means the slope is decreasing, giving negative α."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Angular velocity is the slope of θ–t and angular acceleration describes how that slope changes. The rotor is moving positively while slowing."
+    },
+    {
+      "id": "u5q5",
+      "topic": "5.2",
+      "prompt": "Two dots are fixed to the same rigid disk at radii r and 3r. The disk rotates with nonzero angular speed. Which statement is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The outer dot has nine times the linear speed.",
+          "feedback": "Tangential speed is proportional to radius, not its square."
+        },
+        {
+          "id": "b",
+          "text": "The outer dot takes three times as long for one revolution.",
+          "feedback": "Both dots complete each revolution together because they are fixed on the same disk."
+        },
+        {
+          "id": "c",
+          "text": "The dots share angular speed, and the outer dot has three times the linear speed.",
+          "feedback": "Correct: common ω and v = r|ω| give the stated ratio."
+        },
+        {
+          "id": "d",
+          "text": "The dots share linear speed, and the outer dot has three times the angular speed.",
+          "feedback": "Rigid rotation shares angular speed, not tangential speed."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Every point on a rigid disk has the same angular motion. With v = r|ω|, the speed ratio is 3r/r = 3."
+    },
+    {
+      "id": "u5q6",
+      "topic": "5.2",
+      "prompt": "A rim point on a 0.25 m radius wheel has tangential acceleration 1.5 m/s². What is the wheel’s angular acceleration magnitude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6.0 rad/s²",
+          "feedback": "Correct: 1.5/0.25 = 6.0."
+        },
+        {
+          "id": "b",
+          "text": "0.375 rad/s²",
+          "feedback": "This multiplies at by radius; α = at/r."
+        },
+        {
+          "id": "c",
+          "text": "24 rad/s²",
+          "feedback": "Dividing by r² would not implement at = rα."
+        },
+        {
+          "id": "d",
+          "text": "Cannot be known without ω",
+          "feedback": "Tangential acceleration depends on α and r; ω is needed for the inward component only."
+        }
+      ],
+      "correct": "a",
+      "explanation": "at = r|α| gives |α| = 1.5/0.25 = 6.0 rad/s²."
+    },
+    {
+      "id": "u5q7",
+      "topic": "5.2",
+      "prompt": "A wheel rotates at a constant nonzero angular velocity. Which statement about a rim point is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its total acceleration is zero.",
+          "feedback": "Its velocity direction continually changes, requiring inward acceleration."
+        },
+        {
+          "id": "b",
+          "text": "Its angular acceleration equals its centripetal acceleration.",
+          "feedback": "These quantities have different dimensions and describe different changes."
+        },
+        {
+          "id": "c",
+          "text": "It has only tangential acceleration.",
+          "feedback": "Constant speed gives zero tangential acceleration."
+        },
+        {
+          "id": "d",
+          "text": "It has inward acceleration but zero tangential acceleration.",
+          "feedback": "Correct: α = 0 while ac = rω² is nonzero."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Constant ω implies at = rα = 0. The point still moves in a circle, so ac = rω² is directed inward."
+    },
+    {
+      "id": "u5q8",
+      "topic": "5.2",
+      "prompt": "A belt without slip links pulleys of radii 0.12 m and 0.36 m. The small pulley rotates at 9 rad/s. What is the large pulley’s angular speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9 rad/s",
+          "feedback": "No slip makes rim speeds equal; angular speeds differ when radii differ."
+        },
+        {
+          "id": "b",
+          "text": "27 rad/s",
+          "feedback": "The larger radius requires less angular speed for the same rim speed."
+        },
+        {
+          "id": "c",
+          "text": "1 rad/s",
+          "feedback": "The radius ratio is three, not nine."
+        },
+        {
+          "id": "d",
+          "text": "3 rad/s",
+          "feedback": "Correct: 0.12(9) = 0.36ωlarge."
+        }
+      ],
+      "correct": "d",
+      "explanation": "The shared belt speed is 1.08 m/s, so ωlarge = 1.08/0.36 = 3 rad/s."
+    },
+    {
+      "id": "u5q9",
+      "topic": "5.3",
+      "prompt": "A 15 N force acts 0.40 m from a pivot at 30° to the outward radial direction. What is the torque magnitude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6.0 N·m",
+          "feedback": "This would apply to a tangential force at 90°, not the stated 30°."
+        },
+        {
+          "id": "b",
+          "text": "3.0 N·m",
+          "feedback": "Correct: 0.40(15)sin 30° = 3.0."
+        },
+        {
+          "id": "c",
+          "text": "5.2 N·m",
+          "feedback": "Using cosine here selects the radial component; the given angle is from the radial direction."
+        },
+        {
+          "id": "d",
+          "text": "37.5 N·m",
+          "feedback": "Torque multiplies force by perpendicular lever arm, rather than dividing by radius."
+        }
+      ],
+      "correct": "b",
+      "explanation": "The perpendicular force component is 15 sin 30° = 7.5 N. Multiplying by 0.40 m gives 3.0 N·m."
+    },
+    {
+      "id": "u5q10",
+      "topic": "5.3",
+      "prompt": "A horizontal bar is pivoted at its center. An upward force F is applied at the left end a distance r from the pivot, and an equal downward force F at the right end. Taking counterclockwise positive, what is the net torque?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−2Fr",
+          "feedback": "Correct: both forces tend to turn the bar clockwise."
+        },
+        {
+          "id": "b",
+          "text": "+2Fr",
+          "feedback": "The two torque magnitudes add, but the stated force positions produce clockwise tendency."
+        },
+        {
+          "id": "c",
+          "text": "−Fr",
+          "feedback": "This counts only one of the two equal torque contributions."
+        },
+        {
+          "id": "d",
+          "text": "0",
+          "feedback": "The forces cancel in translation, but their rotational tendencies reinforce."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Left-up and right-down each create clockwise torque −Fr about the center, so τnet = −Fr − Fr = −2Fr."
+    },
+    {
+      "id": "u5q11",
+      "topic": "5.3",
+      "prompt": "Which force necessarily produces zero torque about a chosen pivot?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A force opposite the object’s velocity",
+          "feedback": "A braking force can produce substantial torque."
+        },
+        {
+          "id": "b",
+          "text": "A horizontal force",
+          "feedback": "A horizontal force can have a nonzero vertical lever arm."
+        },
+        {
+          "id": "c",
+          "text": "A force exerted far from the pivot",
+          "feedback": "Distance alone does not determine torque; the line of action matters."
+        },
+        {
+          "id": "d",
+          "text": "A force whose line of action passes through the pivot",
+          "feedback": "Correct: its perpendicular lever arm is zero."
+        }
+      ],
+      "correct": "d",
+      "explanation": "|τ| = Fℓ. Only a zero perpendicular lever arm makes the torque necessarily zero for a nonzero force."
+    },
+    {
+      "id": "u5q12",
+      "topic": "5.3",
+      "prompt": "A student pulls on a door with a force sensor. To test torque’s dependence on lever arm while keeping force fixed, which measurement should be used as the independent variable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Distance from the handle to the free edge",
+          "feedback": "The rotation axis is the hinge, not the free edge."
+        },
+        {
+          "id": "b",
+          "text": "Perpendicular distance from the hinge axis to the pull’s line of action",
+          "feedback": "Correct: this is the lever arm in τ = Fℓ."
+        },
+        {
+          "id": "c",
+          "text": "Distance the sensor moves during the pull",
+          "feedback": "That displacement is relevant to work, not the static lever arm."
+        },
+        {
+          "id": "d",
+          "text": "The length of the entire door",
+          "feedback": "The whole door length need not equal the force’s lever arm."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Holding F fixed makes torque proportional to the perpendicular lever arm. Measuring merely hinge-to-handle distance works only when the pull remains perpendicular to that radius."
+    },
+    {
+      "id": "u5q13",
+      "topic": "5.4",
+      "prompt": "A massless rod carries two point masses, 2.0 kg at 0.30 m and 1.0 kg at 0.40 m from a fixed axis perpendicular to the rod. What is the rotational inertia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.02 kg·m²",
+          "feedback": "Inertia contributions are nonnegative and add even if masses lie on opposite sides."
+        },
+        {
+          "id": "b",
+          "text": "0.25 kg·m²",
+          "feedback": "This sums the squared radii without including the 2.0 kg mass correctly."
+        },
+        {
+          "id": "c",
+          "text": "1.0 kg·m²",
+          "feedback": "This sums mr rather than mr² and gives the wrong dimensions."
+        },
+        {
+          "id": "d",
+          "text": "0.34 kg·m²",
+          "feedback": "Correct: 2.0(0.30²) + 1.0(0.40²) = 0.34."
+        }
+      ],
+      "correct": "d",
+      "explanation": "I = Σmr² = 0.18 + 0.16 = 0.34 kg·m². Which side of the axis a mass occupies does not change its squared-distance contribution."
+    },
+    {
+      "id": "u5q14",
+      "topic": "5.4",
+      "prompt": "A body of mass 4.0 kg has Icm = 0.50 kg·m². Find its inertia about a parallel axis 0.25 m from the center-of-mass axis.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.50 kg·m²",
+          "feedback": "The shift term is Md², not Md."
+        },
+        {
+          "id": "b",
+          "text": "0.75 kg·m²",
+          "feedback": "Correct: 0.50 + 4.0(0.25²) = 0.75."
+        },
+        {
+          "id": "c",
+          "text": "0.25 kg·m²",
+          "feedback": "A parallel shift away from the CM increases inertia; it does not subtract Md²."
+        },
+        {
+          "id": "d",
+          "text": "0.50 kg·m²",
+          "feedback": "Inertia changes when a parallel axis moves away from the center of mass."
+        }
+      ],
+      "correct": "b",
+      "explanation": "I = Icm + Md² = 0.50 + 0.25 = 0.75 kg·m². The axes are explicitly parallel, so the theorem applies."
+    },
+    {
+      "id": "u5q15",
+      "topic": "5.4",
+      "prompt": "A thin hoop and uniform solid disk have equal M and R. About central axes perpendicular to their faces, their supplied inertias are MR² and ½MR². Equal net torques are applied. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The disk has four times the hoop’s α.",
+          "feedback": "The supplied inertia ratio is two, not four."
+        },
+        {
+          "id": "b",
+          "text": "Both have equal α because their masses match.",
+          "feedback": "Angular response depends on inertia, including mass distribution."
+        },
+        {
+          "id": "c",
+          "text": "The disk has twice the hoop’s α.",
+          "feedback": "Correct: halving I doubles α for equal net torque."
+        },
+        {
+          "id": "d",
+          "text": "The hoop has twice the disk’s α.",
+          "feedback": "The hoop has greater inertia, so its angular acceleration is smaller."
+        }
+      ],
+      "correct": "c",
+      "explanation": "αdisk/αhoop = Ihoop/Idisk = MR²/(½MR²) = 2."
+    },
+    {
+      "id": "u5q16",
+      "topic": "5.4",
+      "prompt": "A rotor consists of a fixed base and two equal point masses m positioned symmetrically at variable radius r. Which graph should be linear if the base inertia is constant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I versus r² with slope 2m",
+          "feedback": "Correct: I = Ibase + 2mr²."
+        },
+        {
+          "id": "b",
+          "text": "I² versus r",
+          "feedback": "Squaring I does not linearize Ibase + 2mr²."
+        },
+        {
+          "id": "c",
+          "text": "I versus 1/r",
+          "feedback": "Inertia grows with squared radius, not inverse radius."
+        },
+        {
+          "id": "d",
+          "text": "I versus r with zero intercept",
+          "feedback": "The movable masses contribute 2mr²; dependence on r is quadratic and the base adds an intercept."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Plotting I against r² converts the model into a straight line. The slope is 2m and the intercept is Ibase."
+    },
+    {
+      "id": "u5q17",
+      "topic": "5.5",
+      "prompt": "A rigid wheel spins about a fixed frictionless axle with constant nonzero angular velocity. What must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wheel has zero rotational inertia.",
+          "feedback": "Inertia can be nonzero even when angular acceleration is zero."
+        },
+        {
+          "id": "b",
+          "text": "A positive torque is needed to maintain its speed.",
+          "feedback": "An ideal frictionless wheel needs no net torque to maintain constant angular velocity."
+        },
+        {
+          "id": "c",
+          "text": "The net torque about the axle is zero.",
+          "feedback": "Correct: constant ω gives α = 0 and Iα = 0."
+        },
+        {
+          "id": "d",
+          "text": "No forces act on the wheel.",
+          "feedback": "Forces can act and have zero net torque, including axle support and weight."
+        }
+      ],
+      "correct": "c",
+      "explanation": "For a rigid wheel of constant I, τnet = Iα = 0. Forces need not vanish individually."
+    },
+    {
+      "id": "u5q18",
+      "topic": "5.5",
+      "prompt": "A uniform horizontal 2.0 m board weighs 40 N and is supported at both ends. A 60 N object rests 0.50 m from the left support. What is the right support force?",
+      "options": [
+        {
+          "id": "a",
+          "text": "35 N",
+          "feedback": "Correct: torque balance gives 2FR = 40(1) + 60(0.5)."
+        },
+        {
+          "id": "b",
+          "text": "50 N",
+          "feedback": "Equal sharing occurs only when the combined weight acts at the midpoint."
+        },
+        {
+          "id": "c",
+          "text": "70 N",
+          "feedback": "The total clockwise torque is 70 N·m; divide by the 2.0 m lever arm."
+        },
+        {
+          "id": "d",
+          "text": "65 N",
+          "feedback": "This is the left support force, obtained after subtracting FR from the total weight."
+        }
+      ],
+      "correct": "a",
+      "explanation": "About the left support, FR(2.0) = 40(1.0) + 60(0.50) = 70 N·m, so FR = 35 N."
+    },
+    {
+      "id": "u5q19",
+      "topic": "5.5",
+      "prompt": "A free rigid body experiences a single force through its center of mass. It is initially translating and spinning. What can be concluded?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stops spinning immediately.",
+          "feedback": "Zero torque does not erase existing angular velocity."
+        },
+        {
+          "id": "b",
+          "text": "The angular velocity must increase.",
+          "feedback": "A force through the CM has zero torque about the CM."
+        },
+        {
+          "id": "c",
+          "text": "Both linear and angular velocities must remain constant.",
+          "feedback": "The nonzero net force accelerates the center of mass."
+        },
+        {
+          "id": "d",
+          "text": "The center of mass accelerates, while angular velocity stays constant.",
+          "feedback": "Correct for the rigid-body, fixed-inertia planar model."
+        }
+      ],
+      "correct": "d",
+      "explanation": "The nonzero force gives acm = F/M, but its line of action passes through the CM, so the torque about the CM is zero and α = 0."
+    },
+    {
+      "id": "u5q20",
+      "topic": "5.5",
+      "prompt": "A horizontal sign is at rest on a hinge and cable. A student writes a torque equation about the hinge, making the hinge force’s torque zero. Which statement explains this step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hinge force can be omitted from vertical force balance.",
+          "feedback": "Force balance must still include every external force."
+        },
+        {
+          "id": "b",
+          "text": "The hinge force has zero lever arm about the selected axis.",
+          "feedback": "Correct: choosing this axis removes its torque term, not the force itself."
+        },
+        {
+          "id": "c",
+          "text": "The hinge force is physically zero.",
+          "feedback": "The force can be large even though its torque about its own location is zero."
+        },
+        {
+          "id": "d",
+          "text": "The torque of gravity is also automatically zero.",
+          "feedback": "Gravity acts at the sign’s CM, whose line of action may miss the hinge."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Torque is F times perpendicular lever arm. The hinge force acts at the axis, so its lever arm is zero; it remains in ΣF = 0."
+    },
+    {
+      "id": "u5q21",
+      "topic": "5.6",
+      "prompt": "A rotor of inertia 0.40 kg·m² experiences torques +3.0 N·m and −1.0 N·m. What is its angular acceleration?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+10 rad/s²",
+          "feedback": "This adds torque magnitudes even though their signs oppose."
+        },
+        {
+          "id": "b",
+          "text": "+5.0 rad/s²",
+          "feedback": "Correct: α = (3.0 − 1.0)/0.40."
+        },
+        {
+          "id": "c",
+          "text": "+0.80 rad/s²",
+          "feedback": "α is net torque divided by I, not multiplied by I."
+        },
+        {
+          "id": "d",
+          "text": "−5.0 rad/s²",
+          "feedback": "The net torque is positive, so α has the positive sense."
+        }
+      ],
+      "correct": "b",
+      "explanation": "τnet = +2.0 N·m. Then α = τnet/I = +2.0/0.40 = +5.0 rad/s²."
+    },
+    {
+      "id": "u5q22",
+      "topic": "5.6",
+      "prompt": "A 1.0 kg mass descends while unwinding a light string from a frictionless fixed pulley of radius 0.10 m and inertia 0.020 kg·m². The string does not slip. Use g = 10 m/s². What is the mass’s acceleration?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10/3 m/s²",
+          "feedback": "Correct: a = mg/(m + I/R²) = 10/(1 + 2)."
+        },
+        {
+          "id": "b",
+          "text": "10 m/s²",
+          "feedback": "The pulley has nonzero inertia, so tension reduces the mass’s acceleration below g."
+        },
+        {
+          "id": "c",
+          "text": "5.0 m/s²",
+          "feedback": "I/R² is 2.0 kg, not 1.0 kg."
+        },
+        {
+          "id": "d",
+          "text": "0 m/s²",
+          "feedback": "An unbalanced gravitational drive produces acceleration; tension is not automatically mg."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Use mg − T = ma, TR = Iα, and a = Rα. Eliminating T and α gives a = 10/[1 + 0.020/(0.10²)] = 10/3 m/s²."
+    },
+    {
+      "id": "u5q23",
+      "topic": "5.6",
+      "prompt": "A graph of applied torque vertically versus angular acceleration horizontally has slope 0.080 kg·m² and positive intercept 0.020 N·m. The rotor turns in one sense and bearing friction is approximately constant. What does the intercept represent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The net torque when α = 0",
+          "feedback": "Net torque is zero when α = 0; the applied torque balances the opposing torque."
+        },
+        {
+          "id": "b",
+          "text": "The angular acceleration at zero applied torque",
+          "feedback": "A vertical intercept is a torque value; coasting acceleration is the horizontal intercept."
+        },
+        {
+          "id": "c",
+          "text": "The magnitude of the opposing bearing torque",
+          "feedback": "Correct: τapplied = Iα + τf."
+        },
+        {
+          "id": "d",
+          "text": "The rotor’s inertia",
+          "feedback": "The slope, not intercept, has inertia units and represents I."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Rearranging τapplied − τf = Iα shows the vertical intercept equals τf. It is not net torque, because net torque vanishes at α = 0."
+    },
+    {
+      "id": "u5q24",
+      "topic": "5.6",
+      "prompt": "A rigid rotor starts from rest with I = 0.20 kg·m². A constant net torque of 0.60 N·m acts for 2.0 s. What angular displacement occurs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 rad",
+          "feedback": "This omits the factor ½ for acceleration from rest."
+        },
+        {
+          "id": "b",
+          "text": "3.0 rad",
+          "feedback": "3.0 is α in rad/s², not the displacement after 2 s."
+        },
+        {
+          "id": "c",
+          "text": "1.5 rad",
+          "feedback": "Use the full Δθ = ½αt²; this value does not follow the stated interval."
+        },
+        {
+          "id": "d",
+          "text": "6.0 rad",
+          "feedback": "Correct: α = 3.0 rad/s² and Δθ = ½(3.0)(2.0²)."
+        }
+      ],
+      "correct": "d",
+      "explanation": "The constant net torque and fixed I give α = 0.60/0.20 = 3.0 rad/s². Starting from rest, Δθ = ½αt² = 6.0 rad."
+    },
+    {
+      "id": "u5q25",
+      "topic": "5.4",
+      "prompt": "A body has known inertia about an axis that does not pass through its center of mass. A student wants the inertia about a different parallel axis. Which method is valid in general?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiply the first inertia by the ratio of distances from the CM.",
+          "feedback": "The axis shift is additive in squared distance, not a simple distance ratio."
+        },
+        {
+          "id": "b",
+          "text": "Use the original inertia because parallel axes have equal inertia.",
+          "feedback": "Parallel displacement generally changes inertia."
+        },
+        {
+          "id": "c",
+          "text": "First recover Icm using the first axis’s distance from the CM, then add Md² for the target axis.",
+          "feedback": "Correct: the parallel-axis theorem must use the center-of-mass reference."
+        },
+        {
+          "id": "d",
+          "text": "Always add M times the squared separation of the two arbitrary axes to the first inertia.",
+          "feedback": "This incorrectly treats the first arbitrary axis as a CM axis."
+        }
+      ],
+      "correct": "c",
+      "explanation": "If I1 = Icm + Md1², then Icm = I1 − Md1² and I2 = Icm + Md2². Thus I2 = I1 + M(d2² − d1²), which is not generally I1 plus M times the squared separation between the arbitrary axes."
+    }
+  ],
+  "diagnosticIds": [
+    "u5q2",
+    "u5q3",
+    "u5q5",
+    "u5q7",
+    "u5q10",
+    "u5q14",
+    "u5q17",
+    "u5q18",
+    "u5q22",
+    "u5q25"
+  ],
+  "reference": [
+    {
+      "label": "Units and conversion",
+      "expression": "1 revolution = 2π rad; ω in rad/s; α in rad/s²; τ in N·m; I in kg·m²",
+      "conditions": "Use radians in the angular–linear relations."
+    },
+    {
+      "label": "Angular kinematics",
+      "expression": "ωf = ωi + αt; Δθ = ωit + ½αt²; ωf² = ωi² + 2αΔθ",
+      "conditions": "Constant α; consistent signs; t is elapsed time."
+    },
+    {
+      "label": "Graph relationships",
+      "expression": "Slope of θ–t → ω; slope of ω–t → α; area under ω–t → Δθ; area under α–t → Δω",
+      "conditions": "Areas are signed; slope refers to local behavior or an interval average as specified."
+    },
+    {
+      "label": "Angular and linear motion",
+      "expression": "s = rΔθ; v = r|ω|; at = r|α|; ac = rω²",
+      "conditions": "Fixed radius; at is tangential and ac inward."
+    },
+    {
+      "label": "Torque",
+      "expression": "|τ| = rF sin φ = Fℓ; τnet = Στ",
+      "conditions": "φ measured from radius to force; same axis for every contribution."
+    },
+    {
+      "label": "Inertia",
+      "expression": "I = Σmᵢrᵢ²; Iparallel = Icm + Md²",
+      "conditions": "Point masses for the sum; parallel axes with CM reference for the shift."
+    },
+    {
+      "label": "Equilibrium",
+      "expression": "ΣF = 0 and Στ = 0",
+      "conditions": "Together give translational and rotational equilibrium; rest additionally requires zero initial velocities."
+    },
+    {
+      "label": "Rotational dynamics",
+      "expression": "Στ = Iα",
+      "conditions": "Rigid body with constant I about a fixed axis, or standard planar rotation about CM."
+    },
+    {
+      "label": "No-slip string constraint",
+      "expression": "a = Rα; v = Rω in compatible signed coordinates",
+      "conditions": "Taut string, fixed hub radius, no slipping; use separate dynamics equations for connected bodies."
+    }
+  ],
+  "sourceNotes": [
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf",
+      "note": "Current official CED checked September 8, 2026. Topic numbers/titles and objective IDs 5.1.A, 5.2.A, 5.3.A–B, 5.4.A–B, 5.5.A, and 5.6.A establish coverage. Boundaries: one-plane rotation; no three-dimensional torque-direction treatment; discrete inertia calculations use at most five objects in 2-D; extended-body formulas supplied; parallel-axis theorem included. Teaching prose, examples, data, and questions here are original."
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/courses/ap-physics-1",
+      "note": "Official course page verifies Unit 5 multiple-choice weighting of 10–15%."
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/courses/ap-physics-1/exam",
+      "note": "Official May 2027 format checked: 42 multiple-choice questions in 85 minutes and four free-response questions in 95 minutes, each section worth 50%. The four practice FRQ types follow the announced categories; these are original instructional exercises, not official exam questions or scoring standards."
+    }
+  ]
+}

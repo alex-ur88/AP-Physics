@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">VectorLab arrow</title>
+  <rect width="64" height="64" rx="18" fill="#10243e"/>
+  <path d="M15 33h30M35 22l11 11-11 11" fill="none" stroke="#f0b429" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

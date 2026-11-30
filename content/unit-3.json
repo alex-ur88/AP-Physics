@@ -1,0 +1,1599 @@
+{
+  "number": 3,
+  "title": "Work, Energy, and Power",
+  "weight": "18–23%",
+  "bridge": "In Unit 2 you used forces to predict acceleration at an instant. Multiplying the component of a force along a displacement connects those interactions to changes in motion across a distance. Energy methods often connect a starting state and an ending state without finding the time or the acceleration along the entire path.",
+  "overview": "Energy is a way to keep track of change. Begin every problem by naming the system and the initial and final states. Then identify kinetic and potential energy inside that system and transfers through its boundary. Mechanical energy can become thermal energy or sound, but total energy is still accounted for. This chapter focuses on translation; rotational kinetic energy comes later. Numerical near-Earth examples use g≈10 m/s² unless another value is given.",
+  "prerequisites": [
+    "Use K=½mv² algebra, square roots, and consistent SI units.",
+    "Identify forces and resolve the component parallel to motion.",
+    "Find signed areas of rectangles, triangles, and trapezoids on a graph.",
+    "Choose a system boundary and distinguish internal from external interactions.",
+    "Recognize when g is approximately constant and when r is a planet-centered distance."
+  ],
+  "goals": [
+    "Distinguish kinetic energy, potential energy, and work.",
+    "Calculate work from a force component or a force–position graph.",
+    "Explain how system choice changes energy accounting without changing the physical prediction.",
+    "Apply gravitational and elastic potential-energy models within their conditions.",
+    "Compare mechanical-energy changes with dissipation and external work.",
+    "Interpret power as a rate and plan measurements that test an energy model."
+  ],
+  "topics": [
+    {
+      "id": "3.1",
+      "title": "Translational Kinetic Energy",
+      "minutes": 40,
+      "objectives": [
+        "Calculate kinetic energy and predict its scaling with mass and speed.",
+        "Explain why kinetic energy depends on reference frame but not the sign of velocity."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the energy model",
+          "paragraphs": [
+            "Translational kinetic energy measures the energy associated with an object’s overall motion in a specified frame. The expression K=½mv² contains speed squared, so K is nonnegative for an object of positive mass. Reversing velocity without changing speed does not change K. This is a scalar quantity: it has magnitude but no direction. An energy value alone cannot tell you whether a cart moves left or right.",
+            "Mass enters linearly and speed enters quadratically. Doubling mass at fixed speed doubles K; doubling speed at fixed mass quadruples it. To compare cases efficiently, form a ratio K2/K1=(m2/m1)(v2/v1)² before inserting values. When total kinetic energy is known, solve for speed using v=√(2K/m); do not forget the square root. The unit joule is kg·m²/s².",
+            "Velocity is measured relative to a frame, so kinetic energy is too. A suitcase sitting inside a steadily moving train has zero translational K in the train frame but nonzero K in the ground frame. This is not a contradiction: observers consistently use different velocities. For several independently moving objects, add their individual kinetic energies; replacing all their velocities with center-of-mass velocity discards energy associated with their relative motion.",
+            "Graphs make the square visible. A K-versus-speed graph is an upward curve through the origin, whereas K versus v² is a straight line with slope m/2. A graph of K versus signed velocity is symmetric about v=0. These distinctions help you design a test and avoid mistaking a curved physical relationship for poor experimental data."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Translational kinetic energy",
+          "expression": "K = ½mv²",
+          "conditions": "v is speed in the specified frame; object translation only."
+        },
+        {
+          "label": "Change in kinetic energy",
+          "expression": "ΔK = ½m(vf²−vi²)",
+          "conditions": "Same object with constant mass; can be negative even though each K is nonnegative."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Translational Kinetic Energy",
+        "headers": [
+          "Velocity of a 2 kg cart",
+          "Kinetic energy",
+          "Interpretation"
+        ],
+        "rows": [
+          [
+            "−4 m/s",
+            "16 J",
+            "Moving left"
+          ],
+          [
+            "−2 m/s",
+            "4 J",
+            "Moving left more slowly"
+          ],
+          [
+            "+2 m/s",
+            "4 J",
+            "Same K as −2 m/s"
+          ],
+          [
+            "+4 m/s",
+            "16 J",
+            "Twice the speed gives four times K"
+          ]
+        ],
+        "interpretation": "The table’s symmetry in velocity sign shows why energy cannot encode direction. Its changing increments show the quadratic dependence."
+      },
+      "worked": {
+        "title": "Define the system → account for energy",
+        "prompt": "A 2 kg cart moves at +6 m/s in the ground frame. A second observer moves at +2 m/s relative to the ground. Find the cart’s kinetic energy in each frame and its change in ground-frame kinetic energy if it slows to +3 m/s.",
+        "steps": [
+          {
+            "label": "Choose the model",
+            "text": "Use velocities measured in the same frame for each energy calculation. The moving observer measures v′=6−2=4 m/s."
+          },
+          {
+            "label": "Write the relationship",
+            "text": "Ground-frame K=½(2)(6²)=36 J. Moving-frame K′=½(2)(4²)=16 J."
+          },
+          {
+            "label": "Calculate",
+            "text": "The final ground-frame energy is ½(2)(3²)=9 J, so ΔK=9−36=−27 J."
+          }
+        ],
+        "answer": "Initial K is 36 J in the ground frame and 16 J in the moving frame; the stated ground-frame change is −27 J.",
+        "check": "Halving speed reduces kinetic energy to one quarter: 9/36=1/4."
+      },
+      "misconception": {
+        "claim": "Negative velocity means negative kinetic energy.",
+        "correction": "Squaring velocity makes K nonnegative. A negative ΔK means energy decreased, not that the final K is negative."
+      },
+      "checkpoint": {
+        "prompt": "Predict: two objects have the same K, but one has four times the mass. How do their speeds compare?",
+        "answer": "The heavier object has half the speed.",
+        "reasoning": "With equal K, v is proportional to 1/√m, so vheavy/vlight=1/√4=1/2."
+      },
+      "takeaways": [
+        "K is scalar and nonnegative.",
+        "Speed changes have a squared effect on K.",
+        "State the reference frame when comparing energies."
+      ],
+      "ced": [
+        "3.1.A"
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "Work",
+      "minutes": 40,
+      "objectives": [
+        "Calculate signed work from a constant force or a force–position graph.",
+        "Apply the work–energy theorem while distinguishing a single force’s work from net work."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the energy model",
+          "paragraphs": [
+            "Work is energy transferred through a force acting over a displacement of its point of application. For constant force, W=FΔr cosθ, where θ is the angle between force and displacement. A forward component gives positive work, an opposing component gives negative work, and a perpendicular force gives zero work. A force can therefore be large and still do no work. Holding a stationary bag does zero mechanical work on the bag because its displacement is zero.",
+            "For an object modeled as a translating particle, net work from all forces equals its change in kinetic energy. Count every force’s work or use the net force, but do not mix these methods and count a contribution twice. A pull may do positive work while friction does negative work. Only their sum determines ΔK. For a changing force, a force-component-versus-position graph supplies work through its signed area; area below the axis is negative.",
+            "Conservative forces, such as ideal spring forces and gravity, do work that depends only on the endpoints. Returning to the same configuration gives zero net work from that conservative interaction over the complete trip. Their energy changes can instead be represented by potential energy. Friction and air resistance generally depend on the route, and sliding over a longer rough path typically dissipates more mechanical energy.",
+            "Be careful with extended systems. The displacement of a force’s contact point need not equal displacement of the center of mass when a system deforms or rotates. A simple Wnet=ΔKtranslation treatment assumes the object model fits the process. In this unit, use explicit energy accounting when deformation changes spring energy or internal energy; later units add rotation. Dissipation can appear as thermal energy or sound, but quantitative heat-transfer models are outside this chapter’s scope."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Constant-force work",
+          "expression": "W = FΔr cosθ = Fparallel Δr",
+          "conditions": "Force is constant and Δr is displacement of its point of application."
+        },
+        {
+          "label": "Work–energy theorem",
+          "expression": "Wnet = ΔK = ½m(vf²−vi²)",
+          "conditions": "Particle or purely translating rigid-object model; count work of all forces."
+        },
+        {
+          "label": "Work from a graph",
+          "expression": "W = signed area under Fparallel versus position",
+          "conditions": "Add geometrical areas algebraically; graph force component along the displacement."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Work",
+        "headers": [
+          "Position interval",
+          "Force parallel to motion",
+          "Work"
+        ],
+        "rows": [
+          [
+            "0–2 m",
+            "Linear rise from 0 to 8 N",
+            "+8 J"
+          ],
+          [
+            "2–5 m",
+            "Constant −2 N",
+            "−6 J"
+          ],
+          [
+            "0–5 m",
+            "Combined regions",
+            "+2 J"
+          ]
+        ],
+        "interpretation": "The positive triangular area is ½(2 m)(8 N)=8 J. Subtract the 6 J negative rectangle; the total area, not the final force, sets ΔK."
+      },
+      "worked": {
+        "title": "Define the system → account for energy",
+        "prompt": "A 1 kg cart enters x=0 at 2 m/s. The net force along its rightward motion rises linearly from 0 N at x=0 to +8 N at x=2 m, then is −2 N from x=2 to x=5 m. Find its speed at x=5 m.",
+        "steps": [
+          {
+            "label": "Choose the model",
+            "text": "Use the cart as a particle model. Initial K=½(1)(2²)=2 J."
+          },
+          {
+            "label": "Write the relationship",
+            "text": "The triangular positive work is 8 J; the negative rectangular work is −6 J. Thus Wnet=+2 J."
+          },
+          {
+            "label": "Calculate",
+            "text": "Kf=Ki+Wnet=4 J. Solve ½(1)vf²=4 to obtain vf=√8≈2.83 m/s right."
+          }
+        ],
+        "answer": "Final speed approximately 2.83 m/s.",
+        "check": "At x=2 m the cart has 10 J, so the following 6 J loss does not stop it before x=5 m."
+      },
+      "misconception": {
+        "claim": "Work is force multiplied by elapsed time.",
+        "correction": "Force times time is impulse. Work uses displacement and has units N·m=J."
+      },
+      "checkpoint": {
+        "prompt": "Predict: a force remains perpendicular to a particle’s velocity throughout a turn. Does it change the particle’s speed?",
+        "answer": "No.",
+        "reasoning": "Its instantaneous work is zero along each small displacement, so it does not change K."
+      },
+      "takeaways": [
+        "Work depends on the force component along displacement.",
+        "Signed area on an F–position graph gives work.",
+        "Net work, not one selected force’s work, equals ΔK."
+      ],
+      "ced": [
+        "3.2.A"
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "Potential Energy",
+      "minutes": 40,
+      "objectives": [
+        "Associate potential energy with interacting parts of a system.",
+        "Use elastic, near-surface gravitational, and general gravitational potential energy consistently."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the energy model",
+          "paragraphs": [
+            "Potential energy belongs to a configuration of interacting parts. A raised object and Earth have gravitational potential energy; a compressed spring and attached object can store elastic potential energy. Calling it the object’s potential energy is convenient shorthand, but your energy equation should include the interaction partner in the system. Changing the configuration can convert potential energy into kinetic energy even while no energy crosses the system boundary.",
+            "The zero of potential energy is a chosen reference. Near Earth, setting Ug=0 at a convenient height gives Ug=mgy, and changing the reference adds the same constant to all states. Predictions depend on ΔUg=mgΔy, not that arbitrary constant. This approximation requires nearly uniform g over the height range. For an ideal spring, Us=½kx² with x measured from relaxed length, so equal compression and extension have equal stored energy.",
+            "For separated spherical masses, use Ug=−GmM/r with zero at infinite separation. The negative sign means a bound pair has less potential energy than the infinitely separated configuration. Increasing r makes Ug less negative, which is an increase: external energy is needed to separate the masses slowly. The dependence is inverse distance, distinct from the inverse-square gravitational force. Do not extend mgy to planetary-scale distances with a fixed g.",
+            "With multiple conservative interactions, add each interaction’s potential energy once. For a mass between two springs, include the energy of each spring. For three gravitating masses, include the three distinct pairs, not six duplicated pairs. A potential-energy-versus-position graph also gives qualitative force direction: the conservative force points toward decreasing U, and a flat region means no force component in that direction. Actual motion can still be toward increasing U while the object slows; force direction is not velocity direction."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Near-surface gravity",
+          "expression": "ΔUg = mgΔy",
+          "conditions": "g nearly constant; y is upward; include object and planet in the system."
+        },
+        {
+          "label": "Ideal spring energy",
+          "expression": "Us = ½kx²",
+          "conditions": "x is deformation from relaxed length; U=0 chosen at x=0."
+        },
+        {
+          "label": "General gravitational energy",
+          "expression": "Ug = −GmM/r",
+          "conditions": "Point or spherical masses; r is center separation; zero at infinity."
+        },
+        {
+          "label": "Conservative work",
+          "expression": "Wconservative = −ΔU",
+          "conditions": "The same interaction must not be counted again as both work and potential-energy change."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Potential Energy",
+        "headers": [
+          "Configuration change",
+          "Potential-energy change",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Raise 2 kg by 3 m, g≈10 m/s²",
+            "+60 J",
+            "Object–Earth configuration stores more energy"
+          ],
+          [
+            "Double spring deformation x to 2x",
+            "Us becomes 4Us",
+            "Quadratic deformation dependence"
+          ],
+          [
+            "Increase gravitational separation r to 2r",
+            "Ug changes from −A to −A/2",
+            "Potential energy increases by A/2"
+          ]
+        ],
+        "interpretation": "Signs refer to changes, not merely whether a value is positive. Moving from −A to −A/2 raises potential energy."
+      },
+      "worked": {
+        "title": "Define the system → account for energy",
+        "prompt": "An ideal spring has k=100 N/m and compression 0.20 m. It launches a 0.50 kg object vertically upward from y=0. Find the initial spring energy and the increase in gravitational energy if the object rises 0.30 m. Use g≈10 m/s²; do not yet assume all spring energy has become gravity.",
+        "steps": [
+          {
+            "label": "Choose the model",
+            "text": "Include spring, object, and Earth. Set Us=0 at relaxed spring length and Ug=0 at y=0."
+          },
+          {
+            "label": "Write the relationship",
+            "text": "Initial Us=½(100)(0.20²)=2.0 J."
+          },
+          {
+            "label": "Calculate",
+            "text": "The rise gives ΔUg=(0.50)(10)(0.30)=1.5 J. If the spring is relaxed and no energy is lost at that height, the remaining 0.50 J is kinetic energy."
+          }
+        ],
+        "answer": "Initial elastic energy 2.0 J; gravitational increase 1.5 J.",
+        "check": "Spring energy scales with compression squared; 0.20²=0.040 m². Gravitational energy is linear in the stated height change."
+      },
+      "misconception": {
+        "claim": "Potential energy must always be positive.",
+        "correction": "Its zero is conventional. General gravitational energy is negative when zero is chosen at infinite separation."
+      },
+      "checkpoint": {
+        "prompt": "Predict: change the height reference so every Ug increases by 50 J. Does a predicted speed change?",
+        "answer": "No.",
+        "reasoning": "The same constant appears in initial and final energies and cancels from the difference."
+      },
+      "takeaways": [
+        "Potential energy describes an interaction within a chosen system.",
+        "Only potential-energy differences affect the prediction.",
+        "Use mgy locally and −GmM/r when separation changes substantially."
+      ],
+      "ced": [
+        "3.3.A"
+      ]
+    },
+    {
+      "id": "3.4",
+      "title": "Conservation of Energy",
+      "minutes": 40,
+      "objectives": [
+        "Construct a consistent energy account for a defined system.",
+        "Distinguish total energy conservation from conservation of mechanical energy."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the energy model",
+          "paragraphs": [
+            "An energy account begins with a boundary and two states. List the energy stores that exist in each state: translational K, gravitational Ug, and elastic Us in this unit. Then identify energy transferred by external work and any mechanical energy converted to thermal energy or sound. A useful equation is Ki+Ui+Wexternal=Kf+Uf+Ediss, where Ediss is a nonnegative amount lost from the tracked mechanical stores. State what Ediss represents rather than treating it as missing energy.",
+            "Mechanical energy K+U remains constant when the chosen system has no net mechanical-energy input or output and no conversion to untracked nonmechanical forms. Total energy is conserved more generally. For a sliding block plus rough surface, friction can be internal and raise internal energy while mechanical energy decreases. If the surface is excluded, friction appears as an external interaction in an object-based account. Both system choices should predict the same final motion if used consistently.",
+            "Conservative interactions can be represented as either force work or potential-energy changes. With Earth inside the system, use ΔUg; with Earth outside, use gravitational work on the object. Do not include both for the same fall. An energy bar chart makes this accounting visible: choose one unit per bar segment, show initial and final stores, and include a transfer column for boundary work. The difference between totals must match the transfer, not be silently discarded.",
+            "Energy equations often give speed at a position without knowing travel time. They do not by themselves tell direction, contact force, or whether a proposed path is dynamically possible. A loop problem, for example, needs a radial force condition in addition to energy. After computing v², check it is nonnegative and that supports or strings can supply the inferred forces. A mathematically valid energy number is not enough if the object would leave the track first.",
+            "Keep the friction account consistent with the boundary. With block, track, and Earth inside the system, friction converts mechanical energy to thermal energy: Ki + Ui = Kf + Uf + ΔEthermal. In a particle work–energy model for the block, use Wfriction = −fkL as part of the net work and do not subtract fkL a second time. The same loss must appear only once in an energy balance."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Mechanical-energy account",
+          "expression": "Ki + Ui + Wexternal = Kf + Uf + Ediss",
+          "conditions": "No other energy input; Ediss≥0 represents the stated mechanical-energy conversion; avoid double counting work and U. Do not count the same frictional loss twice: if its negative work is included in Wexternal, omit Ediss for that interaction. With the track inside the system, use its thermal-energy increase instead of external friction work."
+        },
+        {
+          "label": "Conservative isolated case",
+          "expression": "Ki + Ui = Kf + Uf",
+          "conditions": "No external work and no mechanical-energy dissipation for the chosen system."
+        },
+        {
+          "label": "Sliding dissipation model",
+          "expression": "Ediss = fk L",
+          "conditions": "Constant kinetic friction over relative sliding distance L; use a model in which this accounts for the mechanical loss."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Conservation of Energy",
+        "headers": [
+          "State or transfer",
+          "K",
+          "Ug",
+          "Us",
+          "Nonmechanical increase"
+        ],
+        "rows": [
+          [
+            "Initially",
+            "0 J",
+            "6 J",
+            "0 J",
+            "0 J"
+          ],
+          [
+            "After 2 J dissipated, before spring",
+            "4 J",
+            "0 J",
+            "0 J",
+            "2 J"
+          ],
+          [
+            "At maximum horizontal compression",
+            "0 J",
+            "0 J",
+            "4 J",
+            "2 J"
+          ]
+        ],
+        "interpretation": "Each row totals 6 J when the nonmechanical increase is included. At maximum compression the object is instantaneously at rest, not necessarily in force equilibrium."
+      },
+      "worked": {
+        "title": "Define the system → account for energy",
+        "prompt": "A 1 kg block starts from rest 0.60 m above a horizontal track. It slides down a smooth ramp, crosses a rough section that dissipates 2.0 J, then compresses a k=200 N/m spring on a frictionless horizontal section. Use g≈10 m/s². Find speed just after the rough section and maximum compression.",
+        "steps": [
+          {
+            "label": "Choose the model",
+            "text": "Choose block, Earth, track, and spring so gravitational and elastic energies and the thermal increase are inside the account. Initial energy is mgh=(1)(10)(0.60)=6.0 J."
+          },
+          {
+            "label": "Write the relationship",
+            "text": "After 2.0 J becomes thermal energy, K=4.0 J. From ½mv²=4.0, v=√8≈2.83 m/s."
+          },
+          {
+            "label": "Calculate",
+            "text": "The later section is frictionless. At maximum compression K=0 and ½kxmax²=4.0, so xmax=√(8/200)=0.20 m."
+          }
+        ],
+        "answer": "Speed about 2.83 m/s; maximum compression 0.20 m.",
+        "check": "Final spring energy 4 J plus thermal increase 2 J equals initial gravitational energy 6 J."
+      },
+      "misconception": {
+        "claim": "Energy is not conserved when friction acts.",
+        "correction": "Mechanical energy can decrease, but the transferred energy becomes thermal energy, sound, or other accounted forms."
+      },
+      "checkpoint": {
+        "prompt": "Predict: double the spring constant while leaving the approach unchanged. What happens to maximum compression?",
+        "answer": "It decreases by a factor of √2.",
+        "reasoning": "The available energy stays 4 J, and xmax=√(2E/k), so xmax∝1/√k."
+      },
+      "takeaways": [
+        "Name the system and the two states first.",
+        "Track dissipation explicitly instead of losing energy.",
+        "Energy determines speed; force analysis may still be needed for the path."
+      ],
+      "ced": [
+        "3.4.A",
+        "3.4.B",
+        "3.4.C"
+      ]
+    },
+    {
+      "id": "3.5",
+      "title": "Power",
+      "minutes": 40,
+      "objectives": [
+        "Calculate average and instantaneous power with the appropriate interval.",
+        "Connect force, speed, and energy-rate graphs."
+      ],
+      "explanations": [
+        {
+          "heading": "Build the energy model",
+          "paragraphs": [
+            "Power measures how rapidly energy is transferred or converted. Average power is ΔE/Δt over a stated interval, or W/Δt when the transfer is mechanical work. The same work done in half the time requires twice the average power. A joule is an amount of energy; a watt is one joule per second. A high-power motor does not necessarily perform more total work if it operates for less time.",
+            "For a force acting on a moving object, instantaneous mechanical power is P=F⃗·v⃗=Fv cosθ. The parallel force component and velocity must be measured at the same instant. At constant upward speed, a lifting force equal to mg delivers power mgv. If that force remains constant while speed changes, power changes with speed. A constant force is therefore not generally a constant-power process.",
+            "A graph of cumulative work or transferred energy versus time has slope power. Its secant slope over a finite interval gives average power; a steeper local slope indicates greater instantaneous power. Conversely, area under a power–time graph gives transferred energy. A positive force power adds energy to the receiving mechanical system, while negative power removes it. Always say whether the plotted power belongs to a particular force or to the net force.",
+            "For a constant-power drive moving in the force direction, F=P/v for nonzero v. As speed increases, the available force decreases under that idealization. At exactly zero speed the formula cannot supply a realistic infinite force: a real motor has a force or torque limit, and a stated constant-power model applies only over an operating range. When comparing machines, state whether you mean their useful output or supplied energy rate; these need not be equal if some energy becomes thermal energy."
+          ],
+          "bullets": []
+        }
+      ],
+      "equations": [
+        {
+          "label": "Average power",
+          "expression": "Pavg = ΔE/Δt = W/Δt for work transfer",
+          "conditions": "Use energy or work accumulated during exactly the stated time interval."
+        },
+        {
+          "label": "Instantaneous force power",
+          "expression": "P = Fv cosθ",
+          "conditions": "Force and velocity are simultaneous values; θ is their angle."
+        },
+        {
+          "label": "Power graph",
+          "expression": "ΔE = signed area under P versus t",
+          "conditions": "The chosen power must represent the relevant transfer or conversion."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Read the model: Power",
+        "headers": [
+          "Lifting case",
+          "Mass",
+          "Rise",
+          "Time",
+          "Useful average power, g≈10 m/s²"
+        ],
+        "rows": [
+          [
+            "A",
+            "10 kg",
+            "2 m",
+            "4 s",
+            "50 W"
+          ],
+          [
+            "B",
+            "10 kg",
+            "2 m",
+            "2 s",
+            "100 W"
+          ],
+          [
+            "C",
+            "20 kg",
+            "2 m",
+            "4 s",
+            "100 W"
+          ]
+        ],
+        "interpretation": "A and B do the same 200 J of work at different rates. A and C take the same time but transfer different amounts of energy."
+      },
+      "worked": {
+        "title": "Define the system → account for energy",
+        "prompt": "A motor lifts a 20 kg load upward at a constant 0.50 m/s for 6.0 s. Neglect resistance and use g≈10 m/s². Find the lifting force, useful power, and energy transferred.",
+        "steps": [
+          {
+            "label": "Choose the model",
+            "text": "Select the load. Constant speed means a=0, so the upward lifting force equals mg=200 N."
+          },
+          {
+            "label": "Write the relationship",
+            "text": "Force and velocity point together: P=Fv=(200)(0.50)=100 W."
+          },
+          {
+            "label": "Calculate",
+            "text": "Over 6.0 s the work is PΔt=600 J. Independently, the rise is vΔt=3.0 m, so mgh=(20)(10)(3)=600 J."
+          }
+        ],
+        "answer": "Lifting force 200 N; useful power 100 W; work 600 J.",
+        "check": "N·m/s is J/s=W, and the work equals the increase in gravitational potential energy."
+      },
+      "misconception": {
+        "claim": "More power always means more total work.",
+        "correction": "Total work depends on both power and duration. Equal work can be transferred at different rates."
+      },
+      "checkpoint": {
+        "prompt": "Predict: the same load rises twice as fast at a new constant speed. What changes?",
+        "answer": "The lifting force stays mg and useful power doubles.",
+        "reasoning": "No acceleration means the force still balances weight. P=mgv doubles with v."
+      },
+      "takeaways": [
+        "Power is an energy rate, not an energy amount.",
+        "P=Fv cosθ uses simultaneous force and velocity.",
+        "Energy is the area under a power–time graph."
+      ],
+      "ced": [
+        "3.5.A"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "u3q1",
+      "topic": "3.1",
+      "prompt": "A 3 kg cart moves at −4 m/s. Its translational kinetic energy is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "24 J",
+          "feedback": "Correct: kinetic energy uses speed squared and is nonnegative."
+        },
+        {
+          "id": "b",
+          "text": "12 J",
+          "feedback": "This is the magnitude of mv, not ½mv²."
+        },
+        {
+          "id": "c",
+          "text": "48 J",
+          "feedback": "The factor of one half is required."
+        },
+        {
+          "id": "d",
+          "text": "−24 J",
+          "feedback": "A negative velocity does not make kinetic energy negative."
+        }
+      ],
+      "correct": "a",
+      "explanation": "K=½(3)(−4)²=24 J. The energy does not encode the cart’s leftward direction."
+    },
+    {
+      "id": "u3q2",
+      "topic": "3.1",
+      "prompt": "A cart’s mass doubles and its speed triples. Its kinetic energy changes by what factor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6",
+          "feedback": "Speed contributes quadratically, not linearly."
+        },
+        {
+          "id": "b",
+          "text": "9",
+          "feedback": "This omits the doubled mass."
+        },
+        {
+          "id": "c",
+          "text": "12",
+          "feedback": "The velocity ratio must be squared, giving 9."
+        },
+        {
+          "id": "d",
+          "text": "18",
+          "feedback": "Correct: combine a factor of 2 in mass with 3² in speed."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Knew/Kold=(2)(3²)=18."
+    },
+    {
+      "id": "u3q3",
+      "topic": "3.1",
+      "prompt": "Two carts have the same kinetic energy. Cart B has four times cart A’s mass. What is vB/vA?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4",
+          "feedback": "This reverses and overstates the mass dependence."
+        },
+        {
+          "id": "b",
+          "text": "1/4",
+          "feedback": "That would follow from equal momentum, not equal kinetic energy."
+        },
+        {
+          "id": "c",
+          "text": "2",
+          "feedback": "The heavier cart must be slower at equal K."
+        },
+        {
+          "id": "d",
+          "text": "1/2",
+          "feedback": "Correct: equal K implies speed scales as inverse square root of mass."
+        }
+      ],
+      "correct": "d",
+      "explanation": "½mAvA²=½(4mA)vB² gives vA²=4vB² and vB/vA=1/2."
+    },
+    {
+      "id": "u3q4",
+      "topic": "3.1",
+      "prompt": "A 2 kg bag is at rest inside a train moving at 5 m/s relative to the ground. Its kinetic energies in the train and ground frames are respectively:",
+      "options": [
+        {
+          "id": "a",
+          "text": "25 J and 25 J",
+          "feedback": "The bag has zero velocity relative to the train."
+        },
+        {
+          "id": "b",
+          "text": "25 J and 0 J",
+          "feedback": "This swaps the two frames."
+        },
+        {
+          "id": "c",
+          "text": "0 J and 25 J",
+          "feedback": "Correct: each frame uses its own measured velocity."
+        },
+        {
+          "id": "d",
+          "text": "0 J and 10 J",
+          "feedback": "10 is the ground-frame momentum magnitude, not kinetic energy."
+        }
+      ],
+      "correct": "c",
+      "explanation": "In the train frame v=0. In the ground frame K=½(2)(5²)=25 J."
+    },
+    {
+      "id": "u3q5",
+      "topic": "3.1",
+      "prompt": "For one object, which graph is a straight line through the origin whose slope is half its mass?",
+      "options": [
+        {
+          "id": "a",
+          "text": "K versus v²",
+          "feedback": "Correct: K=(m/2)v² is linear in v²."
+        },
+        {
+          "id": "b",
+          "text": "v versus K",
+          "feedback": "Speed is proportional to √K."
+        },
+        {
+          "id": "c",
+          "text": "K versus 1/v",
+          "feedback": "This variable does not linearize the equation."
+        },
+        {
+          "id": "d",
+          "text": "K versus v",
+          "feedback": "K is quadratic in speed."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Treat v² as the horizontal variable. Its coefficient in K=½mv² is m/2, with units kg."
+    },
+    {
+      "id": "u3q6",
+      "topic": "3.2",
+      "prompt": "A 10 N force acts at 60° above a horizontal displacement of 3 m. What work does this force do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15 J",
+          "feedback": "Correct: use the component parallel to displacement."
+        },
+        {
+          "id": "b",
+          "text": "26 J",
+          "feedback": "Using sine selects the perpendicular component for this stated angle."
+        },
+        {
+          "id": "c",
+          "text": "0 J",
+          "feedback": "The force has a nonzero horizontal component."
+        },
+        {
+          "id": "d",
+          "text": "30 J",
+          "feedback": "That assumes the force is parallel to displacement."
+        }
+      ],
+      "correct": "a",
+      "explanation": "W=FΔx cos60°=(10)(3)(0.5)=15 J."
+    },
+    {
+      "id": "u3q7",
+      "topic": "3.2",
+      "prompt": "A satellite moves in a circular orbit at constant speed. What work does gravity do over a quarter orbit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 J",
+          "feedback": "Correct: gravity is perpendicular to motion throughout the circular path."
+        },
+        {
+          "id": "b",
+          "text": "Negative work because gravity points inward",
+          "feedback": "Work sign depends on force relative to displacement, not inward versus outward alone."
+        },
+        {
+          "id": "c",
+          "text": "An unknown nonzero amount because mass is missing",
+          "feedback": "The perpendicular geometry makes work zero regardless of mass."
+        },
+        {
+          "id": "d",
+          "text": "Positive work because gravity causes motion",
+          "feedback": "Changing velocity direction need not change kinetic energy."
+        }
+      ],
+      "correct": "a",
+      "explanation": "The gravitational force is radial while displacement is tangential at every instant. Thus Wg=0 and K remains constant."
+    },
+    {
+      "id": "u3q8",
+      "topic": "3.2",
+      "prompt": "A net force is constant at +6 N from x=0 to 2 m and −2 N from x=2 to 5 m. A cart travels through both intervals to the right. The net work is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 J",
+          "feedback": "This ignores the final negative-force interval."
+        },
+        {
+          "id": "b",
+          "text": "18 J",
+          "feedback": "Areas below the force axis are negative."
+        },
+        {
+          "id": "c",
+          "text": "−6 J",
+          "feedback": "This counts only the final interval."
+        },
+        {
+          "id": "d",
+          "text": "6 J",
+          "feedback": "Correct: 12 J of positive work and −6 J of negative work sum to 6 J."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Wnet=(6)(2)+(−2)(3)=6 J."
+    },
+    {
+      "id": "u3q9",
+      "topic": "3.2",
+      "prompt": "A 2 kg cart slows from 5 m/s to 3 m/s. The net work done on it is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "−16 J",
+          "feedback": "Correct: final kinetic energy is 16 J less than initial."
+        },
+        {
+          "id": "b",
+          "text": "−4 J",
+          "feedback": "Use the difference of squared speeds, not the speed difference alone."
+        },
+        {
+          "id": "c",
+          "text": "−25 J",
+          "feedback": "The cart still has 9 J of final kinetic energy."
+        },
+        {
+          "id": "d",
+          "text": "16 J",
+          "feedback": "Slowing requires negative net work."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Wnet=½(2)(3²−5²)=9−25=−16 J."
+    },
+    {
+      "id": "u3q10",
+      "topic": "3.2",
+      "prompt": "A block slides a distance L on a level rough surface. In a second trial it takes a route of length 2L between the same endpoints, with the same constant friction magnitude. Friction’s work in the second trial is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Twice as negative",
+          "feedback": "Correct: friction work is −fk times path length for this sliding model."
+        },
+        {
+          "id": "b",
+          "text": "Zero because the endpoints are unchanged",
+          "feedback": "That conclusion applies to conservative work on a closed path, not friction."
+        },
+        {
+          "id": "c",
+          "text": "Twice as positive",
+          "feedback": "Friction opposes sliding in both trials."
+        },
+        {
+          "id": "d",
+          "text": "The same",
+          "feedback": "Friction is path-dependent, unlike a conservative force."
+        }
+      ],
+      "correct": "a",
+      "explanation": "For constant kinetic friction on a stationary surface, Wf=−fkL. Doubling the sliding distance doubles the negative work."
+    },
+    {
+      "id": "u3q11",
+      "topic": "3.3",
+      "prompt": "A 2 kg object is raised 0.7 m near Earth. Using g≈10 m/s², the object–Earth gravitational potential-energy change is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 J",
+          "feedback": "This omits the factor of mass."
+        },
+        {
+          "id": "b",
+          "text": "−14 J",
+          "feedback": "Raising the object increases gravitational potential energy."
+        },
+        {
+          "id": "c",
+          "text": "1.4 J",
+          "feedback": "This omits the gravitational field strength."
+        },
+        {
+          "id": "d",
+          "text": "14 J",
+          "feedback": "Correct: ΔUg=mgΔy."
+        }
+      ],
+      "correct": "d",
+      "explanation": "ΔUg=(2)(10)(0.7)=+14 J."
+    },
+    {
+      "id": "u3q12",
+      "topic": "3.3",
+      "prompt": "An ideal spring stores 3 J at deformation x. What energy does it store at deformation −2x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−12 J",
+          "feedback": "Elastic energy is nonnegative with zero at relaxed length."
+        },
+        {
+          "id": "b",
+          "text": "12 J",
+          "feedback": "Correct: the sign disappears on squaring and the magnitude doubles."
+        },
+        {
+          "id": "c",
+          "text": "6 J",
+          "feedback": "Energy scales with deformation squared."
+        },
+        {
+          "id": "d",
+          "text": "3 J",
+          "feedback": "Only reversing x without changing its magnitude would preserve energy."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Us,new/Us,old=(−2x)²/x²=4, so Us,new=12 J."
+    },
+    {
+      "id": "u3q13",
+      "topic": "3.3",
+      "prompt": "Two spherical masses have potential energy −80 J at separation r with zero at infinity. What is their potential energy at 2r?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−40 J",
+          "feedback": "Correct: Ug is proportional to −1/r."
+        },
+        {
+          "id": "b",
+          "text": "+40 J",
+          "feedback": "The energy remains below its zero at infinity."
+        },
+        {
+          "id": "c",
+          "text": "−20 J",
+          "feedback": "That incorrectly uses the inverse-square force dependence for energy."
+        },
+        {
+          "id": "d",
+          "text": "−160 J",
+          "feedback": "Increasing separation makes gravitational energy less negative."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Ug(2r)=−GmM/(2r)=½Ug(r)=−40 J."
+    },
+    {
+      "id": "u3q14",
+      "topic": "3.3",
+      "prompt": "A student changes the zero of gravitational potential energy so both initial and final Ug values increase by 100 J. The speed predicted by a consistent conservation equation:",
+      "options": [
+        {
+          "id": "a",
+          "text": "decreases because potential energy is larger",
+          "feedback": "The differences, not arbitrary absolute values, determine motion."
+        },
+        {
+          "id": "b",
+          "text": "is unchanged",
+          "feedback": "Correct: the constant cancels from the initial–final difference."
+        },
+        {
+          "id": "c",
+          "text": "increases because more energy was added physically",
+          "feedback": "Changing a reference value is not an energy transfer."
+        },
+        {
+          "id": "d",
+          "text": "cannot be predicted without knowing the zero exactly",
+          "feedback": "Any consistent zero yields the same physical prediction."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Adding the same 100 J to both sides of the energy equation cancels. ΔUg and the predicted ΔK remain unchanged."
+    },
+    {
+      "id": "u3q15",
+      "topic": "3.3",
+      "prompt": "Three identical point masses have pair separations r, r, and 2r. Their total gravitational potential energy, with zero at infinite separation, is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "−(3/2)Gm²/r",
+          "feedback": "Two pairs are separated by r, not only one."
+        },
+        {
+          "id": "b",
+          "text": "−Gm²/(4r)",
+          "feedback": "Pair energies must be added; distances are not added into one denominator."
+        },
+        {
+          "id": "c",
+          "text": "−(5/2)Gm²/r",
+          "feedback": "Correct: sum the three distinct pairs once."
+        },
+        {
+          "id": "d",
+          "text": "−5Gm²/r",
+          "feedback": "This counts each pair twice."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Utotal=−Gm²/r−Gm²/r−Gm²/(2r)=−(5/2)Gm²/r."
+    },
+    {
+      "id": "u3q16",
+      "topic": "3.4",
+      "prompt": "A block is released from rest at height 1.8 m above a smooth track bottom. Use g≈10 m/s² and neglect rotational motion. Its speed at the bottom is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "18 m/s",
+          "feedback": "18 is the numerical energy per mass in J/kg, not speed."
+        },
+        {
+          "id": "b",
+          "text": "3 m/s",
+          "feedback": "The factor of 2 from kinetic energy is needed."
+        },
+        {
+          "id": "c",
+          "text": "6 m/s",
+          "feedback": "Correct: mgh=½mv² gives v=√(2gh)."
+        },
+        {
+          "id": "d",
+          "text": "It depends on block mass",
+          "feedback": "Mass cancels in this ideal energy conversion."
+        }
+      ],
+      "correct": "c",
+      "explanation": "v=√[2(10)(1.8)]=√36=6 m/s."
+    },
+    {
+      "id": "u3q17",
+      "topic": "3.4",
+      "prompt": "A system begins with 10 J of mechanical energy. An external agent does +4 J of work, and 3 J is converted from mechanical to thermal energy. Its final mechanical energy is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 J",
+          "feedback": "This ignores the positive external work."
+        },
+        {
+          "id": "b",
+          "text": "11 J",
+          "feedback": "Correct: 10+4−3=11 J."
+        },
+        {
+          "id": "c",
+          "text": "14 J",
+          "feedback": "This ignores the mechanical energy converted to thermal energy."
+        },
+        {
+          "id": "d",
+          "text": "17 J",
+          "feedback": "Thermal conversion reduces the mechanical portion."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Ei+Wexternal=Ef+Ediss gives Ef=10+4−3=11 J."
+    },
+    {
+      "id": "u3q18",
+      "topic": "3.4",
+      "prompt": "A moving block compresses an ideal spring on a frictionless horizontal track. At maximum compression, which statement must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The spring force is zero",
+          "feedback": "A compressed spring exerts a restoring force."
+        },
+        {
+          "id": "b",
+          "text": "The block’s speed is zero, but its acceleration need not be zero",
+          "feedback": "Correct: spring force remains nonzero at a nonzero compression."
+        },
+        {
+          "id": "c",
+          "text": "Both kinetic and spring energies are zero",
+          "feedback": "Initial kinetic energy has become spring energy."
+        },
+        {
+          "id": "d",
+          "text": "The block is in static equilibrium",
+          "feedback": "An instantaneous turning point does not imply force balance."
+        }
+      ],
+      "correct": "b",
+      "explanation": "At the turning point v=0 and K=0. The stored Us=½kx² corresponds to a nonzero force Fx=−kx, so the block accelerates away from maximum compression."
+    },
+    {
+      "id": "u3q19",
+      "topic": "3.4",
+      "prompt": "A 1 kg block reaches a spring with 8 J of kinetic energy. The horizontal section is frictionless and k=400 N/m. Maximum compression is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.40 m",
+          "feedback": "That compression would store 32 J."
+        },
+        {
+          "id": "b",
+          "text": "0.20 m",
+          "feedback": "Correct: ½kx²=8 J."
+        },
+        {
+          "id": "c",
+          "text": "0.10 m",
+          "feedback": "That compression would store only 2 J."
+        },
+        {
+          "id": "d",
+          "text": "0.04 m",
+          "feedback": "0.04 m² is x², not x."
+        }
+      ],
+      "correct": "b",
+      "explanation": "x=√(2K/k)=√(16/400)=√0.04=0.20 m."
+    },
+    {
+      "id": "u3q20",
+      "topic": "3.4",
+      "prompt": "For a falling ball, one student includes Earth in the system and another selects only the ball. Which consistent descriptions predict the same speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The ball-only system conserves its kinetic energy while falling",
+          "feedback": "Gravity does positive work and increases the ball’s K."
+        },
+        {
+          "id": "b",
+          "text": "Neither includes gravity because total energy is conserved",
+          "feedback": "The energy conversion or transfer must be represented."
+        },
+        {
+          "id": "c",
+          "text": "Decrease in gravitational potential energy for the first; positive gravitational work for the second",
+          "feedback": "Correct: the interaction is internal in one account and external in the other."
+        },
+        {
+          "id": "d",
+          "text": "Both include gravitational work and the same decrease in Ug",
+          "feedback": "This double counts the same interaction in the ball-only description."
+        }
+      ],
+      "correct": "c",
+      "explanation": "The first uses ΔK=−ΔUg. The second uses ΔK=Wg. For the same fall, Wg=−ΔUg, yielding identical ΔK."
+    },
+    {
+      "id": "u3q21",
+      "topic": "3.5",
+      "prompt": "A lift transfers 600 J of useful mechanical energy in 3 s. Its average useful power is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "1800 W",
+          "feedback": "Multiplying by time gives the wrong dimensions."
+        },
+        {
+          "id": "b",
+          "text": "200 W",
+          "feedback": "Correct: power is energy divided by time."
+        },
+        {
+          "id": "c",
+          "text": "600 W",
+          "feedback": "This ignores the stated duration."
+        },
+        {
+          "id": "d",
+          "text": "0.005 W",
+          "feedback": "This inverts energy divided by time."
+        }
+      ],
+      "correct": "b",
+      "explanation": "Pavg=600 J/3 s=200 J/s=200 W."
+    },
+    {
+      "id": "u3q22",
+      "topic": "3.5",
+      "prompt": "A 50 N horizontal force pulls an object moving at 4 m/s in the same direction. The instantaneous power supplied by this force is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 W",
+          "feedback": "Parallel force and velocity produce maximum positive power, not zero."
+        },
+        {
+          "id": "b",
+          "text": "50 W",
+          "feedback": "Force alone is not an energy rate."
+        },
+        {
+          "id": "c",
+          "text": "12.5 W",
+          "feedback": "F/v is not power."
+        },
+        {
+          "id": "d",
+          "text": "200 W",
+          "feedback": "Correct: P=Fv for parallel force and velocity."
+        }
+      ],
+      "correct": "d",
+      "explanation": "P=Fv=(50 N)(4 m/s)=200 W."
+    },
+    {
+      "id": "u3q23",
+      "topic": "3.5",
+      "prompt": "A motor’s useful power is constant at 80 W for 2 s, then increases linearly from 80 W to 120 W during the next 2 s. What useful energy is transferred?",
+      "options": [
+        {
+          "id": "a",
+          "text": "400 J",
+          "feedback": "Using the final power over the second interval overestimates its area."
+        },
+        {
+          "id": "b",
+          "text": "200 J",
+          "feedback": "That is the second interval’s energy only."
+        },
+        {
+          "id": "c",
+          "text": "320 J",
+          "feedback": "This ignores the power increase."
+        },
+        {
+          "id": "d",
+          "text": "360 J",
+          "feedback": "Correct: add a rectangle and a trapezoid under the power graph."
+        }
+      ],
+      "correct": "d",
+      "explanation": "E=(80)(2)+[(80+120)/2](2)=160+200=360 J."
+    },
+    {
+      "id": "u3q24",
+      "topic": "3.5",
+      "prompt": "An ideal drive delivers constant positive mechanical power P at nonzero speed. If its speed doubles, its force in the direction of motion:",
+      "options": [
+        {
+          "id": "a",
+          "text": "stays constant",
+          "feedback": "At constant force, doubling speed would double power."
+        },
+        {
+          "id": "b",
+          "text": "doubles",
+          "feedback": "That would be constant-force power growth, not constant power."
+        },
+        {
+          "id": "c",
+          "text": "halves",
+          "feedback": "Correct: F=P/v."
+        },
+        {
+          "id": "d",
+          "text": "quadruples",
+          "feedback": "The kinetic-energy speed square does not determine this force ratio."
+        }
+      ],
+      "correct": "c",
+      "explanation": "P=Fv. Holding P fixed while replacing v by 2v requires Fnew=Fold/2."
+    },
+    {
+      "id": "u3q25",
+      "topic": "3.4",
+      "prompt": "Students release a cart from rest at several heights h on a smooth ramp and measure speed v at the bottom. Neglect wheel rotational inertia and all dissipative losses. Which graph tests the prediction v²=2gh most directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "v versus 1/h, with slope g",
+          "feedback": "This does not linearize the energy prediction."
+        },
+        {
+          "id": "b",
+          "text": "v² versus h², with slope 2g",
+          "feedback": "Energy depends on height, not height squared."
+        },
+        {
+          "id": "c",
+          "text": "v² versus h, with slope 2g",
+          "feedback": "Correct: this linearization connects the measured quantities directly."
+        },
+        {
+          "id": "d",
+          "text": "v versus h, with slope 2g",
+          "feedback": "The v-versus-h relation is a square root."
+        }
+      ],
+      "correct": "c",
+      "explanation": "From mgh=½mv², v²=2gh. Plotting v² vertically against h horizontally gives a predicted straight line through the origin with slope 2g, in m/s²."
+    }
+  ],
+  "diagnosticIds": [
+    "u3q2",
+    "u3q4",
+    "u3q6",
+    "u3q8",
+    "u3q9",
+    "u3q13",
+    "u3q17",
+    "u3q18",
+    "u3q23",
+    "u3q25"
+  ],
+  "investigation": {
+    "title": "Does launch speed track spring energy?",
+    "question": "Can a spring-launch experiment test v² proportional to x² and identify an energy loss?",
+    "equipment": [
+      "Cart with spring launcher or cart pushed by a secured spring",
+      "Level track with end catcher",
+      "Photogate or video motion measurement",
+      "Meterstick or caliper",
+      "Balance",
+      "Force sensor or known calibration masses"
+    ],
+    "procedure": [
+      "Use an air-track glider or a cart whose wheel rotational inertia is negligible. The model assumes the spring and moving launcher parts have negligible kinetic energy at release; if they do not, account for that energy before interpreting a smaller slope as dissipation.",
+      "Measure total cart mass, including any flag. Calibrate the spring by slowly measuring force at several deformations; fit force magnitude versus deformation to estimate k.",
+      "Secure the launcher and choose at least six initial compressions within its linear range. Keep the cart’s launch position, track, and spring fixed.",
+      "Place the speed sensor immediately after the spring returns to relaxed length so the spring no longer exerts a force on the cart.",
+      "For each compression, release the cart without an extra push, measure speed, and repeat at least three times. Record mean speed and spread.",
+      "Calculate x² and v² with units. Plot v² vertically against x² horizontally and fit a line.",
+      "Repeat selected runs with the sensor farther along the level track to test whether post-launch friction changes the result."
+    ],
+    "analysis": [
+      "For negligible dissipation, ½kx²=½mv² gives v²=(k/m)x². The predicted slope is k/m, in s⁻².",
+      "If approximately the same energy Eloss is dissipated before each speed measurement, v²=(k/m)x²−2Eloss/m. A negative intercept is consistent with this particular loss model but does not prove it.",
+      "Example: m=0.50 kg and a fitted slope of 120 s⁻² imply k=60 N/m. A fitted vertical intercept of −0.40 m²/s² corresponds to Eloss=0.10 J under the constant-loss assumption.",
+      "Compare dynamic k with the independent force–deformation calibration. Use the repeated speed measurements to judge whether the differences are significant.",
+      "If residuals curve systematically, consider compression-dependent friction, a nonideal spring, or a changing fraction of energy in the launcher. The intercept model may then be unsuitable."
+    ],
+    "uncertainty": "Record relaxed-length uncertainty because an offset in x is magnified differently when squared and can create curvature. A photogate flag length bias changes all measured speeds. Keep the measurement location fixed and distinguish scatter between repeats from a systematic calibration error; do not interpret a tiny fitted energy loss without comparing it with uncertainty.",
+    "safety": "Use modest compressions, keep fingers outside the spring’s path, secure the launcher, and catch the cart before the track end."
+  },
+  "frqs": [
+    {
+      "type": "Mathematical routines",
+      "title": "A spring launch across a rough patch",
+      "prompt": "A block of mass m is initially at rest against a horizontal ideal spring of constant k, compressed by x0. The spring region is frictionless. After the spring reaches relaxed length, the block crosses a level rough strip of length L with coefficient μk, then enters a frictionless incline. The block is not attached to the spring. Use g≈10 m/s² for numerical calculations.",
+      "parts": [
+        "(a) Derive the block’s speed just after it leaves the spring.",
+        "(b) Derive its speed immediately after the rough strip and the condition for reaching the incline.",
+        "(c) Derive the maximum vertical height reached on the incline.",
+        "(d) Evaluate all requested quantities for m=0.50 kg, k=100 N/m, x0=0.30 m, L=1.0 m, μk=0.20."
+      ],
+      "solution": [
+        "(a) Select block and spring while the spring expands, with no external work or dissipation. ½kx0²=½mv1², so v1=x0√(k/m). The positive root denotes speed.",
+        "(b) On the level strip, N=mg and the mechanical-energy decrease is μkmgL. Thus ½mv2²=½kx0²−μkmgL, giving v2=√[(k/m)x0²−2μkgL]. Reaching the incline with nonzero speed requires ½kx0²>μkmgL. Equality means the block stops at the far edge; a smaller initial energy means it stops within the strip.",
+        "(c) The incline is frictionless. Choose block plus Earth: ½mv2²=mghmax, so hmax=kx0²/(2mg)−μkL. This expression applies only after the reaching condition is met.",
+        "(d) Initial spring energy is ½(100)(0.30²)=4.50 J. v1=√(2×4.50/0.50)=√18≈4.24 m/s. The strip dissipates (0.20)(0.50)(10)(1.0)=1.00 J, leaving 3.50 J. v2=√(2×3.50/0.50)=√14≈3.74 m/s. The maximum height is 3.50/(0.50×10)=0.70 m. Final gravitational energy 3.50 J plus 1.00 J thermal increase equals the original 4.50 J."
+      ],
+      "rubric": [
+        {
+          "criterion": "Relate initial spring energy to kinetic energy at release.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive v1=x0√(k/m).",
+          "points": 1
+        },
+        {
+          "criterion": "Use N=mg and work or dissipation μkmgL on the rough strip.",
+          "points": 1
+        },
+        {
+          "criterion": "Write the energy equation for v2 without double counting friction.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive v2=√[(k/m)x0²−2μkgL].",
+          "points": 1
+        },
+        {
+          "criterion": "State the positive-energy reaching condition and interpret equality.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive hmax=kx0²/(2mg)−μkL.",
+          "points": 1
+        },
+        {
+          "criterion": "Obtain 4.50 J initial energy and 1.00 J dissipated energy.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate v1≈4.24 m/s and v2≈3.74 m/s.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate hmax=0.70 m and account for the final energy.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Translation between representations",
+      "title": "Read a force graph as an energy graph",
+      "prompt": "A 2.0 kg cart is at x=0 moving right at 2.0 m/s. Its net horizontal force rises linearly from 0 N at x=0 to +8 N at x=2 m, stays at +8 N from x=2 to x=3 m, and equals −4 N from x=3 to x=5 m. Assume the cart reaches x=5 m.",
+      "parts": [
+        "(a) Sketch the force-versus-position graph with scales and units.",
+        "(b) Find net work over each interval and construct an energy table at x=0,2,3,5 m.",
+        "(c) Sketch kinetic energy versus position, describing each segment’s curvature or slope.",
+        "(d) Find speed at x=5 m. Compare where acceleration is greatest with where speed is greatest."
+      ],
+      "solution": [
+        "(a) Connect (0 m,0 N) to (2 m,8 N) by a straight line, then draw +8 N horizontally to 3 m. At 3 m the ideal force jumps to −4 N and stays there through 5 m. Label the negative region below the axis.",
+        "(b) Initial K=½(2)(2²)=4 J. Work from 0–2 m is triangular: ½(2)(8)=8 J. Work from 2–3 m is 8×1=8 J. Work from 3–5 m is −4×2=−8 J. Consequently K(0)=4 J, K(2)=12 J, K(3)=20 J, and K(5)=12 J.",
+        "(c) K increases with an increasing slope from 0–2 m, because the positive force grows with x; specifically F=4x in SI units gives accumulated work 2x² J and K=4+2x² J when x is in meters. From 2–3 m it rises linearly with slope +8 N. From 3–5 m it falls linearly with slope −4 N. K is continuous across the force jumps; an instantaneous change in force does not produce an instantaneous energy jump across zero displacement.",
+        "(d) At x=5 m, ½(2)v²=12 J, so v=√12≈3.46 m/s. Acceleration is greatest and positive throughout 2–3 m, where F/m=4 m/s². Speed is greatest at x=3 m, where K=20 J and v=√20≈4.47 m/s. Speed continues rising during the positive-force interval even though force no longer increases."
+      ],
+      "rubric": [
+        {
+          "criterion": "Graph the rising force segment from (0,0) to (2,8) with units.",
+          "points": 1
+        },
+        {
+          "criterion": "Graph both constant segments, including the negative force region.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate interval work 8 J, 8 J, and −8 J.",
+          "points": 3
+        },
+        {
+          "criterion": "Calculate initial kinetic energy 4 J.",
+          "points": 1
+        },
+        {
+          "criterion": "Provide energy values 12 J, 20 J, and 12 J at the three later positions.",
+          "points": 1
+        },
+        {
+          "criterion": "Show increasing concave-up K from 0–2 m.",
+          "points": 1
+        },
+        {
+          "criterion": "Show linear K segments with the correct positive and negative slopes.",
+          "points": 1
+        },
+        {
+          "criterion": "Keep K continuous at the force discontinuities.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate final speed √12≈3.46 m/s.",
+          "points": 1
+        },
+        {
+          "criterion": "Distinguish greatest acceleration during 2–3 m from greatest speed at x=3 m.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Experimental design and analysis",
+      "title": "Find energy loss per meter on a track",
+      "prompt": "A cart can be launched along a horizontal track. A balance, meterstick, and two movable photogates are available. Design an experiment to determine whether the cart experiences an approximately constant resistive force over the measured region. For a 0.50 kg cart, one data set gives separation L and measured vi²−vf²: (0.20 m,0.80 m²/s²), (0.40 m,1.60 m²/s²), (0.60 m,2.40 m²/s²), (0.80 m,3.20 m²/s²).",
+      "parts": [
+        "(a) Describe measurements and repeated trials; explain why measuring vi each time matters.",
+        "(b) Derive a linear graph and identify how its slope yields the resistive force.",
+        "(c) Use the sample data to determine that force.",
+        "(d) Identify one uncertainty and one observation that would challenge the constant-force model."
+      ],
+      "solution": [
+        "(a) Level the track, measure cart mass including the photogate flag, and calibrate the flag length. Keep the first gate at a fixed point and place the second at several measured separations. Launch the cart and record speed at each gate. Repeat at least three times per separation and use launches fast enough to reach the second gate. Measure vi every trial because the launch need not supply the same initial kinetic energy.",
+        "(b) Apply Wnet=ΔK with a constant opposing force f: −fL=½m(vf²−vi²). Rearranging gives vi²−vf²=(2f/m)L. Plot vi²−vf² vertically against L horizontally; the slope S=2f/m, so f=mS/2.",
+        "(c) S=(3.20−0.80)/(0.80−0.20)=4.0 m/s². Therefore f=(0.50 kg)(4.0 m/s²)/2=1.0 N. The expected mechanical-energy loss at L=0.80 m is fL=0.80 J, equal to ½(0.50)(3.20)=0.80 J.",
+        "(d) A flag-length bias affects both reported speeds; gate-spacing error changes L, especially at small separations. Repeat measurements and use multiple separations. Systematic curvature in the graph, or a fitted slope that depends strongly on launch speed, would challenge constant resistance and suggest a speed-dependent force or track variation. A small intercept can also reflect gate calibration; compare with uncertainty before drawing a physical conclusion."
+      ],
+      "rubric": [
+        {
+          "criterion": "Measure cart mass and photogate flag length.",
+          "points": 1
+        },
+        {
+          "criterion": "Measure both speeds for each of several gate separations.",
+          "points": 1
+        },
+        {
+          "criterion": "Include repeats and control track level and measurement region.",
+          "points": 1
+        },
+        {
+          "criterion": "Explain that vi must be measured because launch speeds may differ.",
+          "points": 1
+        },
+        {
+          "criterion": "Write −fL=½m(vf²−vi²).",
+          "points": 1
+        },
+        {
+          "criterion": "Specify the graph vi²−vf² versus L with units.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive f=mS/2.",
+          "points": 1
+        },
+        {
+          "criterion": "Obtain slope 4.0 m/s² and force 1.0 N.",
+          "points": 1
+        },
+        {
+          "criterion": "Identify a measurement uncertainty and how it affects the result.",
+          "points": 1
+        },
+        {
+          "criterion": "Identify curvature or launch-speed dependence as evidence against the assumed model.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Qualitative/quantitative translation",
+      "title": "The same lift at two speeds",
+      "prompt": "A hoist raises a crate of mass m a vertical distance h at constant speed. In trial A the trip takes time t. In trial B the trip takes t/2. Assume the crate is already moving at the relevant steady speed at the beginning and end of each measured interval. Neglect resistance, and consider the useful mechanical work delivered to the crate–Earth system.",
+      "parts": [
+        "(a) Predict how the lifting force, work, and average useful power compare between trials.",
+        "(b) Derive the three ratios symbolically.",
+        "(c) Explain why the net work on the crate alone is zero during each interval even though the hoist supplies positive useful work.",
+        "(d) Evaluate both useful powers for m=40 kg, h=3 m, t=6 s, with g≈10 m/s²."
+      ],
+      "solution": [
+        "(a) The lifting force is the same because each measured interval has zero acceleration. The useful work is the same because the crate gains the same gravitational potential energy. Trial B has twice the useful power because it transfers that energy in half the time.",
+        "(b) Force balance gives FA=FB=mg, hence FB/FA=1. Work is WA=WB=mgh, so WB/WA=1. PA=mgh/t and PB=mgh/(t/2)=2mgh/t, so PB/PA=2.",
+        "(c) For the crate alone, the upward hoist force does +mgh and gravity does −mgh. Their sum is zero, matching ΔK=0 at constant speed. For crate plus Earth, the hoist’s positive external work increases the internal gravitational potential-energy store by mgh; gravitational work is not counted separately in that account.",
+        "(d) The useful work is (40)(10)(3)=1200 J in each trial. PA=1200/6=200 W, and PB=1200/3=400 W. The lifting force is 400 N in both, while speeds are 0.50 and 1.0 m/s, giving the same powers from Fv."
+      ],
+      "rubric": [
+        {
+          "criterion": "Predict equal forces with a constant-speed force-balance reason.",
+          "points": 1
+        },
+        {
+          "criterion": "Predict equal useful work with a common-height reason.",
+          "points": 1
+        },
+        {
+          "criterion": "Predict double useful power for trial B.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive F=mg and W=mgh, giving both ratios 1.",
+          "points": 1
+        },
+        {
+          "criterion": "Derive the power ratio of 2 from the durations.",
+          "points": 1
+        },
+        {
+          "criterion": "Explain cancellation of hoist and gravitational work for the crate alone.",
+          "points": 1
+        },
+        {
+          "criterion": "Give the crate–Earth potential-energy account without double counting gravity.",
+          "points": 1
+        },
+        {
+          "criterion": "Calculate 200 W and 400 W with units.",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "label": "Kinetic energy",
+      "expression": "K=½mv²; ΔK=½m(vf²−vi²)",
+      "conditions": "Translational energy in a specified frame; v is speed."
+    },
+    {
+      "label": "Work",
+      "expression": "W=FΔr cosθ; Wnet=ΔK",
+      "conditions": "Constant-force formula uses point-of-application displacement; work–energy form here uses the particle/translation model."
+    },
+    {
+      "label": "Variable force",
+      "expression": "W=signed area under Fparallel versus position",
+      "conditions": "Include negative areas; do not use the final force as an average without justification."
+    },
+    {
+      "label": "Potential energy",
+      "expression": "ΔUg=mgΔy; Us=½kx²; Ug=−GmM/r",
+      "conditions": "Uniform g for mgΔy; ideal spring and deformation from relaxed length; spherical/point masses and zero at infinity for general gravity."
+    },
+    {
+      "label": "Energy balance",
+      "expression": "Ki+Ui+Wexternal=Kf+Uf+Ediss",
+      "conditions": "Define the system and dissipated energy explicitly; do not count a conservative interaction as both work and U. Do not count the same frictional loss twice: if its negative work is included in Wexternal, omit Ediss for that interaction. With the track inside the system, use its thermal-energy increase instead of external friction work."
+    },
+    {
+      "label": "Power",
+      "expression": "Pavg=W/Δt; P=Fv cosθ",
+      "conditions": "The first is interval averaged, the second instantaneous for a force; 1 W=1 J/s."
+    }
+  ],
+  "sourceNotes": [
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf",
+      "note": "Verified Unit 3 title, 18–23% weighting, topics 3.1–3.5, and objective IDs. The current curriculum includes general gravitational potential energy −Gm1m2/r as well as the near-surface approximation. Mechanical-energy dissipation into thermal energy or sound is included; quantitative heating/cooling theory is beyond this unit. Content, numerical data, assessments, and rubrics are original."
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description-clarifications-effective-fall-2026.pdf",
+      "note": "Checked the Fall 2026 update for the 2026–27 course. The official May 2027 examination uses 42 MCQs/85 minutes and four FRQs/95 minutes; this unit’s four original FRQs practice the four official categories."
+    }
+  ]
+}

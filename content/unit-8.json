@@ -1,0 +1,1592 @@
+{
+  "number": 8,
+  "title": "Fluids",
+  "weight": "10–15%",
+  "bridge": "The previous units developed force balances, acceleration, energy conservation, and experimental reasoning for particles and rigid objects. Fluids bring those same ideas to material that changes shape. Pressure forces can hold up a column, accelerate flowing water, or produce a net buoyant force. The final chapter connects mass conservation to speed changes and energy conservation to pressure and height changes.",
+  "overview": "A narrow nozzle can increase flow speed; a deeper point in still water has higher pressure; a floating object displaces its own weight of liquid. These are consequences of familiar conservation laws and Newton’s laws applied to fluids. Learn first what the material model assumes, then distinguish pressure from force, construct buoyancy force diagrams, and combine continuity with Bernoulli’s equation. Numerical exercises use g ≈ 10 m/s². All fluids are treated as ideal and pipes as completely filled unless an exercise explicitly discusses a limitation.",
+  "prerequisites": [
+    "Use mass, volume, area, and SI conversions, including 1 mL = 10⁻⁶ m³ and 1 cm² = 10⁻⁴ m².",
+    "Build a free-body diagram and distinguish equilibrium from acceleration.",
+    "Use gravitational potential energy mgy and kinetic energy ½mv².",
+    "Rearrange equations and reason with proportionalities and squared radii.",
+    "Interpret graph slope and intercept and distinguish measured quantities from derived quantities."
+  ],
+  "goals": [
+    "Use microscopic structure and density to describe fluids and the ideal-fluid approximation.",
+    "Calculate absolute and gauge pressure and convert pressure differences into forces.",
+    "Apply Newton’s laws to fluid motion and to buoyant, floating, and submerged objects.",
+    "Use conservation of mass to connect speed and cross-sectional area.",
+    "Use Bernoulli’s equation and Torricelli’s theorem with their assumptions stated.",
+    "Design and analyze a fluid investigation with meaningful uncertainty and graph interpretation."
+  ],
+  "topics": [
+    {
+      "id": "8.1",
+      "title": "Internal Structure and Density",
+      "minutes": 40,
+      "objectives": [
+        "Describe fluid properties through particle interactions and density (8.1.A).",
+        "Calculate density from mass and volume, including measured data with an offset.",
+        "Identify the incompressible, nonviscous ideal-fluid model."
+      ],
+      "explanations": [
+        {
+          "heading": "A material model for matter that flows",
+          "paragraphs": [
+            "A solid maintains its shape because its constituents resist rearrangement under ordinary applied forces. In a liquid, particles remain close together but can rearrange, so the liquid takes its container’s shape while maintaining nearly the same volume. Gas particles are much farther apart on average and a gas expands to occupy its container. Liquids and gases both count as fluids because they do not have a fixed shape. Their different observable behavior comes from the interactions and arrangements of their constituent particles, not from liquids having no forces between their particles.",
+            "Density compares mass with occupied volume: ρ = m/V. A small sample and a large sample of the same uniform liquid at the same conditions have the same density, even though their masses differ. A high density means more mass per unit volume, not necessarily greater total mass. For an object with cavities, the average density relevant to floating uses its entire external volume, including enclosed air. Label whether a given density refers to the material itself or to the complete object.",
+            "Unit conversion deserves a deliberate step because volume units are cubed. One centimeter is 0.01 m, so one cubic centimeter is (0.01)³ m³ = 10⁻⁶ m³. One milliliter is one cubic centimeter, whereas one liter is 10⁻³ m³. Water’s commonly used density 1.0 g/cm³ is therefore 1000 kg/m³. Converting 200 mL to 0.200 m³ would introduce a factor of one thousand error.",
+            "An ideal fluid is incompressible and has zero viscosity. Incompressibility means a fixed amount keeps the same volume and density as pressure changes within the model. Zero viscosity means the model neglects internal friction associated with flow. These are assumptions used to make force and energy calculations manageable; real gases are often compressible and real liquids have some viscosity. Use the stated ideal model for these course problems, but identify departures when interpreting laboratory discrepancies.",
+            "Density can be measured as a graph slope. If a container has mass m₀, then measured total mass is mtotal = m₀ + ρV. A graph of total mass versus liquid volume has slope ρ and vertical intercept m₀. Taring the balance removes the intercept, but subtracting two data points also cancels a constant container mass. A single calculation mtotal/V without subtracting the container overestimates the fluid density."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Density",
+          "expression": "ρ = m/V; m = ρV",
+          "conditions": "Uniform material density, or explicitly an average density over the chosen volume."
+        },
+        {
+          "label": "Container plus fluid",
+          "expression": "mtotal = mcontainer + ρV",
+          "conditions": "Fixed container and same uniform fluid for all samples."
+        },
+        {
+          "label": "Volume conversions",
+          "expression": "1 mL = 1 cm³ = 10⁻⁶ m³; 1 L = 10⁻³ m³",
+          "conditions": "Cube length conversion factors before converting volume."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Measurements of one liquid in a container of mass 80 g.",
+        "headers": [
+          "Liquid volume (mL)",
+          "Liquid mass (g)",
+          "Total balance reading (g)",
+          "Liquid density (kg/m³)"
+        ],
+        "rows": [
+          [
+            "50",
+            "40",
+            "120",
+            "800"
+          ],
+          [
+            "100",
+            "80",
+            "160",
+            "800"
+          ],
+          [
+            "150",
+            "120",
+            "200",
+            "800"
+          ],
+          [
+            "200",
+            "160",
+            "240",
+            "800"
+          ]
+        ],
+        "interpretation": "Doubling the volume doubles the liquid mass but not the total reading because the container contributes a constant 80 g. The total-mass-versus-volume slope is 0.80 g/mL = 800 kg/m³; its intercept is 80 g."
+      },
+      "worked": {
+        "title": "A density measurement with a container",
+        "prompt": "An empty graduated container has mass 0.080 kg. With 200 mL of a uniform liquid, its total mass is 0.240 kg. Determine the liquid density and predict the total mass reading when the same container holds 350 mL of that liquid.",
+        "steps": [
+          {
+            "label": "Separate the liquid from its container",
+            "text": "mliquid = 0.240 − 0.080 = 0.160 kg. Use liquid mass with liquid volume."
+          },
+          {
+            "label": "Convert the measured volume",
+            "text": "V = 200 × 10⁻⁶ m³ = 2.00 × 10⁻⁴ m³. Thus ρ = 0.160/(2.00 × 10⁻⁴) = 800 kg/m³."
+          },
+          {
+            "label": "Predict another sample",
+            "text": "At 350 mL, V = 3.50 × 10⁻⁴ m³ and mliquid = ρV = 800(3.50 × 10⁻⁴) = 0.280 kg."
+          },
+          {
+            "label": "Restore the balance offset",
+            "text": "The total reading is mcontainer + mliquid = 0.080 + 0.280 = 0.360 kg."
+          }
+        ],
+        "answer": "ρ = 800 kg/m³; the 350 mL sample gives total mass 0.360 kg.",
+        "check": "The liquid mass increases in the same 350/200 ratio as volume; the container mass remains fixed."
+      },
+      "misconception": {
+        "claim": "The denser sample must be the sample with more total mass.",
+        "correction": "Density compares mass per volume. A small volume of dense liquid can have less total mass than a large volume of a less dense liquid."
+      },
+      "checkpoint": {
+        "prompt": "Predict before revealing: a uniform ideal liquid sample is divided into three equal-volume portions. What happens to each portion’s mass and density?",
+        "answer": "Each portion has one third the original mass and the same density.",
+        "reasoning": "Both m and V decrease by the same factor, leaving ρ = m/V unchanged."
+      },
+      "takeaways": [
+        "Liquids and gases are fluids because they change shape.",
+        "Density is a mass-to-volume ratio; choose both quantities for the same material or object.",
+        "The ideal-fluid model assumes incompressibility and zero viscosity."
+      ],
+      "ced": [
+        "8.1.A",
+        "8.1.A.1",
+        "8.1.A.2",
+        "8.1.A.3",
+        "8.1.A.4"
+      ]
+    },
+    {
+      "id": "8.2",
+      "title": "Pressure",
+      "minutes": 50,
+      "objectives": [
+        "Relate pressure to the perpendicular force per area (8.2.A).",
+        "Explain fluid pressure and calculate its depth dependence (8.2.B).",
+        "Distinguish absolute pressure, gauge pressure, and pressure difference across a surface."
+      ],
+      "explanations": [
+        {
+          "heading": "From distributed forces to depth dependence",
+          "paragraphs": [
+            "Pressure measures how strongly a perpendicular contact force is distributed over area: P = F⊥/A for uniform pressure. Its SI unit is the pascal, 1 Pa = 1 N/m². Pressure is a scalar even though a pressure force has a direction. At a surface, the force exerted by a fluid is perpendicular to that surface; walls with different orientations experience differently directed forces at the same pressure. When pressure varies over a surface, a single local pressure times the full area is generally not valid without finding the average pressure.",
+            "In a fluid, microscopic interactions collectively exert forces on neighboring fluid and on container walls. A stationary fluid column must support its own weight. Consider a column of cross-sectional area A and depth h with top pressure P₀. The upward bottom force is Pbottom A and the downward forces are P₀A and ρAhg. Equilibrium gives Pbottom A = P₀A + ρAhg, so Pbottom = P₀ + ρgh. Area cancels, explaining why depth and density, rather than container width, set the pressure increase.",
+            "Absolute pressure is measured relative to a vacuum. Gauge pressure is the amount above a chosen reference, usually the local atmosphere: Pgauge = Pabsolute − Patm. At the free surface of an open tank, absolute pressure is Patm but atmospheric gauge pressure is zero. At depth h in a uniform liquid, the increase relative to the surface is ρgh. If the tank surface is pressurized above the atmosphere, add that surface gauge pressure as well; calling ρgh the entire atmospheric gauge pressure would then omit the imposed surface pressure.",
+            "Net forces on plugs, windows, or pistons depend on the pressure on both sides. A small horizontal hatch at depth h in an open tank may have water pressure Patm + ρgh on one side and air pressure Patm on the other. Their common atmospheric contributions cancel, leaving net pressure force ρghA. If the opposite side were a vacuum, that cancellation would not occur. Specify which fluids contact which faces before deciding whether to use an absolute pressure or a difference.",
+            "Within the same connected stationary liquid, points at the same elevation have equal pressure; a height difference supplies the pressure difference that balances weight. Different container shapes do not overturn this rule. Hydrostatic pressure increasing with depth does not mean the still liquid must flow downward: the upward force produced by that gradient balances gravity. The depth formula applies to fluid at rest in a uniform gravitational field, not automatically to moving fluid where acceleration changes the force balance."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Uniform pressure force",
+          "expression": "P = F⊥/A; F⊥ = PA",
+          "conditions": "Uniform pressure over the area; force component perpendicular to the surface."
+        },
+        {
+          "label": "Hydrostatic pressure",
+          "expression": "P = Psurface + ρgh",
+          "conditions": "Stationary uniform incompressible fluid, depth h measured vertically downward from a surface of known pressure."
+        },
+        {
+          "label": "Atmospheric gauge pressure",
+          "expression": "Pgauge = Pabsolute − Patm",
+          "conditions": "Reference is the local atmospheric pressure; do not assume every P is gauge."
+        },
+        {
+          "label": "Force across a small flat surface",
+          "expression": "Fnet,pressure = (P₁ − P₂)A",
+          "conditions": "Opposing uniform pressures on the same area; choose the positive direction from side 1 toward side 2."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "Still water open to air: ρ = 1000 kg/m³, g = 10 m/s², Patm = 100 kPa.",
+        "headers": [
+          "Depth h (m)",
+          "Pressure increase ρgh (kPa)",
+          "Absolute pressure (kPa)",
+          "Atmospheric gauge pressure (kPa)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "100",
+            "0"
+          ],
+          [
+            "0.50",
+            "5.0",
+            "105",
+            "5.0"
+          ],
+          [
+            "1.0",
+            "10",
+            "110",
+            "10"
+          ],
+          [
+            "2.0",
+            "20",
+            "120",
+            "20"
+          ]
+        ],
+        "interpretation": "Both pressure-versus-depth graphs have slope ρg = 10 kPa/m. The absolute-pressure intercept is 100 kPa and the gauge-pressure intercept is zero. A change of pressure reference shifts the whole graph vertically without changing any pressure difference."
+      },
+      "worked": {
+        "title": "A bottom plug with air beneath it",
+        "prompt": "A horizontal plug of area 2.0 × 10⁻³ m² is in the bottom of an open water tank. Water depth above it is 0.80 m; air at 1.00 × 10⁵ Pa contacts its underside. Water density is 1000 kg/m³, g = 10 m/s², and pressure is uniform across each horizontal face. Neglect the plug’s weight. Find water pressure on its top, the water force, and the net pressure force.",
+        "steps": [
+          {
+            "label": "Find the absolute water pressure",
+            "text": "Ptop = Patm + ρgh = 100000 + (1000)(10)(0.80) = 108000 Pa."
+          },
+          {
+            "label": "Find the individual force",
+            "text": "Fwater = Ptop A = 108000(0.0020) = 216 N downward. The air exerts Fair = 100000(0.0020) = 200 N upward."
+          },
+          {
+            "label": "Subtract the two face forces",
+            "text": "Fnet,pressure = (Ptop − Patm)A = 8000(0.0020) = 16 N downward."
+          }
+        ],
+        "answer": "Water pressure 108 kPa absolute (8.0 kPa gauge); water force 216 N downward; net pressure force 16 N downward.",
+        "check": "Gauge pressure can be multiplied by area here only because the underside is exposed to the same atmosphere used as the gauge reference."
+      },
+      "misconception": {
+        "claim": "Pressure has a downward direction because water pressure increases with depth.",
+        "correction": "Pressure is a scalar. Fluid forces act normal to each contacted surface; deeper pressure is larger, but it can produce upward, downward, or sideways forces depending on the surface orientation."
+      },
+      "checkpoint": {
+        "prompt": "Predict before revealing: two open vessels hold the same still liquid at the same depth, but one is much wider. Compare their bottom pressures and total bottom forces.",
+        "answer": "Bottom pressures are equal. A larger horizontal bottom area has a larger total pressure force.",
+        "reasoning": "P = Patm + ρgh is independent of width, while F = PA depends on area."
+      },
+      "takeaways": [
+        "Pressure is scalar force per area, with surface-normal force directions.",
+        "Hydrostatic pressure changes by ρg times vertical depth.",
+        "Use pressure differences when opposing faces are both exposed to fluid."
+      ],
+      "ced": [
+        "8.2.A",
+        "8.2.A.1",
+        "8.2.A.2",
+        "8.2.A.3",
+        "8.2.B",
+        "8.2.B.1",
+        "8.2.B.2",
+        "8.2.B.3"
+      ]
+    },
+    {
+      "id": "8.3",
+      "title": "Fluids and Newton’s Laws",
+      "minutes": 55,
+      "objectives": [
+        "Use net forces to explain changes in fluid velocity (8.3.A).",
+        "Explain buoyancy through pressure forces and displaced-fluid weight (8.3.B).",
+        "Analyze floating, fully submerged, and supported objects with complete free-body diagrams."
+      ],
+      "explanations": [
+        {
+          "heading": "A pressure imbalance is a net force",
+          "paragraphs": [
+            "A fluid element follows Newton’s laws just as a cart does. For a horizontal fluid slug of length ℓ, cross-sectional area A, and density ρ, the opposing end pressures create net force (Pleft − Pright)A if other horizontal forces are negligible. Its mass is ρAℓ, giving a = (Pleft − Pright)/(ρℓ). The pressure gradient provides the acceleration; pressure itself is not an extra form of velocity. In a vertical stationary column, pressure forces instead balance weight, so different pressures can exist without motion.",
+            "Buoyancy is the resultant of the pressure forces exerted by a fluid on an immersed object. In a stationary liquid, a lower face lies deeper and experiences greater pressure than an upper face. The difference produces a net upward force. For a fully submerged rectangular block, Fb = (Pbottom − Ptop)A = ρfluid ghA = ρfluid gV. The same result holds for other shapes: the upward force equals the weight of the fluid displaced. Use the fluid density and the volume actually occupied by the object within that fluid.",
+            "Displaced volume is not always the object’s entire volume. A partially floating block displaces only its immersed portion. If an object floats at rest with no other vertical forces, Newton’s second law gives Fb = mg. Combining with Archimedes’ relation yields Vsub/Vobject = ρobject,avg/ρfluid. A denser liquid therefore supports the same object using less submerged volume. The buoyant force itself stays equal to the object’s weight; it does not become larger after the new floating equilibrium is reached.",
+            "For a completely submerged rigid object in a liquid of uniform density, Vdisplaced equals the object’s full external volume. Moving it deeper raises the pressure on every part but leaves the net buoyant force unchanged because the top-to-bottom pressure difference is unchanged. An object denser than the liquid has weight greater than its buoyant force and accelerates downward when released, neglecting drag. An object less dense than the liquid accelerates upward if held fully submerged and then released. Neutral buoyancy occurs when its average density equals the fluid density.",
+            "A scale, tether, or support adds a force that must appear on the free-body diagram. A heavy object hanging from a scale in liquid at rest satisfies T + Fb − mg = 0, so the scale reading is T = mg − Fb. That reading is apparent weight, not a change in gravitational force. A lightweight object held underwater by a string attached below instead satisfies Fb − mg − T = 0. Draw the string force in its actual direction; the word tension alone does not determine the sign."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Pressure accelerates a fluid element",
+          "expression": "(Pleft − Pright)A = ma; a = (Pleft − Pright)/(ρℓ)",
+          "conditions": "Horizontal slug of uniform area A and length ℓ; no other net horizontal forces."
+        },
+        {
+          "label": "Archimedes’ relation",
+          "expression": "Fb = ρfluid Vdisplaced g",
+          "conditions": "Buoyant force from surrounding fluid; use submerged/displaced volume, not automatically full object volume."
+        },
+        {
+          "label": "Free floating equilibrium",
+          "expression": "Fb = mg; Vsub/Vobject = ρobject,avg/ρfluid",
+          "conditions": "Object at rest with only weight and buoyancy as vertical forces."
+        },
+        {
+          "label": "Apparent weight",
+          "expression": "T = mg − Fb",
+          "conditions": "Stationary submerged object suspended by an upward-pulling scale; other vertical forces absent."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "One object of mass 1.2 kg and external volume 2.0 × 10⁻³ m³ in water; g = 10 m/s².",
+        "headers": [
+          "Situation",
+          "Displaced volume (m³)",
+          "Buoyant force",
+          "Other force needed for rest"
+        ],
+        "rows": [
+          [
+            "Floating freely",
+            "1.2 × 10⁻³",
+            "12 N upward",
+            "None"
+          ],
+          [
+            "Fully submerged and held",
+            "2.0 × 10⁻³",
+            "20 N upward",
+            "8.0 N downward"
+          ],
+          [
+            "Fully submerged, released",
+            "2.0 × 10⁻³",
+            "20 N upward",
+            "No holding force; net 8.0 N upward"
+          ],
+          [
+            "Fully submerged deeper, still in uniform water",
+            "2.0 × 10⁻³",
+            "20 N upward",
+            "8.0 N downward for rest"
+          ]
+        ],
+        "interpretation": "The object’s weight stays 12 N throughout. Once fully submerged, further depth does not increase displaced volume. Releasing the holding force changes the net force, not the instantaneous buoyant force."
+      },
+      "worked": {
+        "title": "A submerged object on a scale",
+        "prompt": "A rigid object of mass 0.75 kg and external volume 3.0 × 10⁻⁴ m³ hangs at rest from a vertical scale while completely submerged in water of density 1000 kg/m³. It does not touch the container. Take g = 10 m/s² and neglect buoyancy from air. Find the buoyant force and scale reading. Then find its initial acceleration if the supporting string is cut, before drag becomes significant.",
+        "steps": [
+          {
+            "label": "Identify displaced liquid",
+            "text": "Full submersion means Vdisplaced = 3.0 × 10⁻⁴ m³. Thus Fb = ρwater Vg = (1000)(3.0 × 10⁻⁴)(10) = 3.0 N upward."
+          },
+          {
+            "label": "Balance the held object",
+            "text": "Weight is mg = 0.75(10) = 7.5 N downward. With upward positive, T + 3.0 − 7.5 = 0 gives T = 4.5 N."
+          },
+          {
+            "label": "Remove the support force",
+            "text": "Immediately after the cut, Fb is still 3.0 N and weight is still 7.5 N. Fnet = 3.0 − 7.5 = −4.5 N."
+          },
+          {
+            "label": "Calculate acceleration",
+            "text": "a = Fnet/m = −4.5/0.75 = −6.0 m/s², downward."
+          }
+        ],
+        "answer": "Fb = 3.0 N upward; scale reading 4.5 N; initial acceleration after cutting is 6.0 m/s² downward.",
+        "check": "Average object density is 0.75/(3.0 × 10⁻⁴) = 2500 kg/m³, greater than water density, so downward acceleration without support is expected."
+      },
+      "misconception": {
+        "claim": "Every immersed object has buoyant force equal to its own weight.",
+        "correction": "Fb equals the displaced fluid’s weight. It equals the object’s weight only in an appropriate equilibrium with no other vertical forces, such as free floating."
+      },
+      "checkpoint": {
+        "prompt": "Predict before revealing: a sealed rigid block remains fully submerged as it is lowered from 0.50 m depth to 2.0 m depth in uniform still water. Does buoyant force change?",
+        "answer": "It stays the same.",
+        "reasoning": "Its displaced volume and the water density are unchanged. Absolute pressures rise, but their resultant difference still equals ρwater Vg."
+      },
+      "takeaways": [
+        "Apply Newton’s laws to a fluid element as well as to solid objects.",
+        "Buoyancy uses fluid density and actual displaced volume.",
+        "Use the full force diagram to decide whether buoyancy equals weight."
+      ],
+      "ced": [
+        "8.3.A",
+        "8.3.A.1",
+        "8.3.A.2",
+        "8.3.B",
+        "8.3.B.1",
+        "8.3.B.2",
+        "8.3.B.3"
+      ]
+    },
+    {
+      "id": "8.4",
+      "title": "Fluids and Conservation Laws",
+      "minutes": 65,
+      "objectives": [
+        "Connect flow area and speed using conservation of mass (8.4.A).",
+        "Explain the exchange among pressure work, kinetic energy, and gravitational potential energy in a flowing fluid (8.4.B).",
+        "Derive and apply Torricelli’s result with the surface and outlet assumptions stated."
+      ],
+      "explanations": [
+        {
+          "heading": "Conserve what passes through the pipe",
+          "paragraphs": [
+            "Imagine a filled pipe carrying incompressible fluid steadily. In time Δt, fluid moving at speed v sweeps out a length vΔt through cross-sectional area A, so the volume transported is ΔV = AvΔt. Define volume flow rate Q = ΔV/Δt = Av. Its units are m³/s. The same volume must pass each cross-section per second if no fluid is stored, leaked, or added between them. Thus A₁v₁ = A₂v₂. A narrowing makes the speed larger, not because it creates extra fluid, but because the same volume must pass a smaller area each second.",
+            "For a circular pipe, area is πr². Halving radius reduces area to one quarter and requires four times the speed at the same flow rate. At a branch, add the outgoing volume rates: Qin = Qout,1 + Qout,2 for incompressible steady flow. Equal outgoing speeds need not occur if branch areas differ. Keep volume flow rate distinct from speed; a wide slow stream and a narrow fast stream can carry the same amount of liquid per second.",
+            "Bernoulli’s equation is an energy balance per unit volume along a streamline: P + ½ρv² + ρgy = constant. Pressure forces do work on fluid entering and leaving a segment. For equal volume ΔV passing its ends, that net pressure work is (P₁ − P₂)ΔV. It changes kinetic and gravitational potential energy, leading to P₁ + ½ρv₁² + ρgy₁ = P₂ + ½ρv₂² + ρgy₂. All three terms have units of pressure, or equivalently joules per cubic meter. Pressure is part of this balance rather than an additional energy source to count a second time.",
+            "Use this Bernoulli form for steady flow of an incompressible, nonviscous fluid along a streamline, with no pump, turbine, or dissipative mechanical-energy transfer between the two selected points. Course problems assume ideal fluids and completely filled pipes unless stated otherwise. Mark both heights from the same zero and use the same pressure reference at both points; a common atmospheric offset cancels. Continuity fixes a speed ratio before Bernoulli is used to connect speeds, heights, and pressures.",
+            "In a horizontal narrowing, greater speed corresponds to lower static pressure under these assumptions. The upstream-to-downstream pressure force accelerates the fluid. However, the slogan ‘faster means lower pressure’ is not a universal law: changes in height also enter the energy account. In a downward constant-area pipe carrying steady incompressible flow, speeds can be equal while pressure rises as gravitational potential energy decreases. Always compare all three Bernoulli terms before making a pressure claim.",
+            "A large open tank draining through a small opening gives a useful special case. Choose one point on the free surface and one just outside the outlet. Both have atmospheric pressure, the surface speed is negligible because the tank area is much larger than the outlet area, and the vertical drop is h. Bernoulli reduces to ρgh = ½ρvout², giving vout = √(2gh), Torricelli’s theorem. The relevant h is surface-to-hole height, not the hole’s height above the floor. The exit speed can then be combined with projectile motion to predict where a horizontal jet lands. If the surface area is not large, retain its nonzero speed; if the surface is pressurized, retain the pressure difference."
+          ]
+        }
+      ],
+      "equations": [
+        {
+          "label": "Transported volume and flow rate",
+          "expression": "ΔV = AvΔt; Q = Av",
+          "conditions": "Area perpendicular to flow; use uniform or cross-section-average speed."
+        },
+        {
+          "label": "Continuity",
+          "expression": "A₁v₁ = A₂v₂; Qin = ΣQout",
+          "conditions": "Steady incompressible flow, full pipes, no unaccounted storage or leakage."
+        },
+        {
+          "label": "Bernoulli’s equation",
+          "expression": "P₁ + ½ρv₁² + ρgy₁ = P₂ + ½ρv₂² + ρgy₂",
+          "conditions": "Steady ideal flow along a streamline; no intervening pump, turbine, or mechanical-energy loss; common height and pressure references."
+        },
+        {
+          "label": "Torricelli’s theorem",
+          "expression": "vout = √(2gh)",
+          "conditions": "Large tank, small outlet, negligible surface speed, equal surface/outlet pressures; h is their vertical separation."
+        }
+      ],
+      "representation": {
+        "type": "table",
+        "caption": "One ideal water streamline: Q = 2.0 × 10⁻³ m³/s, ρ = 1000 kg/m³, g = 10 m/s².",
+        "headers": [
+          "Point",
+          "Area (m²)",
+          "Speed (m/s)",
+          "Height (m)",
+          "Pressure (kPa)",
+          "P + ½ρv² + ρgy (kPa)"
+        ],
+        "rows": [
+          [
+            "1",
+            "2.0 × 10⁻³",
+            "1.0",
+            "0",
+            "150",
+            "150.5"
+          ],
+          [
+            "2",
+            "5.0 × 10⁻⁴",
+            "4.0",
+            "0.50",
+            "137.5",
+            "150.5"
+          ],
+          [
+            "3",
+            "5.0 × 10⁻⁴",
+            "4.0",
+            "−0.25",
+            "145.0",
+            "150.5"
+          ]
+        ],
+        "interpretation": "Area decreases by four, so continuity makes speed increase by four. Point 2 gains 7.5 kPa of kinetic-energy density and 5.0 kPa of gravitational-energy density, balanced by a 12.5 kPa pressure drop. From point 2 to point 3, area and speed stay fixed while a 0.75 m descent raises pressure by 7.5 kPa."
+      },
+      "worked": {
+        "title": "A narrowing pipe that also rises",
+        "prompt": "Water of density 1000 kg/m³ flows steadily through a full ideal pipe. At point 1, area is 2.0 × 10⁻³ m², speed is 1.0 m/s, and absolute pressure is 150 kPa. At point 2, area is 5.0 × 10⁻⁴ m² and the pipe is 0.50 m higher. No pump or energy loss lies between the points. Use g = 10 m/s². Find Q, v₂, and P₂.",
+        "steps": [
+          {
+            "label": "Conserve volume flow",
+            "text": "Q = A₁v₁ = (2.0 × 10⁻³)(1.0) = 2.0 × 10⁻³ m³/s. Then v₂ = Q/A₂ = (2.0 × 10⁻³)/(5.0 × 10⁻⁴) = 4.0 m/s."
+          },
+          {
+            "label": "Rearrange the energy balance",
+            "text": "Bernoulli gives P₂ = P₁ + ½ρ(v₁² − v₂²) + ρg(y₁ − y₂). Use y₁ = 0 and y₂ = 0.50 m."
+          },
+          {
+            "label": "Calculate both pressure changes",
+            "text": "The speed change contributes ½(1000)(1.0² − 4.0²) = −7500 Pa. The height change contributes (1000)(10)(0 − 0.50) = −5000 Pa."
+          },
+          {
+            "label": "Combine with the specified pressure",
+            "text": "P₂ = 150000 − 7500 − 5000 = 137500 Pa = 137.5 kPa absolute."
+          }
+        ],
+        "answer": "Q = 2.0 × 10⁻³ m³/s, v₂ = 4.0 m/s, P₂ = 137.5 kPa absolute.",
+        "check": "The fluid becomes faster and higher, so both changes require a decrease in pressure energy. Substitution gives 150.5 kPa at both sides of Bernoulli’s equation."
+      },
+      "misconception": {
+        "claim": "Halving a pipe’s radius merely doubles the speed, and faster flow always means lower pressure.",
+        "correction": "Area scales as radius squared, so fixed-Q speed becomes four times as large. A lower static pressure follows from increased speed only when the other Bernoulli terms and the model conditions are accounted for."
+      },
+      "checkpoint": {
+        "prompt": "Predict before revealing: an ideal liquid flows steadily down a full pipe of constant cross-sectional area with no pump or losses. Compare the lower point’s speed and pressure with the upper point’s.",
+        "answer": "The speeds are equal and pressure is greater at the lower point.",
+        "reasoning": "Continuity fixes equal speeds. Bernoulli then gives Plower − Pupper = ρg(yupper − ylower) > 0 as gravitational potential energy per volume decreases."
+      },
+      "takeaways": [
+        "Continuity conserves flow rate; convert radius changes into area changes first.",
+        "Bernoulli balances pressure work with kinetic and gravitational energy per volume.",
+        "Torricelli’s speed follows only after its pressure and large-tank assumptions are applied."
+      ],
+      "ced": [
+        "8.4.A",
+        "8.4.A.1",
+        "8.4.A.1.i",
+        "8.4.A.1.ii",
+        "8.4.A.2",
+        "8.4.B",
+        "8.4.B.1",
+        "8.4.B.2",
+        "8.4.B.3"
+      ]
+    }
+  ],
+  "investigation": {
+    "title": "Measure buoyancy as displaced volume grows",
+    "question": "How does the upward buoyant force depend on the volume of a rigid object submerged in water, and can the relationship determine the water density?",
+    "equipment": [
+      "Force sensor or spring scale",
+      "Heavy waterproof rectangular object of known horizontal cross-sectional area",
+      "Water container deep enough to avoid bottom contact",
+      "Meterstick or caliper",
+      "Balance",
+      "Adjustable stand"
+    ],
+    "procedure": [
+      "Measure the object’s horizontal dimensions and calculate cross-sectional area A. Measure its weight in air while it hangs from the force sensor.",
+      "Keep the object upright and lower it slowly to at least six partial-submersion depths h. Allow the reading to settle at each depth; the object must not touch walls or bottom.",
+      "At each depth, record h measured upward from the object’s bottom to the water surface and record the supporting force T. Measure the current water level because it rises as the object displaces water.",
+      "Repeat readings after raising and lowering the object to check repeatability, removing trapped air bubbles. Add one or more measurements after complete submersion to test the predicted plateau.",
+      "Calculate Vsub = Ah during partial immersion; once fully submerged, use the full external volume. Keep the same liquid and object throughout.",
+      "Record instrument resolution and repeatability alongside the measured quantities."
+    ],
+    "analysis": [
+      "Compute Fb = Wair − T for each reading, neglecting the small air buoyancy in this introductory model.",
+      "Plot Fb vertically against Vsub horizontally. During immersion the prediction is Fb = ρgVsub, a straight line through the origin; slope s gives ρ = s/g.",
+      "If A = 4.0 × 10⁻⁴ m² and the measured slope of Fb versus immersion depth h is 4.0 N/m, then ρ = slope/(gA) = 4.0/[10(4.0 × 10⁻⁴)] = 1000 kg/m³.",
+      "Once the object is completely submerged, a graph of buoyant force against further lowering depth should level off; label depth separately from submerged volume.",
+      "Compare measured slope and intercept with expected uncertainty. A constant force-sensor offset can cancel in Wair − T if it remains unchanged; wall contact cannot."
+    ],
+    "uncertainty": "Depth and cross-sectional area errors affect displaced volume; water-level rise must be measured instead of treating stand movement as immersion depth. Surface tension, trapped bubbles, sensor drift, and incomplete settling can produce departures. Use a range of depths large compared with ruler resolution and fit multiple data points rather than dividing one force by one small depth.",
+    "safety": "Secure the stand and object, keep electronic equipment dry, and collect spills promptly."
+  },
+  "frqs": [
+    {
+      "type": "Mathematical routines",
+      "title": "A water jet from an elevated opening",
+      "prompt": "A large tank has free-surface area 0.20 m² and a small horizontal outlet of area 2.0 × 10⁻⁴ m². The outlet is 0.45 m below the water surface and 1.25 m above a horizontal floor. Initially, the surface and outlet are exposed to the same atmosphere. The tank is wide enough that the surface height changes negligibly during one flight. Treat water as an ideal fluid with density 1000 kg/m³, neglect air resistance, and use g = 10 m/s².",
+      "parts": [
+        "(a) Start with Bernoulli’s equation and derive the outlet speed in terms of the surface-to-outlet height h, stating which terms cancel or can be neglected.",
+        "(b) Calculate the exit speed and volume flow rate. Use continuity to check that neglecting surface speed is consistent with the areas.",
+        "(c) Determine the time for a parcel leaving horizontally to hit the floor and its horizontal range from the outlet.",
+        "(d) The surface is then kept 2.0 kPa above atmospheric pressure while the liquid heights stay the same. Derive and calculate the new exit speed and range."
+      ],
+      "solution": [
+        "(a) Select the free surface as point s and the exiting jet as point o. Bernoulli gives Ps + ½ρvs² + ρgys = Po + ½ρvo² + ρgyo. Initially Ps = Po = Patm, and vs is negligible for a large tank and small outlet. With h = ys − yo, ρgh = ½ρvo², so vo = √(2gh).",
+        "(b) vo = √[2(10)(0.45)] = √9 = 3.0 m/s. Q = Aovo = (2.0 × 10⁻⁴)(3.0) = 6.0 × 10⁻⁴ m³/s = 0.60 L/s. Continuity gives vs = Q/As = (6.0 × 10⁻⁴)/0.20 = 3.0 × 10⁻³ m/s, one thousandth of vo, so its kinetic-energy term is one millionth as large.",
+        "(c) Initial vertical velocity is zero. The downward drop H = 1.25 m satisfies H = ½gt², giving t = √(2H/g) = √(2.50/10) = 0.50 s. Horizontal speed stays 3.0 m/s, so range R = vot = 3.0(0.50) = 1.50 m.",
+        "(d) Retain ΔP = Ps − Po = 2000 Pa. The balance becomes ΔP + ρgh = ½ρvo,new², giving vo,new = √(2gh + 2ΔP/ρ) = √[9 + 2(2000)/1000] = √13 ≈ 3.61 m/s. The vertical drop and vertical initial velocity are unchanged, so flight time remains 0.50 s and Rnew ≈ 1.80 m."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Writes Bernoulli between the free surface and outlet with pressure, kinetic, and gravitational terms.",
+          "points": 1
+        },
+        {
+          "criterion": "(a) Cancels equal atmospheric pressures, neglects surface speed, and derives v = √(2gh).",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Calculates exit speed 3.0 m/s.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Calculates Q = 6.0 × 10⁻⁴ m³/s.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Uses continuity to find surface speed 3.0 × 10⁻³ m/s and explains why it is negligible.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Uses vertical motion to obtain flight time 0.50 s.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Obtains horizontal range 1.50 m.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Derives vnew² = 2gh + 2ΔP/ρ with a positive pressure contribution.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Obtains vnew ≈ 3.61 m/s and range ≈ 1.80 m using unchanged flight time.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Translation between representations",
+      "title": "The force-sensor curve during immersion",
+      "prompt": "A uniform upright rectangular block has mass 0.60 kg, height 0.15 m, and horizontal cross-sectional area 2.0 × 10⁻³ m². It hangs from a force sensor and is slowly lowered into still water of density 1000 kg/m³. Let h be the vertical depth of the block’s bottom below the water surface; h = 0 when its bottom first touches the surface. The sensor’s upward tension is T. The block never touches the container and remains at rest at each measurement. Neglect air buoyancy and surface tension; use g = 10 m/s².",
+      "parts": [
+        "(a) Draw and label a free-body diagram for the block when h = 0.10 m. Calculate each force magnitude.",
+        "(b) Derive a piecewise expression for T(h) from h = 0 to h = 0.25 m, identifying the point at which the behavior changes.",
+        "(c) Sketch a quantitatively labeled T-versus-h graph and identify the physical meaning of its initial slope and plateau.",
+        "(d) Explain why the sensor reading remains constant after full submersion even though the pressure on the block’s top and bottom both increase with further lowering."
+      ],
+      "solution": [
+        "(a) The forces are weight mg downward, buoyant force Fb upward, and tension T upward. Weight is (0.60)(10) = 6.0 N. At h = 0.10 m, Vsub = Ah = (0.0020)(0.10) = 2.0 × 10⁻⁴ m³, so Fb = 1000(2.0 × 10⁻⁴)(10) = 2.0 N. Equilibrium gives T = 6.0 − 2.0 = 4.0 N. Do not draw an additional upward pressure force separate from Fb; Fb already represents their resultant.",
+        "(b) For 0 ≤ h ≤ 0.15 m, Vsub = Ah and T = mg − ρgAh = 6.0 N − (20 N/m)h. For 0.15 m ≤ h ≤ 0.25 m, Vsub = A(0.15 m) = 3.0 × 10⁻⁴ m³, so Fb = 3.0 N and T = 3.0 N. Full immersion at h = 0.15 m is the transition.",
+        "(c) Draw a straight descending segment from (0 m, 6.0 N) through (0.05 m, 5.0 N) and (0.10 m, 4.0 N) to (0.15 m, 3.0 N), then a horizontal segment to (0.25 m, 3.0 N). Initial slope is −ρgA = −20 N/m: each meter of immersion adds displaced volume A and increases buoyancy by 20 N. The plateau gives the apparent weight when the full volume is submerged.",
+        "(d) After full immersion, the top-to-bottom separation stays 0.15 m, so Pbottom − Ptop = ρg(0.15 m), independent of absolute depth. Side forces cancel horizontally and the vertical resultant stays Fb = ρgA(0.15 m) = 3.0 N. With weight unchanged and the block at rest, T = mg − Fb remains 3.0 N."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Draws weight downward and tension plus buoyancy upward, without double-counting buoyancy.",
+          "points": 1
+        },
+        {
+          "criterion": "(a) Gives W = 6.0 N, Fb = 2.0 N, and T = 4.0 N at h = 0.10 m.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives T = 6.0 − 20h in SI units for partial submersion.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Gives transition h = 0.15 m and constant T = 3.0 N afterward.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Draws the descending linear segment and horizontal plateau with labeled axes and endpoints.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Identifies slope −ρgA = −20 N/m as the rate at which buoyancy replaces scale support.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Interprets the plateau as the apparent weight of the fully submerged block.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Explains that top and bottom pressures rise together while their difference stays constant.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Connects fixed pressure difference or fixed displaced volume to constant buoyancy and tension.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Experimental design and analysis",
+      "title": "Density from a pressure-depth investigation",
+      "prompt": "Students have a tall open container of an unknown uniform liquid, a pressure sensor that reports atmospheric gauge pressure, a meterstick, and an adjustable sensor support. They measure depth h from the true free surface. Their data are: h = 0.10, 0.20, 0.30, 0.40 m; sensor reading R = 1.30, 2.20, 3.10, 4.00 kPa, respectively. The liquid is stationary, local atmospheric pressure is 100 kPa, and g = 10 m/s².",
+      "parts": [
+        "(a) Describe a procedure to obtain reliable readings at multiple depths and identify a quantity that must be controlled.",
+        "(b) Specify an appropriate graph and derive how its slope determines the liquid density without assuming the sensor reads exactly zero at the surface.",
+        "(c) Calculate the density from the provided data and determine the graph’s vertical intercept.",
+        "(d) Assuming the depth origin is correct and the open surface is at atmospheric pressure, interpret the nonzero intercept. Determine the actual absolute liquid pressure at h = 0.50 m."
+      ],
+      "solution": [
+        "(a) Secure the sensor with its pressure port at a measured depth below the current free surface. Wait until liquid motion and the sensor reading settle, record depth and gauge reading, and repeat at several well-separated depths. Keep the same uniform liquid and its temperature approximately constant. Read depth at the pressure port rather than at the top of the sensor, avoid wall contact, and repeat measurements while both lowering and raising to check hysteresis or drift. A surface reading can test the zero offset.",
+        "(b) The true atmospheric gauge pressure is Pgauge = ρgh. If the sensor has a constant offset b, its reading is R = ρgh + b. Plot R vertically in Pa against h horizontally in m, and fit both slope and intercept. Slope s = ρg, so ρ = s/g. An unknown constant zero offset affects the intercept, not the slope.",
+        "(c) s = (4.00 − 1.30) kPa/(0.40 − 0.10) m = 2.70/0.30 = 9.00 kPa/m = 9000 Pa/m. Thus ρ = 9000/10 = 900 kg/m³. Using R = sh + b at h = 0.10 m gives b = 1.30 − 9.00(0.10) = 0.40 kPa = 400 Pa.",
+        "(d) With the true depth origin and atmospheric open surface, actual gauge pressure at h = 0 is zero. The intercept means the sensor reads 400 Pa high if the offset is constant. At h = 0.50 m, true Pgauge = ρgh = (900)(10)(0.50) = 4500 Pa = 4.50 kPa. Therefore Pabsolute = 100 + 4.50 = 104.50 kPa. The raw extrapolated sensor reading would be 4.90 kPa and must have its 0.40 kPa offset removed before adding atmosphere."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Measures multiple well-separated depths at the sensor pressure port and allows readings to settle.",
+          "points": 1
+        },
+        {
+          "criterion": "(a) Controls liquid conditions and uses repeats or reverse-direction measurements to assess reliability.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Specifies a graph of sensor reading R versus depth h with units and a freely fitted intercept.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives R = ρgh + b and ρ = slope/g.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Calculates slope 9000 Pa/m and density 900 kg/m³.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Obtains intercept 400 Pa.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Interprets the intercept as a positive sensor offset under the stated depth and surface assumptions.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Calculates true gauge pressure 4.50 kPa at 0.50 m.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Adds atmospheric pressure to obtain actual absolute pressure 104.50 kPa.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "type": "Qualitative/quantitative translation",
+      "title": "One floating block in two liquids",
+      "prompt": "A sealed rigid block has external volume 4.0 × 10⁻³ m³ and average density 600 kg/m³. It floats freely first in water of density 1000 kg/m³ and then in oil of density 800 kg/m³. In both cases it reaches rest without touching a wall. Later a string attached to the bottom of the oil container holds the block completely submerged. Neglect air buoyancy and surface tension; use g = 10 m/s².",
+      "parts": [
+        "(a) Predict whether the buoyant force is larger in water, larger in oil, or equal in the two freely floating states. Support the answer without calculating.",
+        "(b) Calculate the submerged fraction in each liquid and explain how those fractions reconcile with your answer in part (a).",
+        "(c) Determine the downward string tension needed to hold the block fully submerged in oil.",
+        "(d) The string is cut. Determine the initial acceleration before drag becomes significant, and explain how the buoyant force changes as the block eventually rises partly out of the oil and returns to floating equilibrium."
+      ],
+      "solution": [
+        "(a) The buoyant forces are equal. In each final free-floating state, the only vertical forces are the same block’s weight downward and buoyancy upward. Zero acceleration requires buoyancy equal to that unchanged weight.",
+        "(b) For free floating, ρliquid Vsub g = ρblock Vblock g, so Vsub/Vblock = ρblock/ρliquid. The water fraction is 600/1000 = 0.60 and the oil fraction is 600/800 = 0.75. The corresponding displaced volumes are 2.4 × 10⁻³ m³ and 3.0 × 10⁻³ m³. Oil is less dense, so the block must displace more volume to get the same buoyant force. The block mass is 600(0.0040) = 2.4 kg and its weight is 24 N, equal to either floating buoyant force.",
+        "(c) When fully submerged in oil, Fb = (800)(0.0040)(10) = 32 N upward. The weight is 24 N downward and the bottom-anchored string pulls downward. Equilibrium gives Fb − mg − T = 0, so T = 32 − 24 = 8.0 N.",
+        "(d) Immediately after cutting, displaced volume has not changed, so Fb is still 32 N. Net force is 32 − 24 = 8.0 N upward and a = 8.0/2.4 = 3.33 m/s² upward. While the rigid block stays fully submerged in uniform oil, buoyancy stays 32 N. When part of it emerges, displaced volume decreases and buoyancy decreases; in the eventual resting state it is 24 N with 75% submerged. Any eventual settling involves dissipative effects; the initial acceleration calculation neglects drag only at release, and an ideal lossless system need not settle immediately."
+      ],
+      "rubric": [
+        {
+          "criterion": "(a) Predicts equal buoyant forces in the two floating equilibria.",
+          "points": 1
+        },
+        {
+          "criterion": "(a) Supports the prediction using zero net force and unchanged weight.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Derives Vsub/Vblock = ρblock/ρliquid.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Calculates fractions 0.60 in water and 0.75 in oil.",
+          "points": 1
+        },
+        {
+          "criterion": "(b) Explains that greater displaced oil volume compensates for lower fluid density.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Calculates weight 24 N and fully submerged oil buoyancy 32 N.",
+          "points": 1
+        },
+        {
+          "criterion": "(c) Includes downward tension in the force balance and obtains 8.0 N.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Calculates initial upward acceleration 3.33 m/s² from the released force balance.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Distinguishes constant buoyancy while fully submerged from decreasing buoyancy during emergence, reaching 24 N at floating equilibrium.",
+          "points": 1
+        },
+        {
+          "criterion": "(d) Recognizes that eventual settling requires dissipation, consistent with neglecting drag only in the initial acceleration calculation.",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "u8q1",
+      "topic": "8.1",
+      "prompt": "A liquid sample has mass 0.18 kg and volume 150 mL. What is its density?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1200 kg/m³",
+          "feedback": "Correct: 150 mL = 1.50 × 10⁻⁴ m³, so ρ = 0.18/(1.50 × 10⁻⁴)."
+        },
+        {
+          "id": "b",
+          "text": "1.2 kg/m³",
+          "feedback": "This loses a factor of one thousand in volume conversion."
+        },
+        {
+          "id": "c",
+          "text": "833 kg/m³",
+          "feedback": "This reverses the mass-to-volume ratio."
+        },
+        {
+          "id": "d",
+          "text": "27000 kg/m³",
+          "feedback": "Density is mass divided by volume, with consistent units."
+        }
+      ],
+      "correct": "a",
+      "explanation": "ρ = m/V = 0.18/(150 × 10⁻⁶) = 1200 kg/m³. This is 1.2 g/mL."
+    },
+    {
+      "id": "u8q2",
+      "topic": "8.1",
+      "prompt": "Which pair of properties defines the ideal fluid used in the course’s flow model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compressible and nonviscous",
+          "feedback": "Compressibility is excluded from the ideal-fluid model here."
+        },
+        {
+          "id": "b",
+          "text": "Incompressible and stationary",
+          "feedback": "An ideal fluid can move; rest is not part of its definition."
+        },
+        {
+          "id": "c",
+          "text": "Incompressible and nonviscous",
+          "feedback": "Correct: its density is fixed and internal viscous effects are neglected."
+        },
+        {
+          "id": "d",
+          "text": "Massless and frictionless",
+          "feedback": "Ideal fluids still have mass and density."
+        }
+      ],
+      "correct": "c",
+      "explanation": "The model assumes incompressibility and zero viscosity. It does not assume zero density or zero speed."
+    },
+    {
+      "id": "u8q3",
+      "topic": "8.1",
+      "prompt": "A graph of total mass in kg versus liquid volume in m³ is a straight line with vertical intercept 0.12 kg and slope 900 kg/m³. What does the slope represent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The container mass",
+          "feedback": "That is represented by the vertical intercept."
+        },
+        {
+          "id": "b",
+          "text": "The fluid’s weight per volume",
+          "feedback": "Weight density would have units N/m³, not kg/m³."
+        },
+        {
+          "id": "c",
+          "text": "The volume of the container",
+          "feedback": "Volume does not have the slope’s units."
+        },
+        {
+          "id": "d",
+          "text": "The liquid density",
+          "feedback": "Correct: mtotal = mcontainer + ρV."
+        }
+      ],
+      "correct": "d",
+      "explanation": "The coefficient multiplying V is ρ. A fixed container mass adds the intercept without changing the density slope."
+    },
+    {
+      "id": "u8q4",
+      "topic": "8.1",
+      "prompt": "Which statement correctly explains why both a gas and a liquid are fluids?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neither has a fixed shape; each can rearrange to fit its container.",
+          "feedback": "Correct: ability to change shape is the shared fluid property."
+        },
+        {
+          "id": "b",
+          "text": "Both have negligible density.",
+          "feedback": "Many liquids are quite dense; fluid status is not a density threshold."
+        },
+        {
+          "id": "c",
+          "text": "Both have a fixed volume under all conditions.",
+          "feedback": "Gases generally change volume substantially."
+        },
+        {
+          "id": "d",
+          "text": "Neither has interactions among its particles.",
+          "feedback": "Particle interactions are essential to pressure and material behavior."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Liquids and gases differ in typical compressibility and particle spacing, but both can flow and lack a fixed shape."
+    },
+    {
+      "id": "u8q5",
+      "topic": "8.1",
+      "prompt": "A uniform liquid of density 800 kg/m³ fills a volume of 2.0 L. What is its mass?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1600 kg",
+          "feedback": "Two liters is not two cubic meters."
+        },
+        {
+          "id": "b",
+          "text": "0.40 kg",
+          "feedback": "Use m = ρV, not density divided by the numerical volume."
+        },
+        {
+          "id": "c",
+          "text": "0.0016 kg",
+          "feedback": "This treats a liter as a milliliter in the SI conversion."
+        },
+        {
+          "id": "d",
+          "text": "1.6 kg",
+          "feedback": "Correct: m = 800(2.0 × 10⁻³) = 1.6 kg."
+        }
+      ],
+      "correct": "d",
+      "explanation": "2.0 L = 2.0 × 10⁻³ m³, so m = ρV = 1.6 kg."
+    },
+    {
+      "id": "u8q6",
+      "topic": "8.2",
+      "prompt": "A uniform pressure of 30 kPa acts perpendicular to a surface of area 4.0 × 10⁻³ m². What is the force magnitude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7.5 × 10⁶ N",
+          "feedback": "Force is PA, not P/A."
+        },
+        {
+          "id": "b",
+          "text": "120 N",
+          "feedback": "Correct: 30000(0.0040) = 120 N."
+        },
+        {
+          "id": "c",
+          "text": "0.12 N",
+          "feedback": "Convert kilopascals to pascals before multiplying by square meters."
+        },
+        {
+          "id": "d",
+          "text": "7500 N",
+          "feedback": "This is not the pressure-area product."
+        }
+      ],
+      "correct": "b",
+      "explanation": "F = PA = (3.0 × 10⁴ N/m²)(4.0 × 10⁻³ m²) = 120 N."
+    },
+    {
+      "id": "u8q7",
+      "topic": "8.2",
+      "prompt": "A pressure sensor reads 145 kPa absolute while local atmospheric pressure is 100 kPa. What is the atmospheric gauge pressure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "45 kPa",
+          "feedback": "Correct: Pgauge = Pabsolute − Patm."
+        },
+        {
+          "id": "b",
+          "text": "245 kPa",
+          "feedback": "Adding atmospheric pressure is appropriate when converting gauge to absolute, not the reverse."
+        },
+        {
+          "id": "c",
+          "text": "145 kPa",
+          "feedback": "This is still the absolute pressure."
+        },
+        {
+          "id": "d",
+          "text": "−45 kPa",
+          "feedback": "The measured absolute pressure is above the atmosphere, so gauge pressure is positive."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Pgauge = 145 − 100 = 45 kPa. Absolute and gauge pressures use different zeros."
+    },
+    {
+      "id": "u8q8",
+      "topic": "8.2",
+      "prompt": "Two open vessels contain still water to the same height. Vessel B has twice the horizontal bottom area of vessel A. How do the bottom absolute pressures compare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PB = 2PA",
+          "feedback": "Area changes total force, not pressure at a given depth."
+        },
+        {
+          "id": "b",
+          "text": "PB = PA",
+          "feedback": "Correct: both pressures equal Patm + ρgh."
+        },
+        {
+          "id": "c",
+          "text": "PB = PA/2",
+          "feedback": "Pressure does not spread a fixed total liquid force over the bottom in this way."
+        },
+        {
+          "id": "d",
+          "text": "PB − Patm = 2(PA − Patm)",
+          "feedback": "Equal depth and density give equal gauge pressure."
+        }
+      ],
+      "correct": "b",
+      "explanation": "The hydrostatic relation depends on surface pressure, fluid density, and depth. The total bottom forces differ because their areas differ."
+    },
+    {
+      "id": "u8q9",
+      "topic": "8.2",
+      "prompt": "A graph of absolute pressure P versus depth h in an open uniform liquid has intercept 100 kPa and slope 8.0 kPa/m. With g = 10 m/s², what is the liquid density?",
+      "options": [
+        {
+          "id": "a",
+          "text": "800 kg/m³",
+          "feedback": "Correct: slope = ρg = 8000 Pa/m, giving ρ = 800 kg/m³."
+        },
+        {
+          "id": "b",
+          "text": "8000 kg/m³",
+          "feedback": "The slope must be divided by g."
+        },
+        {
+          "id": "c",
+          "text": "1000 kg/m³",
+          "feedback": "The atmospheric intercept does not determine liquid density."
+        },
+        {
+          "id": "d",
+          "text": "80 kg/m³",
+          "feedback": "The kilopascal conversion gives 8000 Pa/m, not 800 Pa/m."
+        }
+      ],
+      "correct": "a",
+      "explanation": "P = Psurface + ρgh means dP/dh as a graph slope is ρg. Thus ρ = 8000/10 = 800 kg/m³."
+    },
+    {
+      "id": "u8q10",
+      "topic": "8.2",
+      "prompt": "A liquid remains at rest even though its pressure increases with depth. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pressure is not capable of exerting forces.",
+          "feedback": "Pressure represents distributed perpendicular forces."
+        },
+        {
+          "id": "b",
+          "text": "The upward resultant pressure force on a fluid element balances its weight.",
+          "feedback": "Correct: hydrostatic equilibrium has zero net force, not equal pressure everywhere."
+        },
+        {
+          "id": "c",
+          "text": "Gravity is zero inside a fluid.",
+          "feedback": "Gravity acts on the fluid and produces the depth gradient."
+        },
+        {
+          "id": "d",
+          "text": "A pressure difference always produces downward flow, but it is too slow to notice.",
+          "feedback": "A static column can have an exact force balance without flow."
+        }
+      ],
+      "correct": "b",
+      "explanation": "For a stationary fluid column, (Pbottom − Ptop)A = ρAhg. The net upward pressure force balances downward gravity."
+    },
+    {
+      "id": "u8q11",
+      "topic": "8.2",
+      "prompt": "A small horizontal hatch of area 0.010 m² has still water 0.50 m above its top and air at atmospheric pressure beneath it. The water’s free surface is open to the same atmosphere. Neglect hatch weight. What net pressure force acts on it? Use ρwater = 1000 kg/m³ and g = 10 m/s².",
+      "options": [
+        {
+          "id": "a",
+          "text": "1000 N downward",
+          "feedback": "This counts a typical atmospheric force without canceling the opposite atmospheric contribution."
+        },
+        {
+          "id": "b",
+          "text": "50 N downward",
+          "feedback": "Correct: Fnet = ρghA = (1000)(10)(0.50)(0.010)."
+        },
+        {
+          "id": "c",
+          "text": "1050 N downward",
+          "feedback": "That would be the water force if Patm = 100 kPa, not the net force on both faces."
+        },
+        {
+          "id": "d",
+          "text": "50 N upward",
+          "feedback": "Water pressure on the upper face exceeds the air pressure below."
+        }
+      ],
+      "correct": "b",
+      "explanation": "The common atmospheric pressure cancels: ΔP = ρgh = 5000 Pa. Multiplying by 0.010 m² gives 50 N downward."
+    },
+    {
+      "id": "u8q12",
+      "topic": "8.3",
+      "prompt": "A rigid object of volume 4.0 × 10⁻⁴ m³ is completely submerged in water of density 1000 kg/m³. What buoyant force acts on it? Use g = 10 m/s².",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.40 N upward",
+          "feedback": "This omits the factor of g."
+        },
+        {
+          "id": "b",
+          "text": "Its own weight, whatever its mass",
+          "feedback": "Buoyancy is set by displaced fluid, not automatically by object weight."
+        },
+        {
+          "id": "c",
+          "text": "4.0 N upward",
+          "feedback": "Correct: Fb = ρfluid Vdisplaced g = 4.0 N."
+        },
+        {
+          "id": "d",
+          "text": "40 N upward",
+          "feedback": "Check the power of ten in the displaced volume."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Full submersion makes Vdisplaced equal to the object’s volume. Thus Fb = (1000)(4.0 × 10⁻⁴)(10) = 4.0 N."
+    },
+    {
+      "id": "u8q13",
+      "topic": "8.3",
+      "prompt": "A block floats freely at rest in one liquid, then is placed in a denser liquid and again floats freely at rest. How do buoyant force and submerged volume change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buoyant force increases; submerged volume stays the same.",
+          "feedback": "The block rises until force balance is restored."
+        },
+        {
+          "id": "b",
+          "text": "Both increase.",
+          "feedback": "Greater fluid density means less displaced volume is needed to support the same weight."
+        },
+        {
+          "id": "c",
+          "text": "Both decrease.",
+          "feedback": "The object’s weight has not changed, so equilibrium buoyant force cannot decrease."
+        },
+        {
+          "id": "d",
+          "text": "Buoyant force stays the same; submerged volume decreases.",
+          "feedback": "Correct: Fb = mg in either free-floating equilibrium, so larger ρfluid requires smaller Vsub."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Using mg = ρfluid Vsub g gives Vsub = m/ρfluid. The same object needs the same buoyant force in each final equilibrium."
+    },
+    {
+      "id": "u8q14",
+      "topic": "8.3",
+      "prompt": "An object weighs 18 N in air and reads 11 N on a scale while fully submerged at rest in liquid. Neglect air buoyancy. What is the liquid’s buoyant force?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 N",
+          "feedback": "Correct: T + Fb = W, so Fb = 18 − 11."
+        },
+        {
+          "id": "b",
+          "text": "29 N",
+          "feedback": "The upward forces sum to the weight; do not add the weight to the tension."
+        },
+        {
+          "id": "c",
+          "text": "11 N",
+          "feedback": "Eleven newtons is the supporting tension, not the buoyancy."
+        },
+        {
+          "id": "d",
+          "text": "18 N",
+          "feedback": "Buoyancy equals weight only if it is the sole upward support in equilibrium."
+        }
+      ],
+      "correct": "a",
+      "explanation": "With weight down and tension plus buoyancy up, Fb = W − T = 18 − 11 = 7 N."
+    },
+    {
+      "id": "u8q15",
+      "topic": "8.3",
+      "prompt": "A fully submerged rigid object has average density 1500 kg/m³. It is released from rest in water of density 1000 kg/m³. Neglect drag. What is its initial downward acceleration, in terms of g?",
+      "options": [
+        {
+          "id": "a",
+          "text": "g",
+          "feedback": "This neglects the upward buoyant force."
+        },
+        {
+          "id": "b",
+          "text": "g/3",
+          "feedback": "Correct: a = g(1 − ρwater/ρobject) = g(1 − 2/3)."
+        },
+        {
+          "id": "c",
+          "text": "2g/3",
+          "feedback": "This equals Fb/m, the upward acceleration contribution, not the net downward acceleration."
+        },
+        {
+          "id": "d",
+          "text": "3g/2",
+          "feedback": "A net downward acceleration larger than g is not possible with only weight downward and buoyancy upward."
+        }
+      ],
+      "correct": "b",
+      "explanation": "For object volume V, mg − Fb = ρobject Vg − ρwater Vg. Dividing by m = ρobject V yields a = g(1 − 1000/1500) = g/3 downward."
+    },
+    {
+      "id": "u8q16",
+      "topic": "8.3",
+      "prompt": "A horizontal fluid slug has length 0.20 m and density 1000 kg/m³. Pressure on its left end is 600 Pa greater than pressure on its right. No other horizontal forces act. What is its acceleration?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.12 m/s² right",
+          "feedback": "Use mass ρAℓ; the area cancels."
+        },
+        {
+          "id": "b",
+          "text": "3.0 m/s² left",
+          "feedback": "The higher left pressure pushes the slug right."
+        },
+        {
+          "id": "c",
+          "text": "120 m/s² right",
+          "feedback": "This multiplies by length instead of dividing by ρℓ."
+        },
+        {
+          "id": "d",
+          "text": "3.0 m/s² right",
+          "feedback": "Correct: a = ΔP/(ρℓ) = 600/(1000 × 0.20)."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Net force is ΔP A and mass is ρAℓ, so a = ΔP/(ρℓ) = 3.0 m/s² toward the lower-pressure end."
+    },
+    {
+      "id": "u8q17",
+      "topic": "8.3",
+      "prompt": "A force sensor supports a dense rectangular block while it is lowered upright into uniform water. The block never touches the tank. What should a graph of inferred buoyant force versus lowering depth show once the block is completely submerged?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A continued linear increase indefinitely.",
+          "feedback": "Absolute pressure increases, but the net buoyant force does not."
+        },
+        {
+          "id": "b",
+          "text": "An immediate decrease to zero.",
+          "feedback": "A fully submerged object still displaces water."
+        },
+        {
+          "id": "c",
+          "text": "A value equal to the block’s full weight for every depth.",
+          "feedback": "A supporting force remains because the block is denser than water."
+        },
+        {
+          "id": "d",
+          "text": "A constant plateau.",
+          "feedback": "Correct: full displaced volume and liquid density stop changing."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Before full immersion, displaced volume increases with depth. After full immersion it remains constant, so Fb = ρfluid Vg remains constant."
+    },
+    {
+      "id": "u8q18",
+      "topic": "8.3",
+      "prompt": "A sealed hollow object has mass 0.90 kg and external volume 1.5 × 10⁻³ m³. It floats freely in water of density 1000 kg/m³. What fraction of its external volume is submerged?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.0",
+          "feedback": "The average object density is less than water’s; full submersion is not needed at equilibrium."
+        },
+        {
+          "id": "b",
+          "text": "0.40",
+          "feedback": "This is the fraction above the surface, not below it."
+        },
+        {
+          "id": "c",
+          "text": "0.60",
+          "feedback": "Correct: Vsub/V = m/(ρwater V) = 0.90/1.5 = 0.60."
+        },
+        {
+          "id": "d",
+          "text": "The metal density must be known before the fraction can be found.",
+          "feedback": "The mass and complete external volume already determine average object density."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Free floating requires Vsub = m/ρwater = 9.0 × 10⁻⁴ m³. Divide by 1.5 × 10⁻³ m³ to get 0.60."
+    },
+    {
+      "id": "u8q19",
+      "topic": "8.4",
+      "prompt": "An ideal incompressible fluid flows steadily through a full pipe. The downstream radius is half the upstream radius. What is vdown/vup?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/4",
+          "feedback": "A smaller area requires a larger speed for the same volume flow."
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "feedback": "Correct: area decreases to one quarter, so speed increases by four."
+        },
+        {
+          "id": "c",
+          "text": "2",
+          "feedback": "Radius must be squared to obtain area."
+        },
+        {
+          "id": "d",
+          "text": "1",
+          "feedback": "Speed changes when area changes, even though flow rate is conserved."
+        }
+      ],
+      "correct": "b",
+      "explanation": "A ∝ r² gives Adown = Aup/4. Continuity then requires vdown = 4vup."
+    },
+    {
+      "id": "u8q20",
+      "topic": "8.4",
+      "prompt": "Water moves at 3.0 m/s through a pipe of area 2.0 × 10⁻⁴ m². How much volume passes in 20 s?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6.0 × 10⁻⁴ m³",
+          "feedback": "This is the volume per second, not the total over 20 s."
+        },
+        {
+          "id": "b",
+          "text": "3.0 × 10⁻⁵ m³",
+          "feedback": "Multiply flow rate by time rather than dividing."
+        },
+        {
+          "id": "c",
+          "text": "0.12 m³",
+          "feedback": "Check the exponent of the pipe area."
+        },
+        {
+          "id": "d",
+          "text": "0.012 m³",
+          "feedback": "Correct: ΔV = AvΔt = (2.0 × 10⁻⁴)(3.0)(20)."
+        }
+      ],
+      "correct": "d",
+      "explanation": "Q = Av = 6.0 × 10⁻⁴ m³/s; ΔV = QΔt = 0.012 m³ = 12 L."
+    },
+    {
+      "id": "u8q21",
+      "topic": "8.4",
+      "prompt": "Ideal water flows horizontally through a full pipe and speeds up from 2.0 m/s at point 1 to 4.0 m/s at point 2. Density is 1000 kg/m³ and no pump or losses occur. What is P₂ − P₁?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+6000 Pa",
+          "feedback": "Pressure decreases to supply the increase in kinetic energy."
+        },
+        {
+          "id": "b",
+          "text": "−2000 Pa",
+          "feedback": "Bernoulli uses the difference of squared speeds, not simply the speed difference."
+        },
+        {
+          "id": "c",
+          "text": "−6000 Pa",
+          "feedback": "Correct: P₂ − P₁ = ½ρ(v₁² − v₂²) = 500(4 − 16)."
+        },
+        {
+          "id": "d",
+          "text": "0 Pa",
+          "feedback": "Equal height removes gravitational terms, but the kinetic terms still change."
+        }
+      ],
+      "correct": "c",
+      "explanation": "At equal heights, P₁ + ½ρv₁² = P₂ + ½ρv₂². Thus P₂ − P₁ = −6000 Pa."
+    },
+    {
+      "id": "u8q22",
+      "topic": "8.4",
+      "prompt": "Water flows steadily through a full constant-area ideal pipe from point 1 to point 2, which is 1.5 m higher. No pump or losses occur. With ρ = 1000 kg/m³ and g = 10 m/s², what is P₂ − P₁?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+15000 Pa",
+          "feedback": "Rising fluid gains gravitational energy, requiring a pressure decrease at unchanged speed."
+        },
+        {
+          "id": "b",
+          "text": "0 Pa",
+          "feedback": "Constant area fixes speed, not pressure when height changes."
+        },
+        {
+          "id": "c",
+          "text": "−15000 Pa",
+          "feedback": "Correct: continuity gives equal speeds and ΔP = −ρgΔy."
+        },
+        {
+          "id": "d",
+          "text": "The speed must increase by √(2gΔy).",
+          "feedback": "Continuity prevents a speed change in a full constant-area pipe carrying steady incompressible flow."
+        }
+      ],
+      "correct": "c",
+      "explanation": "A₁ = A₂ implies v₁ = v₂. Bernoulli then reduces to P₂ − P₁ = −ρg(1.5 m) = −15000 Pa."
+    },
+    {
+      "id": "u8q23",
+      "topic": "8.4",
+      "prompt": "A large tank open to air has a small outlet 0.80 m below its free surface. Neglect surface speed and losses. What is the exit speed? Use g = 10 m/s².",
+      "options": [
+        {
+          "id": "a",
+          "text": "8.0 m/s",
+          "feedback": "Use the square root after evaluating 2gh."
+        },
+        {
+          "id": "b",
+          "text": "2.8 m/s",
+          "feedback": "This omits the factor of two in ½ρv²."
+        },
+        {
+          "id": "c",
+          "text": "4.0 m/s",
+          "feedback": "Correct: v = √(2gh) = √16."
+        },
+        {
+          "id": "d",
+          "text": "16 m/s",
+          "feedback": "Sixteen has units m²/s² and is v², not v."
+        }
+      ],
+      "correct": "c",
+      "explanation": "Equal atmospheric pressures cancel and the surface speed is negligible. Thus ρgh = ½ρv² and v = √[2(10)(0.80)] = 4.0 m/s."
+    },
+    {
+      "id": "u8q24",
+      "topic": "8.4",
+      "prompt": "Students test Torricelli’s model by measuring exit speed v for several surface-to-hole heights h in a large open tank. Which plot should be linear with slope 2g?",
+      "options": [
+        {
+          "id": "a",
+          "text": "v² versus h",
+          "feedback": "Correct: v² = 2gh."
+        },
+        {
+          "id": "b",
+          "text": "v versus h",
+          "feedback": "The model predicts v ∝ √h, so this is curved."
+        },
+        {
+          "id": "c",
+          "text": "h versus v²",
+          "feedback": "This is linear, but its slope is 1/(2g)."
+        },
+        {
+          "id": "d",
+          "text": "v² versus √h",
+          "feedback": "Squaring speed already makes it proportional to h, not √h."
+        }
+      ],
+      "correct": "a",
+      "explanation": "The equation v² = 2gh directly matches a vertical variable v² and horizontal variable h. Slope units are m/s²."
+    },
+    {
+      "id": "u8q25",
+      "topic": "8.4",
+      "prompt": "A steady incompressible flow enters a junction at 9.0 × 10⁻⁴ m³/s. One branch carries 3.0 × 10⁻⁴ m³/s. The second branch is full and has area 2.0 × 10⁻⁴ m². There are no leaks or storage. What is the speed in the second branch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.0 m/s",
+          "feedback": "Correct: Q₂ = 9.0 × 10⁻⁴ − 3.0 × 10⁻⁴ = 6.0 × 10⁻⁴ m³/s, then v₂ = Q₂/A₂."
+        },
+        {
+          "id": "b",
+          "text": "4.5 m/s",
+          "feedback": "This assigns the entire incoming flow to the second branch."
+        },
+        {
+          "id": "c",
+          "text": "1.5 m/s",
+          "feedback": "This uses the first branch’s flow rather than the remaining flow."
+        },
+        {
+          "id": "d",
+          "text": "6.0 m/s",
+          "feedback": "The missing factor comes from dividing the remaining flow by the actual branch area."
+        }
+      ],
+      "correct": "a",
+      "explanation": "Continuity at a junction conserves the sum of flow rates: Qin = Q₁ + Q₂. Therefore v₂ = (9.0 − 3.0) × 10⁻⁴/(2.0 × 10⁻⁴) = 3.0 m/s."
+    }
+  ],
+  "diagnosticIds": [
+    "u8q1",
+    "u8q4",
+    "u8q6",
+    "u8q8",
+    "u8q11",
+    "u8q13",
+    "u8q16",
+    "u8q19",
+    "u8q22",
+    "u8q25"
+  ],
+  "reference": [
+    {
+      "label": "Density",
+      "expression": "ρ = m/V",
+      "conditions": "Use mass and volume belonging to the same fluid or defined average object."
+    },
+    {
+      "label": "Pressure",
+      "expression": "P = F⊥/A; 1 Pa = 1 N/m²",
+      "conditions": "Uniform pressure for simple F = PA."
+    },
+    {
+      "label": "Hydrostatic pressure",
+      "expression": "P = Psurface + ρgh",
+      "conditions": "Stationary uniform liquid; h is vertical depth; g ≈ 10 m/s² for these numerical exercises."
+    },
+    {
+      "label": "Gauge pressure",
+      "expression": "Pgauge = Pabsolute − Patm",
+      "conditions": "Atmosphere is the specified gauge reference."
+    },
+    {
+      "label": "Buoyancy",
+      "expression": "Fb = ρfluid Vdisplaced g",
+      "conditions": "Use fluid density and actual displaced volume."
+    },
+    {
+      "label": "Free floating",
+      "expression": "Vsub/Vobject = ρobject,avg/ρfluid",
+      "conditions": "Equilibrium with only buoyancy and weight as vertical forces."
+    },
+    {
+      "label": "Volume flow",
+      "expression": "Q = ΔV/Δt = Av",
+      "conditions": "Area perpendicular to the flow; Q in m³/s."
+    },
+    {
+      "label": "Continuity",
+      "expression": "A₁v₁ = A₂v₂",
+      "conditions": "Steady incompressible flow, full unbranched segment with no leaks."
+    },
+    {
+      "label": "Bernoulli",
+      "expression": "P + ½ρv² + ρgy = constant",
+      "conditions": "Along a streamline in steady ideal flow with no intervening pump or loss; use common references."
+    },
+    {
+      "label": "Torricelli",
+      "expression": "vout = √(2gh)",
+      "conditions": "Large tank, small outlet, equal endpoint pressure, negligible surface speed."
+    },
+    {
+      "label": "Useful conversions",
+      "expression": "1 L = 10⁻³ m³; 1 mL = 10⁻⁶ m³; 1 cm² = 10⁻⁴ m²; Acircle = πr²",
+      "conditions": "Square or cube the length conversion factor as appropriate."
+    }
+  ],
+  "sourceNotes": [
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf",
+      "note": "Verified September 8, 2026: Unit 8 is 10–15% of the multiple-choice section. Exact official topic labels 8.1–8.4 and LO/EK identifiers align with printed pages 134–138. The explicit boundary on printed page 138 assumes ideal fluids and completely filled pipes unless otherwise stated. Teaching prose, practice items, examples, and rubrics are original; objectives are student-facing paraphrases. Bernoulli and Torricelli assumptions are stated where used; viscosity, compressibility, turbulence, and surface-tension calculations are not added as required content."
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description-clarifications-effective-fall-2026.pdf",
+      "note": "The Fall 2026 clarification updates resource locations and exam timing/counts, with no alteration to Unit 8 topic content. May 2027 uses 42 MCQs in 85 minutes and four FRQs in 95 minutes. These original sets serve learning and diagnosis, not a full official exam simulation."
+    }
+  ]
+}
