@@ -14,7 +14,7 @@ Lessons and read-only practice remain available without JavaScript. Interactive 
 
 The guide uses original instructional questions and self-check rubrics, not official exam items or College Board scoring guidelines. Curriculum alignment was checked September 8, 2026; see the [curriculum map](CURRICULUM_MAP.md). This is a supplemental study resource, not a replacement for a teacher, laboratory course, or official released practice.
 
-Development and content revision were AI-assisted. Automated tests check calculations, structure, and quiz behavior, but do not establish independent educator review of every lesson or an accessibility certification.
+Automated tests check calculations, structure, and quiz behavior, but do not establish independent educator review of every lesson or an accessibility certification.
 
 [Report a correction or technical issue](https://github.com/alex-ur88/AP-Physics/issues). A GitHub account is required to file an issue. Include the unit/topic and a description of the problem; do not post personal student information.
 
